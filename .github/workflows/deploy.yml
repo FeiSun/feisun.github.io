@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "misc/**"
+      - "_misc/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -34,6 +36,8 @@ on:
       - main
     paths:
       - "assets/**"
+      - "misc/**"
+      - "_misc/**"
       - "**.bib"
       - "**.html"
       - "**.js"

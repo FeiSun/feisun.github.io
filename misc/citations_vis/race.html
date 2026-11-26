@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Citation Race</title>
+<script src="views.js"></script>
+<style>
+/* Shared by the pages that read views.js (Constellation, Race, Regulars, Record). Tokens match Reach. */
+:root {
+  --font-display: "Iowan Old Style", "New York", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #efeadf; --surface: #f7f3ea; --disc: #fbf8f2; --ink: #23201a; --ink-2: #5b5447; --ink-3: #6b6356;
+  --rule: rgba(35, 32, 26, 0.13); --rule-strong: rgba(35, 32, 26, 0.28); --dot: #1d4b5c; --accent: #b5412a;
+  --accent-soft: rgba(181, 65, 42, 0.12); --probe: #2b5f8f; --bar: #8b7f69; --bar-on: #1d4b5c; --focus: #2b5f8f;
+  --selection: rgba(181, 65, 42, 0.20); --shadow: 0 1px 2px rgba(35, 32, 26, 0.06), 0 8px 24px rgba(35, 32, 26, 0.08);
+  --scroll: rgba(35, 32, 26, 0.22); color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0c1015; --surface: #121820; --disc: #0f151c; --ink: #ece5d6; --ink-2: #aaa293; --ink-3: #948e82;
+  --rule: rgba(236, 229, 214, 0.10); --rule-strong: rgba(236, 229, 214, 0.24); --dot: #e9d8ad; --accent: #f08a5d;
+  --accent-soft: rgba(240, 138, 93, 0.14); --probe: #7fb4e0; --bar: #5d6670; --bar-on: #e9d8ad; --focus: #7fb4e0;
+  --selection: rgba(240, 138, 93, 0.30); --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --scroll: rgba(236, 229, 214, 0.20); color-scheme: dark;
+}
+:root { --pk-bg: var(--surface); --pk-ink: var(--ink); --pk-muted: var(--ink-3); --pk-line: var(--rule-strong);
+  --pk-hover: var(--accent-soft); --pk-accent: var(--accent); --pk-shade: rgba(10, 10, 12, 0.45); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--scroll) transparent; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-ui); font-variant-numeric: tabular-nums; overflow-x: hidden; }
+::selection { background: var(--selection); color: inherit; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 18px 28px 10px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; min-width: 0; }
+h1 { margin: 0; font: 500 34px/1 var(--font-display); letter-spacing: -0.01em; }
+.lede { margin: 0; color: var(--ink-2); font-size: 13px; }
+.lede b { font-weight: 600; color: var(--ink); }
+.tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 999px; padding: 2px; }
+.seg button { border: 0; background: transparent; padding: 4px 11px; border-radius: 999px; cursor: pointer; color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent; cursor: pointer; color: var(--ink-2); flex: none; }
+.icon-btn:hover, .seg button:hover, .text-btn:hover { color: var(--ink); }
+.seg button[aria-pressed="true"]:hover { color: var(--bg); }
+.icon-btn svg { width: 16px; height: 16px; }
+.text-btn { border: 1px solid var(--rule-strong); background: transparent; border-radius: 999px; padding: 5px 12px; cursor: pointer; color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
+.text-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 8px 28px; padding: 0 28px 28px; align-items: start; }
+.stage { min-width: 0; position: relative; }
+.stage canvas { display: block; }
+.side { display: flex; flex-direction: column; gap: 22px; min-width: 0; padding: 6px 6px 6px 0; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.fig { border-top: 1px solid var(--rule-strong); padding-top: 8px; min-width: 0; }
+.fig .k { font-size: 12px; color: var(--ink-3); }
+.fig .v { font: 500 28px/1.1 var(--font-display); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fig .v .u { font-size: 15px; color: var(--ink-2); margin-left: 3px; }
+.fig .s { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fig.wide { grid-column: span 2; }
+.fig.wide .v { font-size: 20px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+h2 { margin: 0 0 8px; font: 500 18px/1.2 var(--font-display); }
+h3 { margin: 14px 0 6px; font: 600 12px/1.2 var(--font-ui); color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.sec-head h2 { margin: 0; }
+.readout { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); min-height: 1.45em; }
+.readout b { color: var(--ink); font-weight: 600; }
+
+/* a ranked list whose rows are buttons */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li + li { border-top: 1px solid var(--rule); }
+.row-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 7px 4px; background: transparent; border: 0; text-align: left; cursor: pointer; border-radius: 4px; }
+.row-btn:hover, .row-btn.on { background: var(--accent-soft); }
+.row-btn .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-btn .sub { grid-column: 1; color: var(--ink-3); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-btn .ct { grid-row: 1; grid-column: 2; font-weight: 600; text-align: right; }
+.row-btn .when-s { grid-column: 2; color: var(--ink-3); font-size: 12px; text-align: right; }
+
+.detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.detail-head h2 { font-size: 22px; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.detail-head h2 a { text-decoration: none; }
+.detail-head h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.detail-sub { color: var(--ink-2); margin: 4px 0 12px; }
+.chips { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip b { display: block; font: 500 20px/1.1 var(--font-display); }
+.chip span { font-size: 12px; color: var(--ink-3); }
+.papers { list-style: none; margin: 0; padding: 0; }
+.papers li { padding: 8px 0; border-top: 1px solid var(--rule); }
+.papers a { font: 15px/1.3 var(--font-display); text-decoration: none; overflow-wrap: anywhere; }
+.papers a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+.papers .m { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+.tip { position: absolute; pointer-events: none; z-index: 5; max-width: 280px; background: var(--surface); border: 1px solid var(--rule-strong); box-shadow: var(--shadow); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.35; }
+.tip .t-name { font: 600 15px/1.2 var(--font-display); }
+.tip .t-meta { color: var(--ink-2); }
+.tip .t-meta + .t-meta { margin-top: 2px; }
+
+.timeline { width: 100%; max-width: 760px; margin: 6px auto 12px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.play { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); display: grid; place-items: center; cursor: pointer; flex: none; }
+.play svg { width: 14px; height: 14px; }
+.track { position: relative; height: 40px; }
+.track .years { position: absolute; left: 0; right: 0; bottom: -14px; display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); pointer-events: none; padding: 0 1px; }
+.track canvas { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 26px; pointer-events: none; }
+.track input { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; margin: 0; height: 22px; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.track input::-webkit-slider-runnable-track { height: 2px; background: var(--rule-strong); border-radius: 2px; }
+.track input::-moz-range-track { height: 2px; background: var(--rule-strong); border-radius: 2px; }
+.track input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.track input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.track input:focus-visible { outline-offset: 0; }
+.when { font: 500 15px/1.1 var(--font-display); min-width: 7.5em; text-align: right; white-space: nowrap; }
+.when small { display: block; font: 11.5px/1.3 var(--font-ui); color: var(--ink-3); margin-top: 2px; }
+
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ink-2); align-items: center; }
+.key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); margin-right: 6px; }
+.key i.several { background: var(--accent); }
+.key i.hollow { background: transparent; box-shadow: inset 0 0 0 1.2px var(--dot); }
+.field .pk-trigger { border: 1px solid var(--rule-strong); background: transparent; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; color: var(--ink); }
+.field .pk-trigger:hover { border-color: var(--ink-3); }
+
+dialog { border: 1px solid var(--rule-strong); border-radius: 12px; padding: 22px 24px; max-width: min(560px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(10, 12, 16, 0.45); }
+dialog h2 { font-size: 22px; padding-right: 36px; }
+dialog p, dialog li { color: var(--ink-2); }
+dialog ul { padding-left: 18px; }
+dialog .close { position: absolute; top: 14px; right: 14px; }
+
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 8px 20px; padding: 0 20px 24px; }
+  .top { padding: 16px 20px 8px; }
+}
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 0 16px 24px; }
+  .top { padding: 14px 16px 6px; }
+  h1 { font-size: 30px; }
+  .side { padding-top: 10px; position: static; max-height: none; overflow: visible; }
+}
+@media (max-width: 420px) {
+  .timeline { gap: 8px; }
+  .when { min-width: 0; font-size: 14px; }
+  .fig .v { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+<script>
+/* window.Shell: theme, formatting, time, playback and small DOM helpers for the pages on views.js. */
+(function () {
+  "use strict";
+  var V = window.CITATION_VIEWS, root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function svg(inner) { return '<svg viewBox="0 0 16 16" aria-hidden="true">' + inner + "</svg>"; }
+  var ICON = {
+    play: svg('<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>'),
+    pause: svg('<rect x="3.5" y="2.5" width="3" height="11" rx="0.8" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8" fill="currentColor"/>'),
+    sun: svg('<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></g>'),
+    moon: svg('<path d="M13.2 10.2A5.6 5.6 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>')
+  };
+
+  // ---------- theme: the same localStorage key as the other pages and al-folio ----------
+  var darkMQ = matchMedia("(prefers-color-scheme: dark)"), themeFns = [], C = {};
+  function stored() { try { var c = localStorage.getItem("theme"); return c === "light" || c === "dark" ? c : null; } catch (e) { return null; } }
+  function applyTheme() { root.dataset.theme = stored() || (darkMQ.matches ? "dark" : "light"); }
+  function readColors() {
+    var cs = getComputedStyle(root);
+    ["bg", "surface", "disc", "ink", "ink-2", "ink-3", "rule", "rule-strong", "dot", "accent", "accent-soft", "probe", "bar", "bar-on"].forEach(function (k) { C[k] = cs.getPropertyValue("--" + k).trim(); });
+    C.dark = root.dataset.theme === "dark";
+    C.display = cs.getPropertyValue("--font-display").trim(); C.ui = cs.getPropertyValue("--font-ui").trim();
+  }
+  function themeChanged() {
+    readColors();
+    var b = $("themeBtn");
+    if (b) { b.innerHTML = C.dark ? ICON.sun : ICON.moon; b.setAttribute("aria-label", C.dark ? "Switch to light theme" : "Switch to dark theme"); }
+    themeFns.forEach(function (f) { f(C); });
+  }
+  applyTheme(); readColors();
+  darkMQ.addEventListener("change", function () { if (!stored()) { applyTheme(); themeChanged(); } });
+  addEventListener("storage", function (e) { if (e.key === "theme") { applyTheme(); themeChanged(); } });
+
+  // ---------- time ----------
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var snap = new Date(V.snapshot), sy = snap.getUTCFullYear();
+  var tEnd = sy + (snap - Date.UTC(sy, 0, 1)) / (Date.UTC(sy + 1, 0, 1) - Date.UTC(sy, 0, 1));
+  /* stored times are rounded to three decimals: never let the end of time fall before the last dated work */
+  V.works.forEach(function (w) { if (w[0] != null && w[0] > tEnd) tEnd = w[0]; });
+  /* calendar month (0-11) of a fractional year, through the day of the year it encodes */
+  function monthOf(t) { var y = Math.floor(t), days = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365; return new Date(Date.UTC(y, 0, 1 + Math.round((t - y) * days))).getUTCMonth(); }
+  function monthLabel(t) { return MONTHS[monthOf(t)] + " " + Math.floor(t); }
+  var safeLink = function (u) { return /^https?:\/\//i.test(u || "") ? u : "#"; };
+  /* a work's date as text; works known only by year say just the year */
+  function workDate(w) { return w[0] == null ? "Undated" : (w[3] & 2) ? String(Math.floor(w[0])) : monthLabel(w[0]); }
+  function upTo(sorted, t) { var lo = 0, hi = sorted.length; while (lo < hi) { var m = (lo + hi) >> 1; if (sorted[m] <= t) lo = m + 1; else hi = m; } return lo; }
+  var allTimes = null;
+  function times() { if (!allTimes) allTimes = V.works.map(function (w) { return w[0]; }).filter(function (t) { return t != null; }); return allTimes; }
+  /* Playback clock that lingers where citations are dense: progress p in [0,1] -> time, a blend of a
+     linear clock and the quantiles of the dated works, so the quiet early years pass quickly. */
+  function clock(t0, t1) {
+    var ts = times().filter(function (t) { return t >= t0 && t <= t1; });
+    function q(p) { return ts.length ? ts[Math.min(ts.length - 1, Math.floor(p * (ts.length - 1)))] : t0 + (t1 - t0) * p; }
+    function at(p) { return Math.min(t1, Math.max(t0, 0.35 * (t0 + (t1 - t0) * p) + 0.65 * q(p))); }
+    return { at: at, inverse: function (t) { var lo = 0, hi = 1; for (var i = 0; i < 30; i++) { var m = (lo + hi) / 2; if (at(m) < t) lo = m; else hi = m; } return lo; } };
+  }
+  var linear = function (t0, t1) { return { at: function (p) { return t0 + (t1 - t0) * p; }, inverse: function (t) { return (t - t0) / (t1 - t0 || 1); } }; };
+
+  /* Play button + range slider (+ optional yearly sparkline and readout).
+     o: {button, slider, when, spark, t0, t1, start, seconds, clock, bars:[{t, n}], label(t) -> [main, small], onTime(t, playing)} */
+  function player(o) {
+    var time = o.t1, playing = false, raf = 0, clk = o.clock || clock(o.t0, o.t1);
+    function setRange(t0, t1, c) { o.t0 = t0; o.t1 = t1; clk = c || clock(t0, t1); o.slider.min = t0.toFixed(2); o.slider.max = t1.toFixed(2); o.slider.step = "0.01"; }
+    function paint() {
+      o.slider.value = time;
+      if (o.when) { var l = o.label(time); o.when.replaceChildren(l[0]); if (l[1]) o.when.append(el("small", null, l[1])); }
+      o.slider.setAttribute("aria-valuetext", o.label(time).filter(Boolean).join(", "));
+      drawSpark();
+    }
+    function drawSpark() {
+      if (!o.spark || !o.bars) return;
+      var s = size(o.spark), g = s.ctx, w = s.width, h = s.height, mx = Math.max.apply(null, o.bars.map(function (b) { return b.n; }).concat([1]));
+      g.clearRect(0, 0, w, h);
+      var bw = w / o.bars.length;
+      o.bars.forEach(function (b, i) {
+        if (!b.n) return;
+        var bh = Math.max(1.5, Math.sqrt(b.n / mx) * (h - 2));
+        g.fillStyle = b.t <= time ? C["bar-on"] : C.bar; g.globalAlpha = b.t <= time ? 0.9 : 0.4;
+        g.fillRect(i * bw + 1, h - bh, Math.max(1, bw - 2), bh);
+      });
+      g.globalAlpha = 1;
+    }
+    function set(t, silent) { time = Math.min(o.t1, Math.max(o.t0, t)); if (!silent) o.onTime(time, playing); paint(); }
+    function stop() { if (!playing) return; playing = false; cancelAnimationFrame(raf); button(); o.onTime(time, false); }
+    function button() { o.button.innerHTML = playing ? ICON.pause : ICON.play; o.button.setAttribute("aria-label", playing ? "Pause" : "Play"); }
+    function play() {
+      if (reduce) { set(o.t1); return; }
+      playing = true; button();
+      if (time >= o.t1 - 0.01) time = o.start != null ? Math.max(o.t0, o.start) : o.t0;   // o.start: where a replay begins (default t0)
+      var p = clk.inverse(time), last = performance.now();
+      (function step(now) {
+        if (!playing) return;
+        p = Math.min(1, p + Math.max(0, now - last) / 1000 / (o.seconds || 18)); last = now;
+        time = p >= 1 ? o.t1 : clk.at(p); o.onTime(time, true); paint();
+        if (p >= 1) { stop(); return; }
+        raf = requestAnimationFrame(step);
+      })(last);
+    }
+    o.button.addEventListener("click", function () { if (playing) stop(); else play(); });
+    o.slider.addEventListener("input", function () { stop(); var v = +o.slider.value; set(v >= +o.slider.max - 1e-9 ? o.t1 : v); });   // the slider's max is rounded: its end is the true end
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+    themeFns.push(drawSpark);
+    if (o.spark) new ResizeObserver(drawSpark).observe(o.spark);
+    setRange(o.t0, o.t1, o.clock); button(); paint();
+    return { set: set, stop: stop, play: play, setRange: setRange, get time() { return time; }, get playing() { return playing; } };
+  }
+
+  // ---------- canvas, tooltip, details, picker, dialog ----------
+  /* backing store from the CSS box (or the given size), DPR capped at 2 */
+  function size(canvas, w, h) {
+    var r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    w = Math.max(1, Math.round(w || r.width)); h = Math.max(1, Math.round(h || r.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    var ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, width: w, height: h, dpr: dpr };
+  }
+  function tip(container) {
+    var t = el("div", "tip"); t.hidden = true; container.appendChild(t);
+    return {
+      show: function (x, y, nodes) {
+        t.replaceChildren.apply(t, nodes); t.hidden = false;
+        var W = container.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+        t.style.left = Math.max(4, Math.min(W - tw - 4, x + 14)) + "px";
+        t.style.top = (y - th - 12 < 4 ? y + 16 : y - th - 12) + "px";
+      },
+      hide: function () { t.hidden = true; }
+    };
+  }
+  var detailsPromise = null;
+  /* titles, bylines and links of the citing works, aligned with V.works; loaded on first use */
+  function details() {
+    if (!detailsPromise) detailsPromise = new Promise(function (ok, fail) {
+      if (window.CITATION_VIEW_DETAILS) return ok(window.CITATION_VIEW_DETAILS);
+      var s = document.createElement("script"); s.src = "views-details.js"; s.async = true;
+      s.onload = function () { ok(window.CITATION_VIEW_DETAILS); };
+      s.onerror = function () { detailsPromise = null; fail(new Error("views-details.js failed to load")); };
+      document.head.appendChild(s);
+    });
+    return detailsPromise;
+  }
+  function paperLink(i, text) { var p = V.papers[i], a = el("a", null, text || p.t); a.href = safeLink(p.link); a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
+  /* a short handle for a paper: the part before a colon ("BERT4Rec"), else the first words */
+  function shortName(title, max) {
+    max = max || 28; var i = title.indexOf(":");
+    if (i > 1 && i <= max) return title.slice(0, i);
+    if (title.length <= max) return title;
+    var cut = title.slice(0, max), sp = cut.lastIndexOf(" ");
+    return (sp > max * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s,;:\-]+$/, "") + "…";
+  }
+  function picker(button, onSelect) {
+    var cited = V.papers.map(function (p, i) { return { key: String(i), title: p.t, year: p.y, n: p.n, yearly: p.yr }; })
+      .filter(function (p) { return p.n > 0; });     // same list as the map pages: papers with at least one citing paper
+    return window.PaperPicker({ button: button, total: V.stats.works, allLabel: "All " + cited.length + " cited papers",
+      papers: cited,
+      onSelect: function (k) { onSelect(k === "" ? -1 : +k); } });
+  }
+  function about(button, dialog) {
+    button.addEventListener("click", function () { dialog.showModal(); });
+    dialog.querySelector(".close").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  }
+  function seg(group, attr, onPick) {
+    var buttons = [].slice.call(group.querySelectorAll("button"));
+    buttons.forEach(function (b) { b.addEventListener("click", function () {
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); onPick(b.dataset[attr]); }); });
+  }
+  /* run fn (which rebuilds lists inside root) and put focus back on the same row of the same list */
+  function keepFocus(root, fn) {
+    var a = document.activeElement, list = a && root.contains(a) && a.closest ? a.closest("ol, ul") : null, i = list && list.id ? [].indexOf.call(list.querySelectorAll("button, a"), a) : -1, id = list && list.id;
+    fn();
+    if (i < 0) return;
+    var again = document.getElementById(id), items = again && !again.closest("[hidden]") ? again.querySelectorAll("button, a") : [];
+    if (items.length) items[Math.min(i, items.length - 1)].focus({ preventScroll: true });
+  }
+  /* Escape clears a page's selection, unless a dialog or the picker is open (they take Escape themselves) */
+  function onEscape(fn) { document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.querySelector("dialog[open], .pk-back")) fn(); }); }
+  function announce(text) { var l = $("live"); if (l) l.textContent = text; }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = $("themeBtn");
+    if (b) b.addEventListener("click", function () { try { localStorage.setItem("theme", C.dark ? "light" : "dark"); } catch (e) { root.dataset.theme = C.dark ? "light" : "dark"; themeChanged(); return; } applyTheme(); themeChanged(); });
+    themeChanged();
+    if (V.owner && document.title.indexOf(V.owner) < 0) document.title += " · " + V.owner;
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { themeFns.forEach(function (f) { f(C); }); });
+
+  window.Shell = { V: V, C: C, $: $, fmt: fmt, el: el, reduce: reduce, ICON: ICON, tEnd: tEnd, monthLabel: monthLabel, monthOf: monthOf, safeLink: safeLink, keepFocus: keepFocus, workDate: workDate, upTo: upTo,
+    clock: clock, linear: linear, player: player, size: size, tip: tip, details: details, paperLink: paperLink, shortName: shortName,
+    picker: picker, about: about, onEscape: onEscape, seg: seg, announce: announce, onTheme: function (f) { themeFns.push(f); } };
+})();
+</script>
+
+<style>
+/* paper picker: a searchable list of the cited papers, opened from a button (or Ctrl/Cmd-K).
+   Pages map their own colours onto --pk-bg, --pk-ink, --pk-muted, --pk-line, --pk-hover, --pk-accent, --pk-shade. */
+.pk-trigger{display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;min-width:0}
+.pk-trigger .pk-now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-trigger kbd{flex:none;font:500 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--pk-muted);border:1px solid var(--pk-line);border-radius:4px;padding:3px 5px}
+.pk-back{position:fixed;inset:0;z-index:1000;background:rgba(10,10,12,.32);display:flex;justify-content:center;align-items:flex-start;padding:min(12vh,110px) 16px 16px}
+.pk-dlg{width:min(720px,100%);max-height:min(76vh,760px);display:flex;flex-direction:column;background:var(--pk-bg);color:var(--pk-ink);border:1px solid var(--pk-line);border-radius:14px;
+  box-shadow:0 30px 80px -20px var(--pk-shade);overflow:hidden;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.pk-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--pk-line)}
+.pk-head svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--pk-muted);stroke-width:1.6;stroke-linecap:round}
+.pk-head input{flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--pk-ink);font:inherit;font-size:17px}
+.pk-head input::placeholder{color:var(--pk-muted)}
+.pk-head input::-webkit-search-cancel-button{display:none}
+.pk-esc{flex:none;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--pk-muted);border:1px solid var(--pk-line);border-radius:6px;padding:6px 8px;background:transparent;cursor:pointer}
+.pk-list{overflow:auto;padding:6px;overscroll-behavior:contain}
+.pk-opt{display:grid;grid-template-columns:44px minmax(0,1fr) auto 64px;align-items:center;gap:4px 14px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.pk-opt[aria-selected=true]{background:var(--pk-hover)}
+.pk-opt.cur .pk-title{font-weight:600}
+.pk-rk{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--pk-muted)}
+.pk-title{font-size:15px;line-height:1.35;color:var(--pk-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pk-title mark{background:none;color:var(--pk-accent);font-weight:600}
+.pk-sub{display:block;font-size:12.5px;color:var(--pk-muted);margin-top:3px}
+.pk-spark{width:74px;height:20px;color:var(--pk-ink)}
+.pk-n{font-size:16px;text-align:right;font-variant-numeric:tabular-nums lining-nums;color:var(--pk-ink)}
+.pk-empty{padding:18px 14px;color:var(--pk-muted);font-size:14px}
+.pk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:620px){
+  .pk-back{padding:10px}
+  .pk-dlg{max-height:calc(100svh - 20px)}
+  .pk-opt{grid-template-columns:34px minmax(0,1fr) 52px;gap:2px 10px}
+  .pk-spark{display:none}
+  .pk-trigger kbd{display:none}
+}
+</style>
+<script>
+/* PaperPicker({button, papers:[{key,title,year,n,yearly}], total, allLabel, value, onSelect(key)}) -> {set(key)}
+   papers come ranked; key '' means all papers. */
+window.PaperPicker=function(o){
+ const btn=o.button,papers=o.papers,fmt=n=>new Intl.NumberFormat('en-US').format(n),SVG='http://www.w3.org/2000/svg';
+ const fold=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const MAC=/Mac|iPhone|iPad/.test(navigator.platform),TOUCH=matchMedia('(pointer:coarse)').matches;
+ let value=o.value||'',back=null,dlg=null,input=null,list=null,live=null,items=[],at=0,lastFocus=null,gen=0;
+ const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+ const rank=new Map(papers.map((p,i)=>[p.key,i+1]));
+ for(const p of papers)p._hay=fold(p.title+' '+(p.year||''));
+ btn.classList.add('pk-trigger');btn.setAttribute('aria-haspopup','dialog');btn.replaceChildren();
+ const now=mk('span','pk-now'),kbd=mk('kbd',null,MAC?'⌘K':'Ctrl K');kbd.setAttribute('aria-hidden','true');
+ btn.append(now,kbd);
+ function label(){const p=papers.find(p=>p.key===value);now.textContent=p?p.title:o.allLabel;btn.title=p?p.title:'';btn.setAttribute('aria-label','Paper: '+(p?p.title:o.allLabel));}
+ label();
+ function spark(p){const s=document.createElementNS(SVG,'svg');s.setAttribute('viewBox','0 0 74 20');s.setAttribute('class','pk-spark');s.setAttribute('aria-hidden','true');
+  const v=p.yearly||[],mx=Math.max(1,...v),bw=74/Math.max(1,v.length);
+  v.forEach((x,i)=>{if(!x)return;const h=Math.max(1.5,Math.sqrt(x/mx)*18),r=document.createElementNS(SVG,'rect');
+   r.setAttribute('x',(i*bw+.5).toFixed(1));r.setAttribute('y',(20-h).toFixed(1));r.setAttribute('width',Math.max(1,bw-1.2).toFixed(1));r.setAttribute('height',h.toFixed(1));r.setAttribute('rx','.8');
+   r.setAttribute('fill','currentColor');r.setAttribute('opacity',x===mx?'.9':'.35');s.append(r);});return s;}
+ function hl(title,q){const t=mk('span','pk-title');if(!q){t.textContent=title;return t;}
+  const f=fold(title),i=f.indexOf(q);if(i<0||f.length!==title.length){t.textContent=title;return t;}
+  t.append(title.slice(0,i),mk('mark',null,title.slice(i,i+q.length)),title.slice(i+q.length));return t;}
+ function render(){const q=fold(input.value.trim());list.replaceChildren();gen++;
+  items=[];if(!q||fold(o.allLabel).includes(q))items.push({key:'',title:o.allLabel,n:o.total});
+  const words=q.split(/\s+/).filter(Boolean);
+  for(const p of papers)if(!words.length||words.every(w=>p._hay.includes(w)))items.push(p);
+  const nPapers=items.filter(p=>p.key).length;live.textContent=q?(nPapers?nPapers+(nPapers===1?' paper':' papers'):'No paper matches'):'';
+  if(!items.length){list.append(mk('div','pk-empty','No paper matches'));input.removeAttribute('aria-activedescendant');return;}
+  items.forEach((p,i)=>{const r=mk('div','pk-opt'+(p.key===value?' cur':''));r.id='pk-o'+gen+'-'+i;r.setAttribute('role','option');
+   const main=mk('span');main.append(hl(p.title,words[0]||''),mk('span','pk-sub',p.key?(p.year?'Published '+p.year:'Year not recorded'):fmt(papers.length)+' papers'));
+   if(p.key===value)main.append(mk('span','pk-sr',', current choice'));
+   r.append(mk('span','pk-rk',p.key?'#'+String(rank.get(p.key)).padStart(2,'0'):'ALL'),main);
+   r.append(p.key?spark(p):mk('span','pk-spark'));
+   const n=mk('span','pk-n',fmt(p.n));n.append(mk('span','pk-sr',' citing papers'));r.append(n);
+   r.addEventListener('mousemove',()=>{if(at!==i)move(i-at,true);});r.addEventListener('click',()=>pick(i));list.append(r);});
+  at=q?0:Math.max(0,items.findIndex(p=>p.key===value));move(0);}
+ function move(d,mouse){if(!items.length)return;at=(at+d+items.length)%items.length;
+  [...list.children].forEach((r,i)=>r.setAttribute('aria-selected',String(i===at)));
+  input.setAttribute('aria-activedescendant','pk-o'+gen+'-'+at);if(!mouse)list.children[at]?.scrollIntoView({block:'nearest'});}
+ // the page reacts first (it may rebuild the element that had focus), then focus returns
+ function pick(i){const p=items[i];if(!p)return;const changed=p.key!==value;shut();if(changed){value=p.key;label();o.onSelect(value);}refocus();}
+ function refocus(){(lastFocus&&lastFocus!==document.body&&document.contains(lastFocus)?lastFocus:btn).focus({preventScroll:true});}
+ function close(){if(!back)return;shut();refocus();}
+ function shut(){if(!back)return;back.remove();back=null;document.documentElement.style.overflow='';document.removeEventListener('keydown',keys,true);visualViewport?.removeEventListener('resize',fit);}
+ // keep the list above the on-screen keyboard
+ function fit(){if(dlg&&window.visualViewport)dlg.style.maxHeight=Math.max(200,visualViewport.height-(innerWidth<=620?20:110))+'px';}
+ function keys(e){if(!back)return;if(e.isComposing)return;
+  if(!dlg.contains(document.activeElement))input.focus();
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}
+  else if(e.key==='ArrowDown'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}
+  else if(e.key==='PageDown'){e.preventDefault();move(Math.min(8,items.length-1-at));}else if(e.key==='PageUp'){e.preventDefault();move(-Math.min(8,at));}
+  else if(e.key==='Enter'&&document.activeElement===input){e.preventDefault();pick(at);}
+  else if(e.key==='Tab'){e.preventDefault();(document.activeElement===input?esc:input).focus();}}
+ let esc=null;
+ function open(){if(back||document.querySelector('dialog[open]'))return;lastFocus=document.activeElement;
+  back=mk('div','pk-back');dlg=mk('div','pk-dlg');dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Choose a paper');
+  const head=mk('div','pk-head');head.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.2 4.2"/></svg>';
+  input=mk('input');input.type='search';input.placeholder='Search '+papers.length+' papers by title or year';input.autocomplete='off';input.spellcheck=false;
+  input.setAttribute('aria-label','Search papers by title or year');input.setAttribute('role','combobox');input.setAttribute('aria-expanded','true');input.setAttribute('aria-controls','pk-list');input.setAttribute('aria-autocomplete','list');
+  esc=mk('button','pk-esc',TOUCH?'×':'Esc');esc.type='button';esc.setAttribute('aria-label','Close');esc.addEventListener('click',close);
+  live=mk('span','pk-sr');live.setAttribute('aria-live','polite');
+  head.append(input,esc);list=mk('div','pk-list');list.id='pk-list';list.setAttribute('role','listbox');list.setAttribute('aria-label','Papers');
+  dlg.append(head,list,live);back.append(dlg);document.body.append(back);document.documentElement.style.overflow='hidden';
+  back.addEventListener('mousedown',e=>{if(e.target===back){close();return;}if(!e.target.closest('input,button'))e.preventDefault();}); // focus stays in the search box
+  input.addEventListener('input',render);
+  document.addEventListener('keydown',keys,true);visualViewport?.addEventListener('resize',fit);fit();
+  render();input.focus();}
+ btn.addEventListener('click',open);
+ if(o.shortcut!==false)document.addEventListener('keydown',e=>{if(e.repeat||e.isComposing||e.altKey||e.key.toLowerCase()!=='k'||!(MAC?e.metaKey:e.ctrlKey))return;e.preventDefault();back?close():open();});
+ return {set(k){value=k||'';label();},open};
+};
+</script>
+
+<style>
+.clockbar { display: flex; align-items: center; gap: 12px; margin: 2px 0 6px; }
+.clockbar .when { text-align: left; font-size: 20px; min-width: 0; }
+.clockbar .when small { display: inline; margin-left: 10px; font-size: 12.5px; }
+.lanes { position: relative; }
+#lanes { width: 100%; cursor: crosshair; touch-action: pan-y; }
+#lanes.pointing { cursor: pointer; }
+/* the slider's thumb is the playhead: its track lies exactly over the time axis */
+#time { position: absolute; top: 0; height: 18px; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; cursor: ew-resize; }
+#time::-webkit-slider-runnable-track { height: 18px; background: transparent; }
+#time::-moz-range-track { height: 18px; background: transparent; }
+#time::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+#time::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.row-btn .ct.date { font-weight: 400; color: var(--ink-2); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Race</h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Clock" id="modeSeg">
+      <button type="button" data-mode="calendar" aria-pressed="true">Calendar</button>
+      <button type="button" data-mode="age" aria-pressed="false">Since publication</button>
+    </div>
+    <button type="button" class="text-btn" id="aboutBtn">About the data</button>
+    <a class="icon-btn" href="index.html" aria-label="All versions" title="All versions"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"></button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Rank over time">
+    <div class="clockbar">
+      <button type="button" class="play" id="playBtn" aria-label="Play"></button>
+      <div class="when" id="when"></div>
+    </div>
+    <div class="lanes" id="lanesWrap">
+      <canvas id="lanes" role="img" aria-label="One ribbon per paper. Its lane is its rank by cumulative citations, its thickness the number of citations. Ribbons cross where one paper overtakes another."></canvas>
+      <input type="range" id="time" aria-label="Time">
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="field"><button type="button" id="paperBtn"></button></div>
+    <div class="figures">
+      <div class="fig wide"><div class="k" id="fLeadK">Leader</div><div class="v" id="fLead"></div><div class="s" id="fLeadS"></div></div>
+    </div>
+
+    <section id="eventsSec" aria-labelledby="eventsH">
+      <h2 id="eventsH">Changes in the top three</h2>
+      <ol class="rows" id="events"></ol>
+    </section>
+
+    <section id="detail" hidden>
+      <div class="detail-head">
+        <h2 id="dName"></h2>
+        <button type="button" class="icon-btn" id="dClose" aria-label="Close paper"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+      <p class="detail-sub" id="dSub"></p>
+      <div class="chips" id="dChips"></div>
+      <h3 id="dPassH">Overtakes</h3>
+      <ol class="rows" id="dPass"></ol>
+    </section>
+  </aside>
+</main>
+
+<dialog id="about" aria-labelledby="aboutH">
+  <button type="button" class="icon-btn close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <h2 id="aboutH">About the data</h2>
+  <div id="aboutBody"></div>
+</dialog>
+<span id="live" class="sr" aria-live="polite"></span>
+
+<script>
+(function () {
+  "use strict";
+  var S = window.Shell, V = S.V, P = V.papers, W = V.works, N = P.length, C = S.C, $ = S.$, fmt = S.fmt, el = S.el;
+  var canvas = $("lanes"), wrap = $("lanesWrap"), slider = $("time"), tip = S.tip(wrap), tEnd = S.tEnd;
+  var STEP = 1 / 24, HOLD = 12, SMOOTH = 6;   // half-month samples; an overtake must hold six months
+  var HUES = { light: ["#2f6fb0", "#c2562e", "#16906a", "#8a5cb8", "#a8800f", "#b54a6a", "#1d7f8c", "#6f7f2a", "#8a5a3c", "#5d6b7a"],
+               dark: ["#5b9ae0", "#e0774a", "#35b08a", "#a98ae0", "#c79d2a", "#dc7396", "#3fa9b8", "#9aab45", "#b98564", "#8b9aab"] };
+
+  // ---------- citation times per paper ----------
+  var raw = P.map(function () { return []; });
+  /* Works known only by year would all land on 1 July and make the counts jump there; here each paper's
+     year-only citations are spread evenly over their year instead. */
+  var yearOnly = new Map();
+  W.forEach(function (w) { if (w[0] != null && (w[3] & 2)) w[1].forEach(function (j) { var k = j + ":" + Math.floor(w[0]); yearOnly.set(k, (yearOnly.get(k) || 0) + 1); }); });
+  var seenYear = new Map();
+  W.forEach(function (w) {
+    if (w[0] == null) return;
+    w[1].forEach(function (j) {
+      if (!(w[3] & 2)) { raw[j].push(w[0]); return; }
+      var y = Math.floor(w[0]), k = j + ":" + y, i = seenYear.get(k) || 0; seenYear.set(k, i + 1);
+      raw[j].push(Math.min(tEnd, y + (i + 0.5) / yearOnly.get(k) * Math.min(1, Math.max(0.05, tEnd - y))));
+    });
+  });
+  raw.forEach(function (a) { a.sort(function (x, y) { return x - y; }); });
+  /* The clock of a paper starts in its publication year, or up to two years earlier when a preprint was
+     already being cited. A stray citation dated before that is counted from the start of the clock. */
+  var born = P.map(function (p, j) {
+    if (p.y == null) return Math.floor(raw[j][0] != null ? raw[j][0] : tEnd);
+    var early = raw[j].find(function (t) { return t >= p.y - 2; });
+    return Math.min(p.y, Math.floor(early != null ? early : p.y));
+  });
+  var cal = raw.map(function (a, j) { return a.map(function (t) { return Math.max(t, born[j]); }).sort(function (x, y) { return x - y; }); });
+  var age = cal.map(function (a, j) { return a.map(function (t) { return t - born[j]; }); });
+  var vmax = Math.max.apply(null, P.map(function (p) { return p.n; }));
+  var MIN = Math.min(10, Math.max(1, Math.ceil(vmax / 10)));     // a paper is ranked from its tenth citation (fewer for a small record)
+
+  // ---------- one model per clock: sampled values, ranks, smoothed lanes, overtakes ----------
+  function model(mode, K) {
+    var t0 = mode === "calendar" ? Math.floor(Math.min.apply(null, cal.map(function (a) { return a.length ? a[0] : tEnd; }))) : 0;
+    var t1 = mode === "calendar" ? tEnd : Math.max.apply(null, P.map(function (p, j) { return p.n >= MIN ? tEnd - born[j] : 0; }).concat([1]));   // every paper that can be ranked, not only today's top K
+    var n = Math.ceil((t1 - t0) / STEP) + 1, ts = new Float32Array(n), s, j;
+    for (s = 0; s < n; s++) ts[s] = Math.min(t1, t0 + s * STEP);
+    var val = P.map(function () { return new Int32Array(n); }), rank = P.map(function () { return new Int16Array(n); });
+    var order = [];
+    for (s = 0; s < n; s++) {
+      for (j = 0; j < N; j++) {
+        if (mode === "calendar") val[j][s] = S.upTo(cal[j], ts[s]) + (s === n - 1 ? P[j].u : 0);   // undated works join at the end
+        else val[j][s] = S.upTo(age[j], Math.min(ts[s], tEnd - born[j])) + (ts[s] >= tEnd - born[j] ? P[j].u : 0);
+      }
+      var o = []; for (j = 0; j < N; j++) if (val[j][s] >= MIN) o.push(j);
+      o.sort(function (a, b) { return val[b][s] - val[a][s] || a - b; });
+      for (j = 0; j < N; j++) rank[j][s] = 999;
+      o.forEach(function (q, r) { rank[q][s] = r; });
+      order.push(o);
+    }
+    // lanes are a moving average of the rank; prefix sums make any window cheap
+    var off = K + 1.2, pre = P.map(function () { return new Float32Array(n + 1); });
+    for (j = 0; j < N; j++) for (s = 0; s < n; s++) pre[j][s + 1] = pre[j][s] + Math.min(off, rank[j][s]);
+    // a overtakes b at s when a is ahead from s on for at least HOLD samples (or to the end)
+    var events = [], ahead = new Map();
+    for (s = 1; s < n; s++) {
+      var top = order[s].slice(0, K);
+      for (var x = 0; x < top.length; x++) for (var y = x + 1; y < top.length; y++) {
+        var a = top[x], b = top[y];
+        if (rank[a][s - 1] < rank[b][s - 1] || rank[b][s - 1] === 999) continue;     // was already ahead, or b was unranked
+        var holds = true;
+        for (var h = s; h < Math.min(n, s + HOLD); h++) if (rank[a][h] > rank[b][h]) { holds = false; break; }
+        var key = a * N + b;
+        var both = mode === "calendar" || (ts[s] <= tEnd - born[a] && ts[s] <= tEnd - born[b]);     // not against a paper that is younger than the clock
+        if (holds && both && ahead.get(key) !== s - 1) events.push({ s: s, t: ts[s], a: a, b: b, to: rank[a][s] });
+        if (holds) ahead.set(key, s);
+      }
+    }
+    var ever = []; for (j = 0; j < N; j++) { for (s = 0; s < n; s++) if (rank[j][s] < K) { ever.push(j); break; } }
+    var hue = new Map(); for (j = 0; j < Math.min(10, N); j++) hue.set(j, j);     // the ten most cited papers carry a colour, the rest are neutral
+    return { hue: hue, mode: mode, t0: t0, t1: t1, n: n, ts: ts, val: val, rank: rank, pre: pre, order: order, events: events, ever: ever, K: K };
+  }
+
+  // ---------- state ----------
+  var rowAt = new Map(), snap = true, lastDraw = 0;
+  var mode = "calendar", K = 12, M = null, time = tEnd, playing = false, selected = -1, hover = -1, dirty = true;
+  var width = 0, height = 0, ctx = null, laneH = 40, top = 46, x0 = 14, x1 = 0, labelW = 300, narrow = false;
+  var X = function (t) { return x0 + (x1 - x0) * (t - M.t0) / (M.t1 - M.t0); };
+  var sampleAt = function (t) { return t >= M.t1 - 0.006 ? M.n - 1 : Math.max(0, Math.min(M.n - 1, (t - M.t0) / STEP)); };
+  function at(arr, f) { var i = Math.floor(f), g = f - i; return i >= arr.length - 1 ? arr[arr.length - 1] : arr[i] + (arr[i + 1] - arr[i]) * g; }
+  var laneY = function (r) { return top + (r + 0.5) * laneH; }, headS = 0;
+  /* lane of paper j at sample s: its rank averaged over a window that closes at both ends of the data and
+     at the playhead (headS), so the head of a ribbon always sits on the paper's true rank */
+  function LN(j, s) { var w = Math.max(0, Math.min(SMOOTH, s, M.n - 1 - s, headS - s)); return (M.pre[j][s + w + 1] - M.pre[j][s - w]) / (2 * w + 1); }
+  var half = function (v) { return Math.max(0.8, 0.5 * laneH * 0.86 * Math.sqrt(v / vmax)); };
+  var color = function (j) { return M.hue.has(j) ? HUES[C.dark ? "dark" : "light"][M.hue.get(j)] : C["ink-2"]; };
+  var alive = function (j, t) { return mode === "calendar" || t <= tEnd - born[j] + 1e-6; };
+
+  function layout() {
+    narrow = wrap.clientWidth < 640; K = narrow ? 8 : 12; labelW = narrow ? 150 : Math.min(330, wrap.clientWidth * 0.36);
+    laneH = Math.max(34, Math.min(54, (innerHeight - 190) / K));
+    var s = S.size(canvas, wrap.clientWidth, top + K * laneH + 10); canvas.style.height = s.height + "px";
+    ctx = s.ctx; width = s.width; height = s.height; x1 = width - labelW;
+    if (!M || M.K !== K || M.mode !== mode) rebuild(M && M.mode === mode);
+    slider.style.left = (x0 - 9) + "px"; slider.style.width = (x1 - x0 + 18) + "px";
+    dirty = true;
+  }
+  function rebuild(keepTime) {
+    M = model(mode, K); snap = true;
+    time = keepTime ? Math.min(M.t1, Math.max(M.t0, time)) : mode === "calendar" ? M.t1 : Math.min(M.t1, 4);
+    if (player) { player.setRange(M.t0, M.t1, mode === "calendar" ? null : S.linear(M.t0, M.t1)); player.set(time, true); }
+    panel();
+  }
+
+  // ---------- drawing ----------
+  function ribbon(g, j, f) {              // the path of paper j from its first ranked sample to sample position f
+    var val = M.val[j], last = Math.floor(f), s = 0, pts = [];
+    while (s <= last && M.rank[j][Math.min(M.n - 1, s + SMOOTH)] === 999) s++;     // below the lanes until its first ranked month
+    for (; s <= last; s++) pts.push([X(M.ts[s]), laneY(LN(j, s)), half(val[s])]);
+    if (f > last && last < M.n - 1) pts.push([X(M.ts[last] + (f - last) * STEP), laneY(LN(j, last)), half(at(val, f))]);
+    if (pts.length < 2) return null;
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1] - pts[0][2]);
+    var i; for (i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1] - pts[i][2]);
+    for (i = pts.length - 1; i >= 0; i--) g.lineTo(pts[i][0], pts[i][1] + pts[i][2]);
+    g.closePath(); return pts[pts.length - 1];
+  }
+  function draw() {
+    dirty = false;
+    headS = Math.floor(sampleAt(time));
+    var now = performance.now(), ease = 1 - Math.exp(-Math.min(200, now - lastDraw) / 110); lastDraw = now;
+    var g = ctx, f = sampleAt(time), xp = X(time), focus = selected >= 0 ? selected : hover, dimOthers = focus >= 0 && M.ever.indexOf(focus) >= 0, j, i;
+    g.clearRect(0, 0, width, height);
+    // axis
+    g.font = "11.5px " + C.ui; g.textBaseline = "alphabetic"; g.lineWidth = 1;
+    var gap = (x1 - x0) / (M.t1 - M.t0), every = gap < 26 ? 2 : 1, shortYear = gap < 44;
+    for (var y = Math.ceil(M.t0); y <= Math.floor(M.t1); y++) {
+      var x = Math.round(X(y)) + 0.5;
+      g.strokeStyle = C.rule; g.beginPath(); g.moveTo(x, top - 4); g.lineTo(x, height - 6); g.stroke();
+      if ((y - Math.ceil(M.t0)) % every) continue;
+      g.fillStyle = C["ink-3"]; g.textAlign = "center";
+      g.fillText(mode === "calendar" ? (shortYear ? "’" + String(y).slice(2) : String(y)) : y + " y", x, top - 10);
+    }
+    // ribbons: the leaders last, so they lie on top
+    g.save(); g.beginPath(); g.rect(0, top - 2, x1 + 1, height - top - 4); g.clip();
+    M.ever.slice().sort(function (a, b) { return M.rank[b][headS] - M.rank[a][headS]; }).forEach(function (q) {
+      var endF = mode === "age" ? Math.min(f, sampleAt(tEnd - born[q])) : f, head = ribbon(g, q, endF);
+      if (!head) return;
+      g.globalAlpha = dimOthers && q !== focus ? 0.16 : M.hue.has(q) ? 0.86 : 0.5; g.fillStyle = color(q); g.fill();
+      if (endF < f) {                                // younger than the clock: its count is frozen from here on
+        g.globalAlpha = dimOthers && q !== focus ? 0.12 : 0.6; g.strokeStyle = color(q); g.lineWidth = 1.2; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(head[0], head[1]);
+        for (i = Math.ceil(endF); i <= headS; i++) g.lineTo(X(M.ts[i]), laneY(LN(q, i)));
+        g.lineTo(xp, laneY(LN(q, headS))); g.stroke(); g.setLineDash([]);
+      }
+    });
+    g.restore(); g.globalAlpha = 1;
+
+    // overtakes of the paper in focus; otherwise the changes of leader
+    var marks = M.events.filter(function (e) { return e.t <= time && (focus >= 0 ? e.a === focus : e.to === 0); });
+    marks.forEach(function (e) {
+      var mx = X(e.t), my = laneY(LN(e.a, e.s));
+      g.fillStyle = C.bg; g.strokeStyle = color(e.a); g.lineWidth = 1.6; g.beginPath(); g.arc(mx, my, 4, 0, 7); g.fill(); g.stroke();
+    });
+    var flag = null;
+    if (focus < 0) flag = marks[marks.length - 1];
+    if (flag && !narrow) {
+      var fx = X(flag.t), fy = laneY(LN(flag.a, flag.s)), text = S.shortName(P[flag.a].t, 26) + " takes the lead, " + (mode === "calendar" ? label(flag.t) : "aged " + label(flag.t).trim());
+      g.font = "italic 13px " + C.display; var tw = g.measureText(text).width, left = fx - tw - 14 > x0;
+      var px = left ? fx - 10 - tw : fx + 10, py = fy + 18;
+      g.globalAlpha = 0.85; g.fillStyle = C.bg; g.beginPath(); g.rect(px - 5, py - 10, tw + 10, 20); g.fill(); g.globalAlpha = 1;
+      g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = C.ink; g.fillText(text, px, py);
+    }
+
+    // playhead
+    g.strokeStyle = C.accent; g.lineWidth = 1.2; g.beginPath(); g.moveTo(xp, 14); g.lineTo(xp, height - 6); g.stroke();
+
+    // the board: every ranked paper at the playhead, in its lane
+    g.textBaseline = "middle";
+    var nameX = x1 + (narrow ? 26 : 44), valX = width - 2;
+    // rows sit on whole ranks and slide when two papers swap; a hairline ties each row to its ribbon
+    var board = M.order[headS].slice(0, K + 1).map(function (q, i) { return { q: q, r: i, ln: i }; }), seen = new Set();
+    board.forEach(function (o) {
+      var was = rowAt.get(o.q); seen.add(o.q);
+      if (was == null || S.reduce || snap) was = o.r; else if (Math.abs(o.r - was) > 0.01) { was += (o.r - was) * ease; dirty = true; } else was = o.r;
+      rowAt.set(o.q, was); o.row = was;
+    });
+    rowAt.forEach(function (_, q) { if (!seen.has(q)) rowAt.delete(q); });
+    snap = false;
+    board.forEach(function (o) {
+      var q = o.q, ln = o.ln; if (o.row > K - 0.35) return;
+      var yy = laneY(o.row), a = Math.max(0, Math.min(1, (K - 0.35 - o.row) * 3)), v = M.val[q][headS], dim = dimOthers && q !== focus;
+      g.globalAlpha = a * (dim ? 0.35 : 1);
+      g.strokeStyle = color(q); g.lineWidth = 1; g.beginPath(); g.moveTo(xp + 3, laneY(ln)); g.lineTo(x1 + (narrow ? 4 : 10), yy); g.globalAlpha *= 0.4; g.stroke(); g.globalAlpha = a * (dim ? 0.35 : 1);
+      g.fillStyle = color(q); g.beginPath(); g.arc(x1 + (narrow ? 12 : 22), yy, M.hue.has(q) ? 4 : 3, 0, 7); g.fill();
+      g.textAlign = "right"; g.font = "600 13px " + C.ui; g.fillStyle = C.ink; var vt = fmt(v); g.fillText(vt, valX, yy);
+      var room = valX - g.measureText(vt).width - 10 - nameX;
+      g.textAlign = "left"; g.font = (q === focus ? "600 " : "500 ") + (narrow ? "13px " : "15px ") + C.display;
+      g.fillStyle = alive(q, time) ? C.ink : C["ink-3"]; g.fillText(fit(g, S.shortName(P[q].t, narrow ? 18 : 40), room), nameX, yy);
+    });
+    g.globalAlpha = 1;
+  }
+  function fit(g, s, w) { if (g.measureText(s).width <= w) return s; var lo = 0, hi = s.length; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (g.measureText(s.slice(0, m) + "…").width <= w) lo = m; else hi = m - 1; } return s.slice(0, lo).replace(/\s+$/, "") + "…"; }
+  function label(t) { if (mode === "calendar") return S.monthLabel(t); var m = Math.round(t * 12); return (m >= 12 ? Math.floor(m / 12) + " y " : "") + (m % 12 ? m % 12 + " mo" : m >= 12 ? "" : "0 mo"); }
+  (function frame() { if (dirty && M) draw(); requestAnimationFrame(frame); })();
+
+  /* pointer position inside the canvas */
+  function ex(e) { return e.clientX - canvas.getBoundingClientRect().left; }
+  function ey(e) { return e.clientY - canvas.getBoundingClientRect().top; }
+
+  // ---------- picking ----------
+  function pick(mx, my) {
+    var f = sampleAt(time);
+    if (mx > x1) {                                    // the board
+      var best = -1, bd = laneH * 0.5;
+      M.order[Math.floor(f)].slice(0, K).forEach(function (q, i) { var d = Math.abs(laneY(i) - my); if (d < bd) { bd = d; best = q; } });
+      return { j: best, f: f };
+    }
+    var t = M.t0 + (mx - x0) / (x1 - x0) * (M.t1 - M.t0); if (t > time || t < M.t0) return { j: -1 };
+    var fs = sampleAt(t), hit = -1, hd = Infinity;
+    M.ever.forEach(function (q) {
+      var ln = LN(q, Math.round(fs)); if (ln > K) return;
+      var d = Math.abs(laneY(ln) - my), lim = Math.max(7, half(at(M.val[q], fs)) + 2);
+      if (d < lim && d < hd) { hd = d; hit = q; }
+    });
+    return { j: hit, f: fs, t: t };
+  }
+  canvas.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var hit = pick(ex(e), ey(e));
+    if (hit.j !== hover) { hover = hit.j; dirty = true; }
+    canvas.classList.toggle("pointing", hit.j >= 0);
+    if (hit.j < 0 || ex(e) > x1) { tip.hide(); return; }
+    var r = M.rank[hit.j][Math.round(hit.f)];
+    tip.show(ex(e), ey(e), [el("div", "t-name", P[hit.j].t), el("div", "t-meta", label(hit.t) + " · " + fmt(at(M.val[hit.j], hit.f)) + " citing papers" + (r < 999 ? " · #" + (r + 1) : ""))]);
+  });
+  canvas.addEventListener("pointerleave", function () { if (hover >= 0) { hover = -1; dirty = true; } tip.hide(); });
+  canvas.addEventListener("click", function (e) {
+    var hit = pick(ex(e), ey(e));
+    if (hit.j >= 0) choose(hit.j === selected ? -1 : hit.j);
+    else if (ex(e) <= x1 && ex(e) >= x0) { player.stop(); player.set(M.t0 + (ex(e) - x0) / (x1 - x0) * (M.t1 - M.t0)); }
+    else choose(-1);
+  });
+
+  // ---------- side panel ----------
+  var paperPicker = S.picker($("paperBtn"), function (j) { choose(j); });
+  function choose(j) { selected = j; paperPicker.set(j < 0 ? "" : String(j)); dirty = true; panel(); if (j >= 0) S.announce(P[j].t + " selected"); }
+  $("dClose").addEventListener("click", function () { choose(-1); });
+  function eventRow(e, text, sub) {
+    var li = el("li"), b = el("button", "row-btn"); b.type = "button";
+    b.append(el("span", "nm", text), el("span", "ct date", label(e.t)), el("span", "sub", sub));
+    b.addEventListener("click", function () { player.stop(); player.set(Math.min(M.t1, e.t + 0.25)); });
+    li.append(b); return li;
+  }
+  function panel() { S.keepFocus(document.querySelector(".side"), fill); }
+  function fill() {
+    if (!M) return;
+    var f = Math.floor(sampleAt(time)), lead = M.order[f][0];
+    $("fLeadK").textContent = mode === "calendar" ? "Leader, " + label(time) : "Leader " + label(time).trim() + " after publication";
+    $("fLead").textContent = lead != null ? P[lead].t : "No citations yet";
+    $("fLeadS").textContent = lead != null ? fmt(M.val[lead][f]) + " citing papers" : "";
+    var open = selected >= 0; $("detail").hidden = !open; $("eventsSec").hidden = open;
+    if (!open) {
+      var ev = M.events.filter(function (e) { return e.to <= 2; });
+      $("events").replaceChildren.apply($("events"), ev.map(function (e) { return eventRow(e, S.shortName(P[e.a].t, 40), "passes " + S.shortName(P[e.b].t, 34) + " for #" + (e.to + 1)); }));
+      $("eventsSec").hidden = !ev.length;
+      return;
+    }
+    var p = P[selected], r = M.rank[selected][f], best = 999, bestS = 0, firstIn = -1, s;
+    for (s = 0; s < M.n; s++) { var q = M.rank[selected][s]; if (q < best) { best = q; bestS = s; } if (firstIn < 0 && q < K) firstIn = s; }
+    $("dName").replaceChildren(S.paperLink(selected));
+    $("dSub").textContent = (p.y ? "Published " + p.y + " · " : "") + fmt(p.n) + " citing papers";
+    function chip(v, k) { var c = el("div", "chip"); c.append(el("b", null, v), el("span", null, k)); return c; }
+    var chips = [chip(r < 999 ? "#" + (r + 1) : "–", mode === "calendar" ? "in " + label(time) : "at " + label(time).trim())];
+    if (best < 999) chips.push(chip("#" + (best + 1), "best, from " + label(M.ts[bestS]).trim()));
+    if (firstIn >= 0) chips.push(chip(label(M.ts[firstIn]).trim(), "entered the top " + K));
+    $("dChips").replaceChildren.apply($("dChips"), chips);
+    var mine = M.events.filter(function (e) { return e.a === selected; });
+    $("dPassH").hidden = !mine.length;
+    $("dPass").replaceChildren.apply($("dPass"), mine.map(function (e) { return eventRow(e, "Passes " + S.shortName(P[e.b].t, 36), "for #" + (e.to + 1) + " with " + fmt(M.val[e.a][e.s])); }));
+  }
+
+  // ---------- clock ----------
+  var player = null, panelTimer = 0;
+  player = S.player({ button: $("playBtn"), slider: slider, when: $("when"), t0: 0, t1: 1, seconds: 26,
+    label: function (t) { return M ? [mode === "calendar" ? label(t) : label(t).trim() + " after publication", ""] : ["", ""]; },
+    onTime: function (t, isPlaying) {
+      time = t; playing = isPlaying; dirty = true;
+      if (!isPlaying) { panel(); return; }
+      if (!panelTimer) panelTimer = setTimeout(function () { panelTimer = 0; panel(); }, 250);
+    } });
+  S.seg($("modeSeg"), "mode", function (m) { player.stop(); mode = m; selected = -1; paperPicker.set(""); rebuild(); dirty = true; S.announce(m === "calendar" ? "Calendar clock" : "Every paper starts at its publication"); });
+
+  $("lede").append("Rank by cumulative citations, month by month, for the papers of " + V.owner);
+  $("aboutBody").append(
+    el("p", null, "Each ribbon is one paper. Its lane is its rank among " + V.owner + "’s " + N + " papers by the number of papers citing it so far; its thickness grows with the square root of that number. Where two ribbons cross, one paper overtakes the other. The top " + 12 + " lanes are shown (8 on a narrow screen); a ribbon that leaves them runs off the bottom."),
+    el("p", null, "“Calendar” lines the papers up by date. “Since publication” starts every paper at its own publication, so papers are compared at the same age; a paper younger than the clock keeps its present count, drawn as a dotted line."),
+    el("p", null, "Counts are sampled twice a month and lanes are smoothed over about six months, so a crossing is drawn as a gentle curve. An overtake is listed when the new order holds for at least six months."),
+    el("p", null, "A paper is ranked from its tenth citation, which keeps the early years from being a tangle of ones and twos. A paper’s clock starts in its publication year, or up to two years earlier when a preprint was already cited. A citation dated before that (a metadata error upstream) is counted from the start of the clock. " + V.stats.undated + " undated citing papers join at the end. The citations of papers known only by year are spread evenly over that year. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
+  S.about($("aboutBtn"), $("about"));
+
+  S.onEscape(function () { if (selected >= 0) choose(-1); });
+  S.onTheme(function () { dirty = true; });
+  new ResizeObserver(layout).observe(wrap);
+  addEventListener("resize", layout);
+  layout();
+})();
+</script>
+</body>
+</html>

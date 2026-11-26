@@ -1,0 +1,55 @@
+citation_vis:
+  eyebrow: "Interactive Data Visualization"
+  title: "Citation Geography"
+  subtitle: "— Where My Work Is Read"
+  url: "/misc/citations_vis/"
+  cta: "Open Full Index"
+  description: "Tracing the global footprint of papers that cite my research across cities, institutions, and years — presented in eight distinct interactive views, from an unfolding 3D globe to a playable sonic vinyl record."
+  stats:
+    citing_works: "11,423"
+    cities: "1,307"
+    countries: "98"
+    institutions: "3,083"
+    snapshot: "2026-11"
+  views:
+    - name: "Atlas"
+      file: "atlas.html"
+      blurb: "3D globe & yearly replay"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-6 5-6 29 0 34M24 7c6 5 6 29 0 34"/></svg>'
+    - name: "Reach"
+      file: "reach.html"
+      blurb: "Distance & bearing from Beijing"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="19"/><path d="M24 24l12-9M24 24l-5 15"/></svg>'
+    - name: "Story"
+      file: "story.html"
+      blurb: "Illustrated scrollytelling"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="20" cy="12" r="2.5"/><circle cx="12" cy="20" r="2.5"/><circle cx="28" cy="30" r="2.5"/><circle cx="36" cy="30" r="2.5"/><circle cx="28" cy="38" r="2.5"/><circle cx="36" cy="38" r="2.5"/><circle cx="36" cy="22" r="2.5"/></svg>'
+    - name: "Flow"
+      file: "flow.html"
+      blurb: "Paper-to-country ribbons"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12c16 0 16 12 32 12M8 24c16 0 16-12 32-12M8 36c16 0 16 0 32 0"/></svg>'
+    - name: "Constellation"
+      file: "constellation.html"
+      blurb: "Co-citation star rings"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="26" r="3"/><circle cx="20" cy="26" r="9"/><circle cx="20" cy="26" r="15"/><circle cx="41" cy="9" r="3"/><path d="M31 15l7-4"/></svg>'
+    - name: "Race"
+      file: "race.html"
+      blurb: "Citation rank trajectories"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12c16 0 20 22 36 22M6 34c16 0 20-22 36-22M6 24h36"/></svg>'
+    - name: "Regulars"
+      file: "regulars.html"
+      blurb: "Authors who keep citing"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h4M16 14h4M16 9h4M28 14h4M36 14h4M36 9h4M36 4h4M8 30h4M20 30h4M28 30h4M28 25h4M12 44h4M24 44h4M24 39h4M36 44h4" stroke-width="3.4"/></svg>'
+    - name: "Record"
+      file: "record.html"
+      blurb: "Playable sonic vinyl"
+      svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1"/><path d="M24 11a13 13 0 0 1 13 13"/></svg>'
+
+# Optional extra standalone items (e.g. future HTML demos under /misc/<name>/ or external tools):
+# extra_items:
+#   - title: "Another Interactive Toy"
+#     url: "/misc/my_toy/"
+#     date: "2027.01"
+#     tag: "Interactive"
+#     summary: "One-line description of what it does."
+extra_items: []

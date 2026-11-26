@@ -159,6 +159,11 @@ collections:
   mem:
     output: true
     permalink: /mem/:year/:title/
+  misc:
+    defaults:
+      layout: post
+    output: true
+    permalink: /misc/:title/
 
 # 如果mem需要显示标签和分类
 display_mem_tags: [Conference]
@@ -248,6 +253,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "misc/citations_vis"
+    values:
+      sitemap: false
 
 sass:
   sass_dir: _sass
@@ -260,7 +269,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  # exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["misc/citations_vis/**"]
 
 # -----------------------------------------------------------------------------
 # Terser
