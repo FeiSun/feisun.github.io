@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Citation Reach</title>
+<script>try{var c=localStorage.getItem("theme");if(c==="light"||c==="dark")document.documentElement.setAttribute("data-theme",c);}catch(e){}</script>
 <meta name="color-scheme" content="light dark">
 <style>
 :root {
@@ -277,7 +278,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       <button type="button" data-scale="sqrt" aria-pressed="false">Square root</button>
     </div>
     <button type="button" class="text-btn" id="aboutBtn">About the data</button>
-    <a class="icon-btn" href="index.html" aria-label="All versions" title="All versions"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
+    <a class="icon-btn" href="index.html" aria-label="All views" title="All views"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
     <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"></button>
   </div>
 </header>
@@ -348,7 +349,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   </aside>
 </main>
 
-<footer class="foot"><a href="index.html">All versions</a></footer>
+<footer class="foot"><a href="index.html">All views</a></footer>
 
 <dialog id="about" aria-labelledby="aboutH">
   <button type="button" class="icon-btn close" id="aboutClose" aria-label="Close">
@@ -1376,7 +1377,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     body.append(el("p", null, "Papers citing " + D.owner + "'s Google Scholar list (" + (D.scholar_count || "") + " entries), matched to OpenAlex works and their citing works. Snapshot of " + asOfTxt + "; works dated later are shown at the snapshot date."));
     var ul = el("ul");
     [
-      fmt(st.citing_works || D.works.length) + " citing papers; " + fmt(st.mapped_works || finalPlaced) + " have at least one author affiliation with a known city. " + fmt(st.no_affiliation_works != null ? st.no_affiliation_works : 744) + " have no affiliation and cannot be placed, so they are not on the map or in any distance figure.",
+      fmt(st.citing_works || D.works.length) + " citing papers; " + fmt(st.mapped_works || finalPlaced) + " have at least one author affiliation with a known city. " + fmt(st.no_affiliation_works != null ? st.no_affiliation_works : D.works.filter(function (w) { return !(w.inst && w.inst.length); }).length) + " have no affiliation and cannot be placed, so they are not on the map or in any distance figure.",
       "A citing paper counts once per city: a paper with authors in several cities counts in each, so city totals sum to more than the number of papers. Countries count each paper once per country.",
       "Distance figures (median, histogram, the within-distance readout) count each paper once, at its author city nearest to " + home.label + ".",
       "The rose outside the rim sums city citations per 10° of bearing, leaving out the home city.",

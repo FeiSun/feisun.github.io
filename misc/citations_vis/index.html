@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <meta name="referrer" content="no-referrer">
 <title>Citation Geography</title>
-<script>try{const c=localStorage.getItem('theme');document.documentElement.dataset.theme=c==="light"||c==="dark"?c:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}</script>
+<script>{let c=null;try{c=localStorage.getItem('theme');}catch(e){}document.documentElement.dataset.theme=c==="light"||c==="dark"?c:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}</script>
 <style>
 :root{--bg:#06080d;--ink:#ece8df;--ink-2:#b4b0a7;--muted:#8a909c;--hair:#1d232e;--accent:#ffb76b;--accent-2:#ffd9a8;--sel:#6b4a26;
  --serif:"Iowan Old Style","New York","Palatino",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
@@ -77,11 +77,11 @@ const t=$('title'),em=document.createElement('em');em.textContent=D.owner;t.appe
 $('lede').append(num(D.stats.citing_works),' papers have cited it, from ',num(D.stats.cities),' cities in ',num(D.stats.countries),' countries and regions. '+(['','One way','Two ways','Three ways','Four ways','Five ways','Six ways','Seven ways','Eight ways','Nine ways','Ten ways'][document.querySelectorAll('ol li').length]||'Several ways')+' to look at the same data.');
 if(D.home)$('homeLabel').textContent=D.home;
 $('snap').textContent='Snapshot '+String(D.manifest.as_of||'').slice(0,10);
-const q=matchMedia('(prefers-color-scheme: light)');let choice=null;try{choice=localStorage.getItem('theme');}catch(e){}
+const q=matchMedia('(prefers-color-scheme: dark)');let choice=null;try{choice=localStorage.getItem('theme');}catch(e){}
 function apply(m){document.documentElement.dataset.theme=m;const b=$('theme');b.dataset.mode=m;b.setAttribute('aria-label',m==='dark'?'Switch to light theme':'Switch to dark theme');}
-apply(choice==='light'||choice==='dark'?choice:(q.matches?'light':'dark'));
-q.addEventListener?.('change',e=>{if(!choice)apply(e.matches?'light':'dark');});
-addEventListener('storage',e=>{if(e.key!=='theme')return;choice=e.newValue==='light'||e.newValue==='dark'?e.newValue:null;apply(choice||(q.matches?'light':'dark'));});
+apply(choice==='light'||choice==='dark'?choice:(q.matches?'dark':'light'));
+q.addEventListener?.('change',e=>{if(!choice)apply(e.matches?'dark':'light');});
+addEventListener('storage',e=>{if(e.key!=='theme')return;choice=e.newValue==='light'||e.newValue==='dark'?e.newValue:null;apply(choice||(q.matches?'dark':'light'));});
 $('theme').addEventListener('click',()=>{choice=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',choice);}catch(e){}apply(choice);});
 </script>
 </body>
