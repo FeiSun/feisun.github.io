@@ -1,10 +1,10 @@
 citation_vis:
-  eyebrow: "Interactive Data Visualization"
-  title: "Citation Geography"
-  subtitle: "— Where My Work Is Read"
+  eyebrow: "Interactive Exploration · 8 Views"
+  title: "Citation Visualization"
+  subtitle: "— Where & How My Work Is Read"
   url: "/misc/citations_vis/"
   cta: "Open Full Index"
-  description: "Tracing the global footprint of papers that cite my research across cities, institutions, and years — presented in eight distinct interactive views, from an unfolding 3D globe to a playable sonic vinyl record."
+  description: "Exploring the papers that cite my research across geography, institutions, co-citations, and time — presented in eight distinct interactive views, from an unfolding 3D globe to a playable sonic vinyl record."
   stats:
     citing_works: "11,423"
     cities: "1,307"
