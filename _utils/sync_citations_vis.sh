@@ -14,16 +14,40 @@ fi
 mkdir -p "${DEST_DIR}"
 rsync -av --delete "${SRC_DIR}/" "${DEST_DIR}/"
 
-# Automatically refresh summary numbers in _data/misc.yml from index.html
+# Automatically refresh summary numbers in _data/misc.yml and inject Home button into index.html
 python3 - "${DEST_DIR}/index.html" "${DATA_YML}" <<'PY'
 import json
 import re
 import sys
 from pathlib import Path
 
-index_html = Path(sys.argv[1]).read_text(encoding="utf-8")
+index_path = Path(sys.argv[1])
+index_html = index_path.read_text(encoding="utf-8")
 yml_path = Path(sys.argv[2])
 yml_text = yml_path.read_text(encoding="utf-8")
+
+# Ensure index.html includes the circular Home button back to personal homepage (/)
+if 'href="/"' not in index_html:
+    index_html = index_html.replace(
+        ".theme{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;transition:color .2s,border-color .2s}\n.theme:hover{color:var(--ink);border-color:var(--accent)}\n.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}",
+        ".acts{flex:none;display:flex;align-items:center;gap:10px}\n.icon-btn,.theme{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;text-decoration:none;transition:color .2s,border-color .2s}\n.icon-btn:hover,.theme:hover{color:var(--ink);border-color:var(--accent)}\n.icon-btn svg,.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}",
+    )
+    index_html = index_html.replace(
+        "footer{width:min(1080px,100% - 40px);margin:0 auto;padding:44px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}",
+        "footer{width:min(1080px,100% - 40px);margin:0 auto;padding:44px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}\nfooter a{color:inherit;text-decoration:none;transition:color .2s}\nfooter a:hover{color:var(--accent)}",
+    )
+    index_html = re.sub(
+        r'(<button class="theme" id="theme"[^>]*>.*?</button>)',
+        r'<div class="acts">\n   <a class="icon-btn" href="/" aria-label="Back to homepage" title="Back to Fei Sun\'s homepage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>\n   \1\n  </div>',
+        index_html,
+        count=1,
+    )
+    index_html = index_html.replace(
+        "<span>Google Scholar · OpenAlex · Natural Earth</span>",
+        '<span><a href="/">Homepage</a> · <a href="/misc/">Misc</a> · Google Scholar · OpenAlex · Natural Earth</span>',
+    )
+    index_path.write_text(index_html, encoding="utf-8")
+    print("Injected Home button and footer links into index.html")
 
 m = re.search(r"window\.CITATION_DATA=(\{.*?\});</script>", index_html)
 if not m:

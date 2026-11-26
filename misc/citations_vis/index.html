@@ -22,9 +22,10 @@ h1{margin:0;font:400 clamp(36px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.0
 h1 em{font-style:normal;color:var(--accent)}
 .lede{margin:22px 0 0;color:var(--ink-2);max-width:52ch;font-size:17px}
 .lede .num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
-.theme{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;transition:color .2s,border-color .2s}
-.theme:hover{color:var(--ink);border-color:var(--accent)}
-.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acts{flex:none;display:flex;align-items:center;gap:10px}
+.icon-btn,.theme{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;text-decoration:none;transition:color .2s,border-color .2s}
+.icon-btn:hover,.theme:hover{color:var(--ink);border-color:var(--accent)}
+.icon-btn svg,.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .theme .sun{display:none}.theme[data-mode=dark] .sun{display:block}.theme[data-mode=dark] .moon{display:none}
 ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
 li a{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;align-items:center;gap:28px;padding:30px 0;border-bottom:1px solid var(--hair);color:inherit;text-decoration:none}
@@ -37,6 +38,8 @@ li a:hover .mark,li a:focus-visible .mark{color:var(--accent);transform:rotate(-
 .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
 li a:hover .go{transform:translateX(6px);color:var(--accent)}
 footer{width:min(1080px,100% - 40px);margin:0 auto;padding:44px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:inherit;text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--accent)}
 @media (max-width:640px){header{padding:44px 0 36px}li a{grid-template-columns:3rem minmax(0,1fr);gap:18px;padding:24px 0;align-items:start}.mark{margin-top:2px}.mark{width:3rem;height:3rem}.go{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -48,7 +51,10 @@ footer{width:min(1080px,100% - 40px);margin:0 auto;padding:44px 0 40px;color:var
    <h1 id="title"></h1>
    <p class="lede" id="lede"></p>
   </div>
-  <button class="theme" id="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="moon" viewBox="0 0 16 16"><path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z"/></svg></button>
+  <div class="acts">
+   <a class="icon-btn" href="/" aria-label="Back to homepage" title="Back to Fei Sun's homepage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
+   <button class="theme" id="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="moon" viewBox="0 0 16 16"><path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z"/></svg></button>
+  </div>
  </header>
  <ol>
   <li><a href="atlas.html"><span class="mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-6 5-6 29 0 34M24 7c6 5 6 29 0 34"/></svg></span><span><span class="name">Atlas</span><span class="desc">A globe that unfolds into a live street-level map. Replay how citations spread year by year, and search any city, country or institution.</span></span><span class="go"><svg viewBox="0 0 22 22"><path d="M4 11h14M13 6l5 5-5 5"/></svg></span></a></li>
@@ -61,7 +67,7 @@ footer{width:min(1080px,100% - 40px);margin:0 auto;padding:44px 0 40px;color:var
   <li><a href="record.html"><span class="mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1"/><path d="M24 11a13 13 0 0 1 13 13"/></svg></span><span><span class="name">Record</span><span class="desc">One revolution a year, and every citation a cut in the groove. Play it, scratch it, listen.</span></span><span class="go"><svg viewBox="0 0 22 22"><path d="M4 11h14M13 6l5 5-5 5"/></svg></span></a></li>
  </ol>
 </div>
-<footer><span id="snap"></span><span>Google Scholar · OpenAlex · Natural Earth</span></footer>
+<footer><span id="snap"></span><span><a href="/">Homepage</a> · <a href="/misc/">Misc</a> · Google Scholar · OpenAlex · Natural Earth</span></footer>
 <script>window.CITATION_DATA={"owner":"Fei Sun","home":"Beijing","stats":{"citing_works":11423,"mapped_works":10672,"unmapped_works":751,"cities":1307,"countries":98,"no_affiliation_works":751,"possibly_truncated_works":1,"institution_count":3083},"manifest":{"as_of":"2026-11-26T12:14:19.250349+00:00"}};</script>
 <script>
 "use strict";
