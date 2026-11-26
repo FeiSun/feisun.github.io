@@ -923,7 +923,7 @@ window.PaperPicker=function(o){
     } });
 
   // ---------- about ----------
-  $("lede").append(el("b", null, fmt(V.stats.works)), " papers citing " + V.owner + ", ringed around the " + N + " papers they cite");
+  $("lede").append(el("b", null, fmt(V.stats.works)), " papers citing " + V.owner + ", ringed around the " + P.filter(function (p) { return p.n > 0; }).length + " papers they cite");
   $("aboutBody").append(
     el("p", null, "Each star is one of " + V.owner + "’s papers. Every paper that cites it is a dot in its halo. The dots are laid out in the order they were published, from the centre outwards, so the halo is made of rings, one per calendar year. Every dot takes the same room, so the area of a ring is the number of citations that year."),
     el("p", null, fmt(V.stats.multi) + " of the " + fmt(V.stats.works) + " citing papers cite two or more of these papers. They are drawn in the accent colour, once in each halo, on the side of the ring that faces the other papers they cite. Within a ring their distance from the centre carries no further meaning."),
