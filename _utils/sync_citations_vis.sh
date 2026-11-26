@@ -2,7 +2,17 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SRC_DIR="${1:-/Users/ofey/Research/citation_trend/citation vis/profiles/feisun/site}"
+AUTO_PUSH=false
+SRC_DIR="/Users/ofey/Research/citation_trend/citation vis/profiles/feisun/site"
+
+for arg in "$@"; do
+  if [[ "${arg}" == "--push" ]]; then
+    AUTO_PUSH=true
+  else
+    SRC_DIR="${arg}"
+  fi
+done
+
 DEST_DIR="${REPO_ROOT}/misc/citations_vis"
 DATA_YML="${REPO_ROOT}/_data/misc.yml"
 
@@ -38,7 +48,7 @@ if 'href="/"' not in index_html:
     )
     index_html = re.sub(
         r'(<button class="theme" id="theme"[^>]*>.*?</button>)',
-        r'<div class="acts">\n   <a class="icon-btn" href="/" aria-label="Back to homepage" title="Back to Fei Sun\'s homepage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>\n   \1\n  </div>',
+        '<div class="acts">\\n   <a class="icon-btn" href="/" aria-label="Back to homepage" title="Back to Fei Sun\'s homepage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>\\n   \\1\\n  </div>',
         index_html,
         count=1,
     )
@@ -78,3 +88,20 @@ for key, val in updates.items():
 yml_path.write_text(yml_text, encoding="utf-8")
 print("Updated _data/misc.yml stats:", updates)
 PY
+
+cd "${REPO_ROOT}"
+echo ""
+echo "Changed files:"
+git status -s misc/citations_vis _data/misc.yml
+
+if [[ "${AUTO_PUSH}" == "true" ]]; then
+  if [[ -n "$(git status --porcelain misc/citations_vis _data/misc.yml)" ]]; then
+    SNAP_DATE="$(date +%Y-%m-%d)"
+    git add misc/citations_vis _data/misc.yml
+    git commit -m "chore(misc): sync citation visualization (${SNAP_DATE})"
+    git push
+    echo "Committed and pushed to GitHub."
+  else
+    echo "No changes to commit."
+  fi
+fi
