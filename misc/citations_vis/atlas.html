@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <title>Citation Atlas</title>
-<script>try{if(new URLSearchParams(location.search).has('embed'))document.documentElement.dataset.embed='';const c=localStorage.getItem('theme');document.documentElement.dataset.theme=c==="light"||c==="dark"?c:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}</script>
+<script>try{if(new URLSearchParams(location.search).has('embed'))document.documentElement.dataset.embed='';}catch(e){}{let c=null;try{c=localStorage.getItem('theme');}catch(e){}document.documentElement.dataset.theme=c==="light"||c==="dark"?c:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}</script>
 <style>
 :root{
  --bg:#05070c;--bg-2:#0a0e16;--ink:#ece8df;--ink-2:#b9b6ae;--muted:#8a909c;--hair:#1c222d;--hair-2:#2a313d;
@@ -230,7 +230,7 @@ html[data-embed] .scroll{padding:0 20px 20px}
    <p class="sub" id="sub"></p>
   </div>
   <a class="full" href="atlas.html" target="_top">Open full page<svg viewBox="0 0 14 14"><path d="M5 3h6v6M11 3 3.5 10.5"/></svg></a>
-  <span class="acts"><a class="icon home" href="index.html" aria-label="All versions" title="All versions"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
+  <span class="acts"><a class="icon home" href="index.html" aria-label="All views" title="All views"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
   <button class="icon theme" id="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="moon" viewBox="0 0 16 16"><path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z"/></svg></button></span>
  </header>
  <div class="map" id="mapbox">
@@ -276,7 +276,7 @@ html[data-embed] .scroll{padding:0 20px 20px}
   <div id="coverage"></div>
  </div>
 </section>
-<footer class="foot"><span id="foot-left"></span><span><a href="index.html">All versions</a> · OpenAlex · <span id="credit"></span></span></footer>
+<footer class="foot"><span id="foot-left"></span><span><a href="index.html">All views</a> · OpenAlex · <span id="credit"></span></span></footer>
 
 <style>
 /* paper picker: a searchable list of the cited papers, opened from a button (or Ctrl/Cmd-K).
@@ -450,7 +450,7 @@ function derive(){
  for(const w of fw){const cs=new Set(w.cities.map(id=>cityById.get(id).country||''));for(const k of cs){if(!cmap.has(k))cmap.set(k,[]);cmap.get(k).push(w.t);}}
  const countries=[...cmap].map(([code,ts])=>({code,ts:ts.sort((a,b)=>a-b)}));
  const allT=fw.map(w=>w.t).sort((a,b)=>a-b),mappedT=fw.filter(w=>w.cities.length).map(w=>w.t).sort((a,b)=>a-b),mapped=mappedT.length;
- const perYear=[];for(let y=Y0;y<=Y1;y++)perYear.push(0);for(const w of fw){const y=Math.min(Y1,Math.floor(w.t));if(y>=Y0)perYear[y-Y0]++;}
+ const perYear=[];for(let y=Y0;y<=Y1;y++)perYear.push(0);for(const w of fw){if(w.undated)continue;const y=Math.min(Y1,Math.floor(w.t));if(y>=Y0)perYear[y-Y0]++;}   // undated works have no year
  const byCode=new Map(countries.map(x=>[x.code,x])),events=cities.slice().sort((a,b)=>a.first-b.first);
  const im=new Map();for(const w of fw)for(const i of w.inst){if(!instCity.has(i)||!INST[i])continue;if(!im.has(i))im.set(i,[]);im.get(i).push(w.t);}
  const insts=[...im].map(([id,ts])=>({id,ts:ts.sort((a,b)=>a-b),x:INST[id],c:instCity.get(id)}));
@@ -482,11 +482,11 @@ function applyTheme(t){const changed=t!==theme||!glowWarm;theme=t;P=PALETTES[t];
  const b=$('theme');if(b){b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');b.dataset.mode=t;}
  if(map&&changed)map.setStyle(TILES[t],{diff:false});
  if(themeReady)kick(60);}
-const themeQuery=matchMedia('(prefers-color-scheme: light)');let themeChoice=null;
+const themeQuery=matchMedia('(prefers-color-scheme: dark)');let themeChoice=null;
 try{themeChoice=localStorage.getItem('theme');}catch(e){}
-applyTheme(themeChoice==='light'||themeChoice==='dark'?themeChoice:(themeQuery.matches?'light':'dark'));
-themeQuery.addEventListener?.('change',e=>{if(!themeChoice)applyTheme(e.matches?'light':'dark');});
-addEventListener('storage',e=>{if(e.key!=='theme')return;themeChoice=e.newValue==='light'||e.newValue==='dark'?e.newValue:null;applyTheme(themeChoice||(themeQuery.matches?'light':'dark'));});
+applyTheme(themeChoice==='light'||themeChoice==='dark'?themeChoice:(themeQuery.matches?'dark':'light'));
+themeQuery.addEventListener?.('change',e=>{if(!themeChoice)applyTheme(e.matches?'dark':'light');});
+addEventListener('storage',e=>{if(e.key!=='theme')return;themeChoice=e.newValue==='light'||e.newValue==='dark'?e.newValue:null;applyTheme(themeChoice||(themeQuery.matches?'dark':'light'));});
 $('theme').addEventListener('click',()=>{themeChoice=theme==='dark'?'light':'dark';try{localStorage.setItem('theme',themeChoice);}catch(e){}applyTheme(themeChoice);});
 
 const HOME_VIEW=()=>({center:[home?home.lon+15:120,24],zoom:Math.max(.55,Math.log2(Math.max(320,W)/560))});

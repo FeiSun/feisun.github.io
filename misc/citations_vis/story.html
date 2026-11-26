@@ -201,7 +201,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<a class="theme-btn home" href="index.html" aria-label="All versions" title="All versions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 11.25 12 4.5l8.25 6.75M6 9.75V19.5h4.5v-5.25h3v5.25H18V9.75"/></svg></a>
+<a class="theme-btn home" href="index.html" aria-label="All views" title="All views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 11.25 12 4.5l8.25 6.75M6 9.75V19.5h4.5v-5.25h3v5.25H18V9.75"/></svg></a>
 <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">
   <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
   <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -259,7 +259,7 @@ button,input,select{font:inherit;color:inherit}
   <div id="aboutBody"></div>
 </section>
 </main>
-<footer class="foot"><a href="index.html">All versions</a></footer>
+<footer class="foot"><a href="index.html">All views</a></footer>
 
 <style>
 /* paper picker: a searchable list of the cited papers, opened from a button (or Ctrl/Cmd-K).
@@ -718,7 +718,7 @@ var STEPS=[
   g:['Cities citing through '+F.split,fmt(F.preWorks)+' papers'],
   f:{kind:'map',pick:function(w){return w.yr!=null&&w.yr<=F.split?1:0;}}},
  F.slow&&{chap:['II','The breakout'],h:'Then it took off',
-  text:[P([String(F.split)+' brought ',{b:fmt(yc(F.split))},' citing papers. ',String(F.split+1)+' brought ',{b:fmt(yc(F.split+1))},', and every year since has topped the one before it'+(function(){for(var i=1;i<takeYears.length;i++)if(yc(takeYears[i])<=yc(takeYears[i-1]))return false;return true;}()?'':' in most years')+'.']),
+  text:[P([String(F.split)+' brought ',{b:fmt(yc(F.split))},' citing papers. ',String(F.split+1)+' brought ',{b:fmt(yc(F.split+1))},(function(){var up=0,n=0;for(var i=1;i<takeYears.length;i++){if(takeYears[i]>=ASOF_Y)continue;n++;if(yc(takeYears[i])>yc(takeYears[i-1]))up++;}return !n?'':up===n?(n===1?', and the full year since topped it':', and every full year since has topped the one before it'):!up?(n===1?', and the full year since did not top it':', but no full year since has topped the one before it'):', and '+up+' of the '+n+' full years since have topped the one before';}())+'.']),
         P([{b:pct(F.postWorks,dated.length)},' of all dated citing papers appeared from ',String(F.split+1),' on. ',String(F.years[peakIdx]),' has the most so far: ',{b:fmt(F.perYear[peakIdx])},(F.years[peakIdx]===ASOF_Y?', with the year not yet over when the data was taken on '+asofText+'.':'.')]),
         P(['Here each paper is a single dot, however many cities it came from, and the ',{b:fmt(F.unplacedDated)},' with no listed affiliation join in.'])],
   g:['Citing papers per year','One dot per paper'+(F.undated?'; '+fmt(F.undated)+' undated papers not shown':'')],
@@ -728,7 +728,7 @@ var STEPS=[
         P(['They come from ',{b:fmt(P1.cities)},' cities in ',{b:fmt(P1.countries)},' countries and regions.'])],
   g:['Cities citing '+quoted(P1.G.title),fmt(P1.G.n)+' papers'],
   f:{kind:'map',color:P1.col,pick:function(w){return w.gs.indexOf(P1.G.key)>=0?1:0;}}},
- P2&&{h:(P2.G.n<P1.G.n?'Fewer citations, ':'More citations, ')+(P2.countries>P1.countries?'more':P2.countries===P1.countries?'as many':'fewer')+' countries',
+ P2&&{h:(P2.G.n<P1.G.n?'Fewer citations, ':'As many citations, ')+(P2.countries>P1.countries?'more':P2.countries===P1.countries?'as many':'fewer')+' countries',
   text:[P([{sw:P2.col},{q:P2.G.title},' (',String(P2.G.year),') has ',{b:fmt(P2.G.n)},' citing papers, ',pct(P2.G.n,P1.G.n),' as many as the paper above.']),
         P(['Yet they come from ',{b:fmt(P2.countries)},' countries and regions, against ',{b:fmt(P1.countries)},' for the paper above, and ',{b:fmt(P2.cities)},' cities.'])],
   g:['Cities citing '+quoted(P2.G.title),fmt(P2.G.n)+' papers'],
@@ -753,12 +753,12 @@ var STEPS=[
   g:[homeCountry,'All citing papers'],
   f:{kind:'map',bbox:geoBox(homeIdx,30,18),hl:[F.home],labels:homeIdx.map(function(i){return {i:i,text:CITIES[i].name};})}},
  F.instTop.length>=3&&{h:'Labs and universities',
-  text:[P([F.instTop[0].name+' has the most citing papers, ',{b:fmt(F.instTop[0].n)},', just ahead of ',F.instTop[1].name,' (',fmt(F.instTop[1].n),') and ',F.instTop[2].name,' (',fmt(F.instTop[2].n),').']),
+  text:[P([F.instTop[0].name+' has the most citing papers, ',{b:fmt(F.instTop[0].n)},(F.instTop[1].n>=0.9*F.instTop[0].n?', just ahead of ':', ahead of '),F.instTop[1].name,' (',fmt(F.instTop[1].n),') and ',F.instTop[2].name,' (',fmt(F.instTop[2].n),').']),
         P(['A paper counts once for each institution among its authors; ',{b:fmt(F.instCount)},' institutions appear in all.'])],
   g:['Top institutions','One dot per paper with an author there'],f:{kind:'labs'}},
  farC&&{h:'Almost the other side of the world',
   text:[P(['The farthest citing city is ',{b:farC.name},', ',country(farC.country).name,', ',{b:fmt(F.far[0].d)+' km'},' from ',D.home.label,'. That is about ',fmt(Math.round(F.farAnti/10)*10),' km from the point exactly opposite on the globe.']),
-        P([F.farContN===F.far.length?'All '+(F.far.length===10?'ten':F.far.length)+' farthest cities are in ':String(F.farContN)+' of the ten farthest cities are in ',F.farCont,'.'])],
+        P([F.farContN===F.far.length?(F.far.length===1?'The farthest city is in ':'All '+(F.far.length===10?'ten':F.far.length)+' farthest cities are in '):String(F.farContN)+' of the '+(F.far.length===10?'ten':F.far.length)+' farthest cities are in ',F.farCont,'.'])],
   g:['The farthest cities','Great circles from '+D.home.label],
   f:(function(){var h=D.home,far=F.far.slice(0,5).map(function(x){return x.i;});
     return {kind:'map',hl:far,pick:function(w,c){return far.indexOf(c)>=0?2:1;},
@@ -814,7 +814,7 @@ var R=(function(){
       gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       return function(b,n){gl.viewport(0,0,dotC.width,dotC.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(uV,SW,SH);gl.uniform1f(uD,DPR);gl.bufferData(gl.ARRAY_BUFFER,b.subarray(0,n*7),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,n);};}
-    return function(){}; // a failed shader leaves the canvas unusable for 2D
+    var fresh=dotC.cloneNode(false);dotC.parentNode.replaceChild(fresh,dotC);dotC=fresh;   // a canvas that had a WebGL context cannot give a 2D one
   }
   var ctx=dotC.getContext('2d');
   return function(b,n){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,SW,SH);

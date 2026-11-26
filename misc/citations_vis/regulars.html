@@ -384,7 +384,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     </div>
     <button type="button" class="text-btn" id="ownBtn" aria-pressed="false">Co-authors</button>
     <button type="button" class="text-btn" id="aboutBtn">About the data</button>
-    <a class="icon-btn" href="index.html" aria-label="All versions" title="All versions"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
+    <a class="icon-btn" href="index.html" aria-label="All views" title="All views"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
     <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"></button>
   </div>
 </header>
@@ -569,7 +569,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   $("aboutBody").append(
     el("p", null, "Each row is an author; each square is one of their papers that cites " + V.owner + ". Squares are stacked by the quarter in which the paper appeared, so a tall stack is a busy quarter and a long row is a reader who kept coming back."),
     el("p", null, "The " + A.filter(function (a) { return !a.own; }).length + " authors with the most citing papers are listed. Co-authors of the cited papers are hidden until “Co-authors” is switched on. Authors are told apart by their OpenAlex author id, which is not perfect: one person can appear twice, and two people can be merged."),
-    el("p", null, "The time axis starts where almost all of the squares start; the few older papers are stacked under “earlier”, and their dates are in the tooltip. A hollow square is a paper known only by its year; it is placed at mid-year. Undated papers are counted in an author’s total but have no square. Institution is the one an author most often signs with. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
+    el("p", null, "The time axis starts where almost all of the squares start; the few older papers are stacked under “earlier”, and their dates are in the tooltip. A hollow square is a paper known only by its year; it is placed on a fixed day in that year. Undated papers are counted in an author’s total but have no square. Institution is the one an author most often signs with. The owner is never listed; an author with no OpenAlex id is also left out when the name matches the owner's, which can hide a namesake. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
   S.about($("aboutBtn"), $("about"));
   S.onEscape(function () { if (selected >= 0) choose(-1); });
   var raf = 0; new ResizeObserver(function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }).observe(chart);

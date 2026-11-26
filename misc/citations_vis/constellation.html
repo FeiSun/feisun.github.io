@@ -479,7 +479,7 @@ window.PaperPicker=function(o){
   </div>
   <div class="tools">
     <button type="button" class="text-btn" id="aboutBtn">About the data</button>
-    <a class="icon-btn" href="index.html" aria-label="All versions" title="All versions"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
+    <a class="icon-btn" href="index.html" aria-label="All views" title="All views"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
     <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"></button>
   </div>
 </header>
@@ -928,7 +928,7 @@ window.PaperPicker=function(o){
     el("p", null, "Each star is one of " + V.owner + "’s papers. Every paper that cites it is a dot in its halo. The dots are laid out in the order they were published, from the centre outwards, so the halo is made of rings, one per calendar year. Every dot takes the same room, so the area of a ring is the number of citations that year."),
     el("p", null, fmt(V.stats.multi) + " of the " + fmt(V.stats.works) + " citing papers cite two or more of these papers. They are drawn in the accent colour, once in each halo, on the side of the ring that faces the other papers they cite. Within a ring their distance from the centre carries no further meaning."),
     el("p", null, "Stars are placed by a force layout, computed once when the data is built, in which papers that are often cited together attract each other. A line joins two halos when at least " + LINE_MIN + " papers cite both; only the strongest links that connect the stars are drawn, so the lines form figures rather than a mesh. Select a star to see every paper it is cited with."),
-    el("p", null, "Versions of one paper (preprint, proceedings) are merged by title. " + V.stats.undated + " citing papers have no date: they are counted under “All years” but not drawn. Papers known only by year are placed at mid-year. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
+    el("p", null, "Versions of one paper (preprint, proceedings) are merged by title. " + V.stats.undated + " citing papers have no date: they are counted under “All years” but not drawn. Papers known only by year are spread over their year, each on a fixed day. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
   S.about($("aboutBtn"), $("about"));
 
   S.onEscape(function () { if (selected >= 0) choose(-1); });

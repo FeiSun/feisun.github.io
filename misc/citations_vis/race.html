@@ -484,7 +484,7 @@ window.PaperPicker=function(o){
       <button type="button" data-mode="age" aria-pressed="false">Since publication</button>
     </div>
     <button type="button" class="text-btn" id="aboutBtn">About the data</button>
-    <a class="icon-btn" href="index.html" aria-label="All versions" title="All versions"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
+    <a class="icon-btn" href="index.html" aria-label="All views" title="All views"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5"/></svg></a>
     <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"></button>
   </div>
 </header>
@@ -543,8 +543,8 @@ window.PaperPicker=function(o){
 
   // ---------- citation times per paper ----------
   var raw = P.map(function () { return []; });
-  /* Works known only by year would all land on 1 July and make the counts jump there; here each paper's
-     year-only citations are spread evenly over their year instead. */
+  /* The build already gives a year-only work a fixed day in its year; here each paper's year-only citations
+     are spread evenly over their year instead, so its own count rises smoothly. */
   var yearOnly = new Map();
   W.forEach(function (w) { if (w[0] != null && (w[3] & 2)) w[1].forEach(function (j) { var k = j + ":" + Math.floor(w[0]); yearOnly.set(k, (yearOnly.get(k) || 0) + 1); }); });
   var seenYear = new Map();
