@@ -1,0 +1,100 @@
+# Data for /service/ page (_pages/service.md)
+
+organizing:
+  - year: 2027
+    title: 3rd Workshop on Human-Centered Recommender Systems
+    url: https://hcrs2027.github.io/
+    venue: WebConf 2027
+    venues: [WebConf]
+    role: Co-organizer
+  - year: 2026
+    title: 2nd Workshop on Human-Centered Recommender Systems
+    url: https://hcrec.github.io/
+    venue: WebConf 2026
+    venues: [WebConf]
+    role: Co-organizer
+  - year: 2025
+    title: SIGIR-AP 2025
+    url: https://www.sigir-ap.org/sigir-ap-2025/
+    venue: SIGIR-AP
+    venues: [SIGIR-AP, SIGIR]
+    role: Sponsor Chair
+  - year: 2025
+    title: 1st Workshop on Human-Centered Recommender Systems
+    url: https://human-centeredrec.github.io/
+    venue: WebConf 2025
+    venues: [WebConf]
+    role: Co-organizer
+  - year: 2020
+    title: Workshop on Natural Language Processing for Recommendations
+    url: https://wsdm2020-nlp4rec.github.io/
+    venue: WSDM 2020
+    venues: [WSDM]
+    role: Co-organizer
+
+editorial:
+  - role: Associate Editor
+    journal: ACM TORS
+    full: ACM Transactions on Recommender Systems
+  - role: Action Editor
+    journal: TMLR
+    full: Transactions on Machine Learning Research
+
+# Reviewing & chairing matrix.
+# Each venue: pc = [first, last] year on Program Committee (every year assumed);
+# roles = higher roles by year. r: 2 = Senior PC, 3 = Area Chair, 4 = Senior Area Chair.
+matrix_axis:
+  start: 2016
+  end: 2027
+matrix:
+  - field: NLP
+    venues:
+      - name: ARR
+        roles: [{ y: 2025, r: 3 }, { y: 2026, r: 4 }]
+      - name: ACL
+        pc: [2019, 2025]
+        roles: [{ y: 2025, r: 3 }, { y: 2026, r: 3 }]
+      - name: EMNLP
+        pc: [2016, 2024]
+        roles: [{ y: 2025, r: 3 }, { y: 2026, r: 4 }]
+      - name: COLM
+        roles: [{ y: 2026, r: 3 }]
+  - field: ML
+    venues:
+      - name: NeurIPS
+        pc: [2022, 2025]
+      - name: ICML
+        pc: [2022, 2026]
+      - name: ICLR
+        pc: [2023, 2026]
+        roles: [{ y: 2026, r: 3 }]
+  - field: IR & Web
+    venues:
+      - name: SIGIR
+        pc: [2019, 2025]
+        roles: [{ y: 2025, r: 2 }, { y: 2026, r: 2 }]
+      - name: WebConf
+        pc: [2019, 2025]
+        roles: [{ y: 2025, r: 2, note: short papers }, { y: 2026, r: 2 }]
+      - name: WSDM
+        pc: [2021, 2024]
+        roles: [{ y: 2026, r: 2, note: short papers }, { y: 2027, r: 2 }]
+      - name: CIKM
+        pc: [2020, 2023]
+        roles: [{ y: 2026, r: 2 }]
+      - name: KDD
+        pc: [2021, 2023]
+      - name: SIGIR-AP
+        roles: [{ y: 2025, r: 2 }]
+  - field: AI
+    venues:
+      - name: AAAI
+        pc: [2019, 2024]
+        roles: [{ y: 2022, r: 2 }, { y: 2027, r: 2 }]
+      - name: IJCAI
+        pc: [2021, 2024]
+        roles: [{ y: 2021, r: 2 }, { y: 2025, r: 2 }]
+
+journals:
+  standing: [Computational Linguistics, TACL]
+  others: [CSUR, TOIS, TKDE, TASLP, TIST, JAIR]
