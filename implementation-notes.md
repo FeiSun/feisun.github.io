@@ -432,3 +432,25 @@
 - Assumptions/decisions: added `implementation-notes.md` and `PRODUCT.md` to `exclude` in `_config.yml`. Both stay in the repo (notes are tracked; PRODUCT.md is still not committed) but are no longer copied into the built site.
 - Tests: after restarting the local Jekyll, `/implementation-notes.md` and `/PRODUCT.md` return 404; `/` and `/home/paper/` return 200.
 - Follow-ups: the notes file is still readable in the public GitHub repository; hiding that would need a private repo or untracking the file.
+
+## 2026-11-29: HCRS 2027 social media poster
+
+- Assumptions/decisions: English copy for an international research audience, 4:5 portrait format.
+- Tradeoffs/deviations: the poster lists May 2027 because the exact workshop day is pending.
+- Implementation notes: saved the shareable PNG at `_previews/hcrs-2027-call-for-papers.png`.
+- Tests: checked the workshop name, themes, deadline, city and submission route against the official CFP. Verified the 1080 × 1350 export and inspected a 360-pixel-wide preview.
+- Follow-ups: refresh the date if the organizers change the deadline.
+
+## 2026-11-29: Dublin postcard for the featured workshop
+
+- Assumptions/decisions: Applied the approved Dublin postcard concept to the highest-priority Atlas workshop when it has postcard metadata. Used the host city in the address line to avoid presenting the announcement date as the event date.
+- Tradeoffs/deviations: Both the main Workshop page and its Atlas preview share this layout. The postcard reads as one link to the workshop website.
+- Implementation notes: The HCRS 2027 entry carries the greeting, invitation and locally optimized WebP illustration. Desktop pairs the print with the letter. At 640px and below they stack.
+- Tests: Verified the generated pages for all four Workshop routes and the order and destinations of the four Atlas links. Checked five viewport widths from 320 to 1240px, image decoding, overflow, archive alignment and dark-theme colors. Inspected desktop and phone captures. The postcard markup passed the design detector and git diff whitespace checks passed.
+- Follow-ups: None.
+
+## 2026-11-29: Live Home looked unstyled after the push — stale CSS cache
+
+- Cause: the deploy was correct (live main.css has all `.home-pa` rules; a fresh browser renders the paper layout). The stylesheet link is `main.css?<md5>`, but `bust_css_cache` in `_plugins/cache-bust.rb` hashed `assets/_sass`, which does not exist, so the query was always the md5 of an empty string (`d41d8cd9…`). Browsers holding the previous main.css kept using it with the new HTML.
+- Fix: hash `{_sass,assets/css}` instead (58 files). Local build now links `main.css?4ee5d7c0…`; the query changes whenever any stylesheet source changes.
+- Tests: live https://ofey.me/ in the browser pane after load shows the paper layout and icons; local restart shows the new hash.

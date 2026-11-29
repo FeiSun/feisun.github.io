@@ -43,7 +43,8 @@ module Jekyll
     end
 
     def bust_css_cache(file_name)
-      CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+      # hash every stylesheet source, so the ?query changes whenever the CSS does
+      CacheDigester.new(file_name: file_name, directory: '{_sass,assets/css}').digest!
     end
   end
 end
