@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-service",
           title: "Service",
-          description: "",
+          description: "Organizing, editorial, and reviewing work for the research community.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/service/";
