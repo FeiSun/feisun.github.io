@@ -1898,3 +1898,12 @@ strong {
   opacity: 1; /* 提示框变为不透明 */
   pointer-events: auto; /* 鼠标悬停时允许交互 */
 }
+// "Fei" is set in Cairo Play, a colour font, for its red i-dot. Safari 18.0 keeps that red in
+// its drawing state and paints the next text of exactly the same colour with it ("Sun" turns
+// red). A colour that differs imperceptibly makes Safari set the colour again for that text.
+.home-pa .pa-fei,
+.home-pp .pp-fei,
+.navbar-brand.title > .font-weight-bold,
+.post-title > .font-weight-bold {
+  color: color-mix(in srgb, currentColor 99.5%, transparent);
+}

@@ -554,4 +554,19 @@ body:has(.home-pa) #navbar {
     height: 100%;
     object-fit: contain;
   }
+
+  // News and paper entries (named on the fly by _includes/page_morph.liquid): the box
+  // moves and resizes while the old and new text, each at its natural size and pinned to
+  // the top left, cross-fade. Fonts differ between the pages, so the text is never scaled
+  // or cropped.
+  ::view-transition-group(*.morph-item) {
+    animation-duration: 0.42s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  ::view-transition-old(*.morph-item),
+  ::view-transition-new(*.morph-item) {
+    width: auto;
+    height: auto;
+  }
 }

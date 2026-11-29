@@ -1,0 +1,159 @@
+{% comment %}
+  Item morphs between the paper home and News / Pubs (cross-document view transitions).
+  Names are set only for the link being followed, then cleared:
+  - home paper title -> its entry on Pubs (/publications/#key), and back;
+  - "all news" -> the five home news items land on the first five News rows (date to date,
+    text to text), and back;
+  - "all publications" -> the home references sink and gather below the screen.
+  Must run in <head>, before first render, so `pagereveal` is caught. Browsers without
+  view transitions, or with reduced motion, navigate as before.
+{% endcomment %}
+<script>
+  (function () {
+    if (!('onpagereveal' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var NEWS = 5,
+      KEY = 'page-morph-sink',
+      lastLink = '',
+      revealed = false;
+
+    function url(u) {
+      try {
+        return new URL(u, location.href);
+      } catch (e) {
+        return null;
+      }
+    }
+    function hashKey(u) {
+      try {
+        return u && u.hash ? decodeURIComponent(u.hash.slice(1)) : '';
+      } catch (e) {
+        return '';
+      }
+    }
+    function kind(u) {
+      if (!u || u.origin !== location.origin) return '';
+      if (u.pathname === '/' || u.pathname === '/home/paper/') return 'home';
+      if (/^\/news\/(classic\/|rhythm\/|figure\/)?$/.test(u.pathname)) return 'news';
+      if (u.pathname === '/publications/') return 'pubs';
+      return '';
+    }
+    function name(el, n, cls) {
+      if (!el) return;
+      el.style.viewTransitionName = n;
+      el.style.viewTransitionClass = cls;
+      el.setAttribute('data-morph', '');
+    }
+    function clear() {
+      document.querySelectorAll('[data-morph]').forEach(function (el) {
+        el.style.viewTransitionName = '';
+        el.style.viewTransitionClass = '';
+        el.removeAttribute('data-morph');
+      });
+    }
+    function inView(el) {
+      var r = el && el.getBoundingClientRect();
+      return r && r.bottom > 0 && r.top < innerHeight;
+    }
+    function homeNews(check) {
+      var dts = document.querySelectorAll('.pa-news dt'),
+        dds = document.querySelectorAll('.pa-news dd');
+      for (var i = 0; i < NEWS && i < dds.length; i++) {
+        if (check && !inView(dds[i])) continue;
+        name(dts[i], 'morph-news-date-' + i, 'morph-item');
+        name(dds[i], 'morph-news-text-' + i, 'morph-item');
+      }
+    }
+    function newsRows(check) {
+      var rows = document.querySelectorAll('.nf-ref, .nw-row, .news tr');
+      for (var i = 0; i < NEWS && i < rows.length; i++) {
+        if (check && !inView(rows[i])) continue;
+        name(rows[i].querySelector('.nf-date, .nw-date, th'), 'morph-news-date-' + i, 'morph-item');
+        name(rows[i].querySelector('.nf-text, .nw-text, td'), 'morph-news-text-' + i, 'morph-item');
+      }
+    }
+    function homePaper(key, check) {
+      var a = key && document.querySelector('.pa-refs a[href$="#' + CSS.escape(key) + '"]'),
+        li = a && a.closest('li');
+      if (li && (!check || inView(li))) name(li, 'morph-pub', 'morph-item');
+    }
+    function pubsEntry(key, check) {
+      var el = key && document.getElementById(key);
+      if (el && (!check || inView(el))) name(el, 'morph-pub', 'morph-item');
+    }
+    function homeSink() {
+      // Each visible reference falls toward one point below the bottom centre of the screen.
+      // The keyframes are written by the next page (where the animation runs) from these offsets.
+      var out = [];
+      document.querySelectorAll('.pa-refs li').forEach(function (li) {
+        if (!inView(li)) return;
+        var r = li.getBoundingClientRect(),
+          n = 'morph-sink-' + out.length;
+        name(li, n, 'morph-sink');
+        out.push([n, Math.round(innerWidth / 2 - (r.left + r.width / 2)), Math.round(innerHeight * 1.08 - (r.top + r.height / 2))]);
+      });
+      sessionStorage.setItem(KEY, JSON.stringify(out));
+    }
+    function sinkStyle() {
+      var list = JSON.parse(sessionStorage.getItem(KEY) || '[]'),
+        css = '';
+      sessionStorage.removeItem(KEY);
+      list.forEach(function (s, i) {
+        css +=
+          '@keyframes ' + s[0] + '{35%{opacity:1}to{transform:translate(' + s[1] + 'px,' + s[2] + 'px) scale(.3);opacity:0}}' +
+          '::view-transition-old(' + s[0] + '){animation:' + s[0] + ' .5s cubic-bezier(.5,0,.75,0) ' + i * 35 + 'ms both}';
+      });
+      if (!css) return;
+      var st = document.createElement('style');
+      st.textContent = css;
+      document.head.appendChild(st);
+      return st;
+    }
+
+    // Safari has no Navigation API: remember the link being followed (a plain click only),
+    // and forget it after each navigation so back/forward never reuses it.
+    addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      lastLink = a ? a.href : '';
+    });
+    addEventListener('pageshow', function () {
+      lastLink = '';
+    });
+
+    addEventListener('pageswap', function (e) {
+      clear();
+      if (!e.viewTransition) return;
+      var to = url(e.activation ? e.activation.entry.url : lastLink),
+        here = kind(location),
+        there = kind(to);
+      lastLink = '';
+      if (here === 'home' && there === 'news') homeNews(true);
+      else if (here === 'home' && there === 'pubs') to.hash ? homePaper(hashKey(to), true) : homeSink();
+      else if (here === 'news' && there === 'home') newsRows(true);
+      else if (here === 'pubs' && there === 'home') pubsEntry(hashKey(location), true);
+    });
+
+    addEventListener('pagereveal', function (e) {
+      var first = !revealed;
+      revealed = true;
+      clear();
+      if (!e.viewTransition) return sessionStorage.removeItem(KEY);
+      // Without the Navigation API the referrer is only right on a page's first load.
+      var act = window.navigation && navigation.activation,
+        from = url(act ? act.from && act.from.url : first && document.referrer),
+        here = kind(location),
+        there = kind(from),
+        st = null;
+      if (here === 'news' && there === 'home') newsRows(false);
+      else if (here === 'pubs' && there === 'home') location.hash ? pubsEntry(hashKey(location), false) : (st = sinkStyle());
+      else if (here === 'home' && there === 'news') homeNews(false);
+      else if (here === 'home' && there === 'pubs') homePaper(hashKey(from), false);
+      function done() {
+        clear();
+        if (st) st.remove();
+      }
+      // A skipped transition rejects `finished`; clean up either way without an uncaught error.
+      e.viewTransition.finished.then(done, done);
+    });
+  })();
+</script>
