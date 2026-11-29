@@ -1,0 +1,431 @@
+/*******************************************************************************
+ * Home style "preprint" (_includes/home/preprint.liquid)
+ * Paper-like typesetting: content in Libertinus Serif, interface in Poppins.
+ ******************************************************************************/
+
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("../fonts/libertinus/LibertinusSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("../fonts/libertinus/LibertinusSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libertinus Serif";
+  src: url("../fonts/libertinus/LibertinusSerif-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+.home-pp {
+  --pp-ink: var(--global-text-color);
+  --pp-soft: #5d626c;
+  --pp-meta: #6f737d;
+  --pp-faint: #8b8f98;
+  --pp-rule: var(--global-divider-color);
+  --pp-link: var(--global-theme-color);
+  --pp-serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --pp-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+
+  color: var(--pp-ink);
+  font-family: var(--pp-serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  padding-bottom: 1rem;
+
+  p,
+  h1,
+  h2,
+  figure,
+  ul {
+    margin: 0;
+  }
+
+  // _base.scss sets Poppins and 1rem on every <p>; let paragraphs inherit here.
+  // :where() keeps this at class specificity so the rules below still win.
+  :where(p) {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  // _base.scss also paints every <span> with the text colour.
+  :where(span) {
+    color: inherit;
+  }
+
+  a {
+    color: var(--pp-link);
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--pp-link);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  sup {
+    font-size: 0.66em;
+    line-height: 0;
+    margin-left: 1px;
+  }
+
+  b {
+    font-weight: 600;
+  }
+}
+
+html[data-theme="dark"] .home-pp {
+  --pp-soft: #b3b6bd;
+  --pp-meta: #9c9fa7;
+  --pp-faint: #6e7179;
+}
+
+/* title block */
+.pp-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 40px;
+  align-items: start;
+  padding-top: 1.25rem;
+}
+
+.pp-name {
+  font-family: var(--pp-sans);
+  font-weight: 300;
+  font-size: 2.6rem;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: var(--pp-ink);
+}
+
+.pp-fei {
+  font-family: "Cairo Play", var(--pp-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.pp-cn {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+
+  &::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translate(-6px, -50%);
+    font: 400 0.74rem/1 var(--pp-sans);
+    letter-spacing: 0;
+    color: var(--pp-meta);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease-out,
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover::after,
+  &:focus::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pp-link);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+.pp-par {
+  font-size: 0.8em;
+  color: var(--pp-faint);
+}
+
+.pp-zh {
+  font-family: LuXun, "Kaiti SC", STKaiti, serif;
+  font-size: 0.84em;
+  letter-spacing: -0.1em;
+  margin-right: 0.08em;
+}
+
+.pp-aff {
+  margin-top: 14px !important;
+  font-size: 1.06rem;
+  line-height: 1.45;
+}
+
+.pp-prev {
+  margin-top: 4px !important;
+  font-family: var(--pp-sans);
+  font-size: 0.78rem;
+  color: var(--pp-meta);
+
+  span {
+    color: var(--pp-ink);
+  }
+}
+
+.pp-intro {
+  margin-top: 24px;
+  max-width: 36em;
+  font-size: 1.16rem;
+  line-height: 1.6;
+}
+
+/* portrait */
+.pp-me {
+  img {
+    display: block;
+    width: 232px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 46% 30%;
+    border-radius: 2px;
+  }
+
+  figcaption {
+    margin-top: 9px;
+    font-size: 0.74rem;
+    line-height: 1.42;
+    font-style: italic;
+    color: var(--pp-meta);
+
+    span {
+      display: block;
+      margin-top: 3px;
+      text-align: right;
+      font-family: var(--pp-sans);
+      font-style: normal;
+      font-size: 0.7rem;
+    }
+  }
+}
+
+/* body */
+.pp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--pp-rule);
+
+  h2 {
+    display: flex;
+    gap: 0.85em;
+    align-items: baseline;
+    margin-bottom: 12px;
+    font-family: var(--pp-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--pp-ink);
+  }
+
+  section + section {
+    margin-top: 30px;
+  }
+
+  p + p {
+    margin-top: 9px;
+  }
+
+  [id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+.pp-no {
+  font-weight: 400;
+  color: var(--pp-meta);
+}
+
+.pp-all {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 0.76rem;
+}
+
+// Italic only: no semibold italic face is shipped, so no faux bold.
+.pp-runin {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--pp-ink);
+}
+
+.pp-news {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 4.7em 1fr;
+    gap: 0 10px;
+    padding: 4px 0;
+    font-size: 1rem;
+  }
+
+  time {
+    padding-top: 0.32em;
+    font-family: var(--pp-sans);
+    font-size: 0.72rem;
+    color: var(--pp-meta);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pp-fn {
+  margin-top: 26px !important;
+  padding-top: 9px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--pp-soft);
+  background: linear-gradient(var(--pp-faint), var(--pp-faint)) 0 0 / 80px 1px no-repeat;
+
+  a {
+    font-weight: 600;
+  }
+}
+
+/* selected publications (_layouts/bib_preprint.liquid) */
+.pp-refs {
+  ol,
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    padding: 10px 0;
+    border-top: 1px solid var(--pp-rule);
+  }
+
+  li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.pp-ref {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 0 12px;
+}
+
+.pp-key {
+  padding-top: 0.3em;
+  font-family: var(--pp-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+
+  small {
+    display: block;
+    font-size: 1em;
+    font-weight: 400;
+    color: var(--pp-meta);
+    white-space: nowrap;
+  }
+}
+
+.pp-t {
+  display: block;
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.32;
+  color: var(--pp-ink) !important;
+
+  &:hover {
+    color: var(--pp-link) !important;
+    text-decoration: none !important;
+  }
+}
+
+.pp-au {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: var(--pp-soft);
+
+  b {
+    color: var(--pp-ink);
+  }
+}
+
+@media (max-width: 820px) {
+  // the site container already adds ~56px above the content on phones
+  .pp-title {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-top: 0;
+    margin-top: -1.75rem;
+  }
+
+  .pp-name {
+    font-size: 2.1rem;
+  }
+
+  .pp-cn::after {
+    left: 0;
+    top: auto;
+    bottom: 100%;
+    margin-bottom: 8px;
+    transform: translate(0, 4px);
+  }
+
+  .pp-cn:hover::after,
+  .pp-cn:focus::after {
+    transform: none;
+  }
+
+  .pp-me {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 14px;
+    align-items: end;
+
+    img {
+      width: 120px;
+    }
+  }
+
+  .pp-body {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-cn::after {
+    transition: none;
+  }
+}

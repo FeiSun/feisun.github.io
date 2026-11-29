@@ -1,0 +1,22 @@
+---
+---
+{%- comment -%} One numbered reference in the "paper" home style: authors as initials, linked title, venue, year. {%- endcomment -%}
+{%- assign pa_venue = entry.abbr | split: ' (' | first -%}
+{%- if entry.abbr contains 'Findings' -%}
+  {%- assign pa_venue = pa_venue | remove: ' Findings' | prepend: 'Findings of ' -%}
+{%- endif -%}
+<span class="pa-key">[{{ index }}]</span>
+<span class="pa-ref">
+  {%- for author in entry.author_array -%}
+    {%- assign last = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+    {%- assign initial = author.first | slice: 0 -%}
+    {%- unless forloop.first %}, {% endunless -%}
+    {%- if site.scholar.last_name contains last and site.scholar.first_name contains author.first -%}
+      <b>{{ initial }}. {{ last }}</b>
+    {%- else -%}
+      {{ initial }}. {{ last }}
+    {%- endif -%}
+  {%- endfor -%}.
+  <a href="{{ '/publications/' | relative_url }}#{{ entry.key }}">{{ entry.title }}.</a>
+  {{ pa_venue }}, {{ entry.year }}.
+</span>

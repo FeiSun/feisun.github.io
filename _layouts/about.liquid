@@ -1,6 +1,12 @@
 ---
 layout: default
 ---
+{%- comment -%} Home styles: set `home_style` in the page front matter (classic | preprint | paper). {%- endcomment -%}
+{% if page.home_style == 'preprint' %}
+  {% include home/preprint.liquid %}
+{% elsif page.home_style == 'paper' %}
+  {% include home/paper.liquid %}
+{% else %}
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
@@ -85,3 +91,4 @@ layout: default
     {% endif %}
   </article>
 </div>
+{% endif %}

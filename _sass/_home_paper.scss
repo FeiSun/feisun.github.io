@@ -1,0 +1,546 @@
+/*******************************************************************************
+ * Home style "paper" (_includes/home/paper.liquid)
+ * Centred title block and abstract, then two columns that end on one line.
+ * Libertinus Serif @font-face rules live in _home_preprint.scss.
+ ******************************************************************************/
+
+.home-pa {
+  --pa-ink: var(--global-text-color);
+  --pa-soft: #5d626c;
+  --pa-meta: #6f737d;
+  --pa-faint: #8b8f98;
+  --pa-link: var(--global-theme-color);
+  --pa-serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --pa-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 1rem;
+  color: var(--pa-ink);
+  font-family: var(--pa-serif);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+
+  p,
+  h1,
+  h2,
+  figure,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  // _base.scss sets Poppins and 1rem on every <p>, and a colour on every <span>.
+  :where(p) {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  :where(span) {
+    color: inherit;
+  }
+
+  a {
+    color: var(--pa-link);
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--pa-link);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  b {
+    font-weight: 600;
+  }
+
+  sup {
+    font-size: 0.68em;
+    line-height: 0;
+    margin-left: 1px;
+  }
+
+  [id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+html[data-theme="dark"] .home-pa {
+  --pa-soft: #b3b6bd;
+  --pa-meta: #9c9fa7;
+  --pa-faint: #6e7179;
+}
+
+/* arXiv-style side stamp */
+.pa-stamp {
+  position: fixed;
+  left: 30px;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  white-space: nowrap;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--pa-faint);
+}
+
+/* title block */
+.pa-name {
+  padding-top: 1.75rem;
+  text-align: center;
+  font-family: var(--pa-sans);
+  font-weight: 300;
+  font-size: 2.7rem;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: var(--pa-ink);
+}
+
+.pa-name-in {
+  display: inline-block;
+}
+
+.pa-fei {
+  font-family: "Cairo Play", var(--pa-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.pa-cn {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+
+  &::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translate(-6px, -50%);
+    font: 400 0.72rem/1 var(--pa-sans);
+    letter-spacing: 0;
+    color: var(--pa-meta);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease-out,
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover::after,
+  &:focus::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pa-link);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+.pa-par {
+  font-size: 0.8em;
+  color: var(--pa-faint);
+}
+
+.pa-zh {
+  font-family: LuXun, "Kaiti SC", STKaiti, serif;
+  font-size: 0.84em;
+  letter-spacing: -0.1em;
+  margin-right: 0.08em;
+}
+
+.pa-auth {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 1.06rem;
+  line-height: 1.4;
+}
+
+.pa-prev {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.84rem;
+  color: var(--pa-meta);
+}
+
+.pa-icons {
+  display: inline-flex; // hugs the icons, centred by .pa-auth
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--pa-soft);
+    font-size: 1rem;
+    line-height: 1;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  a:hover {
+    color: var(--pa-ink);
+    background: color-mix(in srgb, var(--pa-ink) 7%, transparent);
+    text-decoration: none;
+  }
+}
+
+/* abstract: centred, single column */
+.pa-abs {
+  max-width: 33.5em;
+  margin: 30px auto 0;
+  line-height: 1.48;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* two columns, bottoms level */
+.pa-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 36px;
+  font-size: 0.98em;
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-family: var(--pa-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--pa-ink);
+  }
+
+  p {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  section p + p {
+    text-indent: 1.4em;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 4.9em 1fr;
+    gap: 4px 0;
+  }
+
+  dt {
+    font-weight: 400;
+    color: var(--pa-meta);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pa-col {
+  display: flex;
+  flex-direction: column;
+
+  section + section {
+    margin-top: 26px;
+  }
+}
+
+.pa-head {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8px;
+
+  h2 {
+    margin-bottom: 0;
+  }
+}
+
+.pa-no {
+  flex: none;
+  width: 1.6em;
+}
+
+.pa-all {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.pa-runin {
+  font-weight: 600;
+}
+
+/* footnote sits at the foot of the left column */
+.pa-fn {
+  margin-top: auto !important;
+  padding-top: 22px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  text-align: left !important;
+  background: linear-gradient(var(--pa-ink), var(--pa-ink)) 0 16px / 110px 0.5px no-repeat;
+
+  sup {
+    margin: 0 2px 0 0;
+  }
+
+  a {
+    font-weight: 600;
+  }
+}
+
+/* photo at its own (square) ratio */
+.pa-me {
+  img {
+    display: block;
+    width: 86%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.86rem;
+    line-height: 1.38;
+    text-align: justify;
+    hyphens: auto;
+    color: var(--pa-soft);
+
+    span {
+      display: block;
+      margin-top: 2px;
+      text-align: right;
+      font-style: italic;
+      color: var(--pa-meta);
+    }
+  }
+}
+
+/* references (_layouts/bib_paper.liquid) */
+.pa-refs {
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1.9em 1fr;
+    margin-bottom: 7px;
+    font-size: 0.9rem;
+    line-height: 1.38;
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+}
+
+ol.pa-refs {
+  list-style: none;
+  padding: 0;
+
+  &:not(:empty) {
+    margin-top: 22px;
+  }
+}
+
+.pa-key {
+  color: var(--pa-meta) !important;
+}
+
+@media (max-width: 1060px) {
+  .pa-stamp {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  // the site container already adds ~56px above the content on phones
+  .home-pa .pa-name {
+    padding-top: 0;
+    margin-top: -1rem;
+    font-size: 2.15rem;
+  }
+
+  .pa-cn::after {
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: 100%;
+    margin-bottom: 8px;
+    transform: translate(0, 4px);
+  }
+
+  .pa-cn:hover::after,
+  .pa-cn:focus::after {
+    transform: none;
+  }
+
+  .pa-abs,
+  .pa-cols p,
+  .pa-me figcaption {
+    text-align: left;
+    hyphens: manual;
+  }
+
+  // one column: photo, research, news, references, footnote
+  .pa-cols {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    section {
+      margin-top: 26px;
+    }
+  }
+
+  .pa-col {
+    display: contents;
+  }
+
+  .pa-me {
+    order: 1;
+
+    img {
+      width: 62%;
+    }
+  }
+
+  .pa-res {
+    order: 2;
+  }
+
+  .pa-news {
+    order: 3;
+  }
+
+  section.pa-refs {
+    order: 4;
+  }
+
+  ol.pa-refs {
+    order: 5;
+  }
+
+  .pa-fn {
+    order: 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-cn::after,
+  .pa-icons a {
+    transition: none;
+  }
+}
+
+/* Site navbar as a paper's running head, on this style's page only: serif links,
+   a hairline the width of the text block instead of the full-width border, and no
+   see-through. The view transition below cross-fades it into the theme navbar. */
+body:has(.home-pa) #navbar {
+  border-bottom-color: transparent;
+  opacity: 1; // the theme's 0.95 lets body text show through
+
+  .container {
+    position: relative;
+  }
+
+  .container::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: -9px;
+    border-bottom: 0.5px solid var(--global-text-color);
+  }
+
+  // below Bootstrap's sm breakpoint the navbar adds its own 16px side padding
+  @media (max-width: 575.98px) {
+    .container::after {
+      left: -1px;
+      right: -1px;
+    }
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    font-family: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.02rem;
+    font-weight: 400;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--global-text-color);
+  }
+}
+
+/* Page-to-page morph (cross-document view transitions; browsers without them just
+   load the page as before). Leaving the home page, the name flies from the title
+   into the navbar brand and the icon row beside it, while the page and the menu
+   cross-fade (serif to the theme's sans); coming back reverses it.
+   These rules must be on every page, so they are not scoped to .home-pa. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .pa-name-in,
+  .navbar-brand.title {
+    view-transition-name: site-name;
+  }
+
+  .pa-icons,
+  .navbar-brand.social {
+    view-transition-name: site-social;
+  }
+
+  #navbarNav .navbar-nav {
+    view-transition-name: site-nav;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+
+  ::view-transition-group(site-name),
+  ::view-transition-group(site-social),
+  ::view-transition-group(site-nav) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  // Keep each snapshot at its own proportions while the box changes size, so the
+  // text is never stretched: it only scales and moves.
+  ::view-transition-old(site-name),
+  ::view-transition-new(site-name),
+  ::view-transition-old(site-social),
+  ::view-transition-new(site-social) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

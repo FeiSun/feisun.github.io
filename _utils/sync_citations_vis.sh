@@ -90,14 +90,18 @@ print("Updated _data/misc.yml stats:", updates)
 PY
 
 cd "${REPO_ROOT}"
+
+# Refresh the per-paper yearly citation bars shown on the Pubs page
+python3 _utils/citation_yearly.py
+
 echo ""
 echo "Changed files:"
-git status -s misc/citations_vis _data/misc.yml
+git status -s misc/citations_vis _data/misc.yml _data/citation_yearly.yml
 
 if [[ "${AUTO_PUSH}" == "true" ]]; then
-  if [[ -n "$(git status --porcelain misc/citations_vis _data/misc.yml)" ]]; then
+  if [[ -n "$(git status --porcelain misc/citations_vis _data/misc.yml _data/citation_yearly.yml)" ]]; then
     SNAP_DATE="$(date +%Y-%m-%d)"
-    git add misc/citations_vis _data/misc.yml
+    git add misc/citations_vis _data/misc.yml _data/citation_yearly.yml
     git commit -m "chore(misc): sync citation visualization (${SNAP_DATE})"
     git push
     echo "Committed and pushed to GitHub."

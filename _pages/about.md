@@ -2,6 +2,7 @@
 layout: about
 title: Home
 permalink: /
+home_style: paper # classic (remove this line) | preprint | paper
 subtitle: <strong>Associate professor</strong> @ <a href="http://english.ict.cas.cn/">ICT, CAS</a> &nbsp;•&nbsp; <a href="https://ict-star.github.io/">STAR Group</a> &nbsp;•&nbsp; <strong>Previously:</strong> Alibaba ← ICT, CAS ← BIT
 
 # Alibaba Taobao/<a href="https://damo.alibaba.com/">Damo</a>

@@ -1,0 +1,24 @@
+---
+---
+{%- comment -%} One reference in the "preprint" home style's selected-publications list. {%- endcomment -%}
+{%- assign pp_venue = entry.abbr | split: ' (' | first | remove: ' Findings' -%}
+<div class="pp-ref">
+  <span class="pp-key">
+    {{- pp_venue -}}
+    <small>{% if entry.abbr contains 'Findings' %}Findings {% endif %}{{ entry.year }}</small>
+  </span>
+  <div>
+    <a class="pp-t" href="{{ '/publications/' | relative_url }}#{{ entry.key }}">{{ entry.title }}</a>
+    <span class="pp-au">
+      {%- for author in entry.author_array -%}
+        {%- assign last = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign is_self = false -%}
+        {%- if site.scholar.last_name contains last and site.scholar.first_name contains author.first -%}
+          {%- assign is_self = true -%}
+        {%- endif -%}
+        {%- unless forloop.first %}, {% endunless -%}
+        {%- if is_self -%}<b>{{ author.first }} {{ last }}</b>{%- else -%}{{ author.first }} {{ last }}{%- endif -%}
+      {%- endfor -%}
+    </span>
+  </div>
+</div>

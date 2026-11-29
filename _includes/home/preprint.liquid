@@ -1,0 +1,91 @@
+{%- comment -%}
+  "preprint" home style. Content: _data/home.yml, _news, papers.bib (selected={true}).
+  Styles: _sass/_home_preprint.scss.
+{%- endcomment -%}
+{%- assign home = site.data.home -%}
+<div class="home-pp">
+  <div class="pp-title">
+    <div>
+      <h1 class="pp-name">
+        <span class="pp-fei">{{ site.first_name }}</span>
+        {{ site.last_name }}
+        <span class="pp-cn" tabindex="0" role="img" aria-label="孙飞, in Lu Xun’s calligraphy" data-tip="鲁迅的字 · Lu Xun’s calligraphy"
+          ><span class="pp-par" aria-hidden="true">(</span><span class="pp-zh" aria-hidden="true">孙飞</span
+          ><span class="pp-par" aria-hidden="true">)</span></span
+        >
+      </h1>
+      <p class="pp-aff">
+        <b>{{ home.role }}</b><br>
+        {{ home.affiliation }}
+      </p>
+      <p class="pp-prev">Previously&nbsp; <span>{{ home.previously }}</span></p>
+      <div class="pp-intro">{{ home.intro | markdownify }}</div>
+    </div>
+
+    <figure class="pp-me">
+      <img
+        src="{{ home.photo | prepend: '/assets/img/' | relative_url }}"
+        alt="{{ home.photo_alt }}"
+        width="232"
+        height="290"
+        loading="eager"
+      >
+      <figcaption>
+        {{ home.caption }}
+        <span>captioned by 🤖</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="pp-body">
+    <div>
+      <section>
+        <h2><span class="pp-no">1</span>Research</h2>
+        {%- for item in home.research %}
+          <p>
+            <span class="pp-runin">{{ item.title }}</span>
+            {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip -}}
+            {%- if forloop.last -%}<sup><a href="#pp-fn1" id="pp-fnref1" aria-label="Footnote 1">1</a></sup>{%- endif -%}
+          </p>
+        {%- endfor %}
+      </section>
+
+      <section>
+        <h2>
+          <span class="pp-no">2</span>News
+          <a class="pp-all" href="{{ '/news/' | relative_url }}">all news →</a>
+        </h2>
+        <ul class="pp-news">
+          {%- assign news = site.news | reverse -%}
+          {%- for item in news limit: home.news_limit %}
+            <li>
+              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+              <span>
+                {%- if item.inline -%}
+                  {{ item.content | remove: '<p>' | remove: '</p>' | strip | emojify }}
+                {%- else -%}
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                {%- endif -%}
+              </span>
+            </li>
+          {%- endfor %}
+        </ul>
+      </section>
+
+      <p class="pp-fn" id="pp-fn1">
+        <sup>1</sup> {{ home.join }}
+        <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ home.join_link }}</a>
+      </p>
+    </div>
+
+    <section>
+      <h2>
+        <span class="pp-no">3</span>Selected publications
+        <a class="pp-all" href="{{ '/publications/' | relative_url }}">all publications →</a>
+      </h2>
+      <div class="pp-refs">
+        {% bibliography --group_by none --query @*[selected=true]* --template bib_preprint %}
+      </div>
+    </section>
+  </div>
+</div>

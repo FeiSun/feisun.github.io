@@ -1,0 +1,44 @@
+# Content for the "preprint" home style (_includes/home/preprint.liquid).
+# The "classic" style keeps using the body of _pages/about.md.
+# Text fields accept Markdown.
+
+role: Associate Professor
+affiliation: Institute of Computing Technology, Chinese Academy of Sciences
+previously: Alibaba ← ICT, CAS ← BIT
+
+intro: >-
+  I lead the [STAR Group](https://ict-star.github.io/), a small yet passionate team
+  dedicated to research in AI safety. We study how large language models learn,
+  memorize, recall, edit and forget knowledge, and the safety problems that appear
+  once LLMs and recommender systems are deployed.
+
+research:
+  - title: Knowledge mechanisms in LLMs.
+    text: >-
+      How they learn, memorize, recall, update/edit, and forget knowledge; basically,
+      reverse-engineering the brain of a neural network.
+  - title: Safety challenges in AI applications,
+    text: especially in LLMs and recommender systems.
+
+# "paper" style wording; falls back to `research` above when removed.
+paper_research:
+  - title: Knowledge mechanisms in LLMs.
+    text: >-
+      How a model acquires a fact, where it keeps it, when it trusts retrieved context
+      over its own memory, and how a fact can be edited or removed: reverse-engineering
+      the brain of a neural network.
+  - title: Safety in AI applications.
+    text: >-
+      Jailbreaking, uncertainty and robustness, in LLMs and in recommender systems
+      that serve real users.
+
+join: I'm always looking for strong and motivated students.
+join_link: Drop me an email with your CV.
+
+photo: feisun.jpg
+photo_alt: Fei Sun at Shurijo Castle, Okinawa
+caption: >-
+  An Asian man wearing sunglasses and a red T-shirt with the infinity symbol,
+  standing on top of Shurijo Castle, Okinawa.
+
+news_limit: 5

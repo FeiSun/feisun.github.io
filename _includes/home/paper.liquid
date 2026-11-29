@@ -1,0 +1,149 @@
+{%- comment -%}
+  "paper" home style: centred title block and abstract, then two columns.
+  Content: _data/home.yml, _news, papers.bib (selected={true}).
+  Styles: _sass/_home_paper.scss.
+{%- endcomment -%}
+{%- assign home = site.data.home -%}
+{%- assign research = home.paper_research | default: home.research -%}
+<div class="home-pa">
+  <div class="pa-stamp" aria-hidden="true">
+    {{ site.url | remove: 'https://' | remove: 'http://' }} &nbsp;[cs.CL, cs.IR]&nbsp; revised
+    {{ site.time | date: '%-d %b %Y' }}
+  </div>
+
+  <h1 class="pa-name">
+    {%- comment -%} .pa-name-in hugs the text: it is the box that flies to the navbar brand {%- endcomment -%}
+    <span class="pa-name-in"
+      ><span class="pa-fei">{{ site.first_name }}</span>
+    {{ site.last_name }}
+    <span class="pa-cn" tabindex="0" role="img" aria-label="孙飞, in Lu Xun’s calligraphy" data-tip="鲁迅的字 · Lu Xun’s calligraphy"
+      ><span class="pa-par" aria-hidden="true">(</span><span class="pa-zh" aria-hidden="true">孙飞</span
+      ><span class="pa-par" aria-hidden="true">)</span></span
+    ></span
+    >
+  </h1>
+
+  <div class="pa-auth">
+    <b>{{ home.role }}</b><br>
+    {{ home.affiliation }}
+    <span class="pa-prev"><i>Previously</i>&ensp;{{ home.previously }}</span>
+    <nav class="pa-icons" aria-label="Elsewhere">{% include social.liquid %}</nav>
+  </div>
+
+  <div class="pa-abs">{{ home.intro | markdownify }}</div>
+
+  <div class="pa-cols">
+    <div class="pa-col">
+      <section class="pa-res">
+        <h2><span class="pa-no">1</span> Research</h2>
+        {%- for item in research %}
+          <p>
+            <span class="pa-runin">{{ item.title }}</span>
+            {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip -}}
+            {%- if forloop.last -%}<sup><a href="#pa-fn1" id="pa-fnref1" aria-label="Footnote 1">1</a></sup>{%- endif -%}
+          </p>
+        {%- endfor %}
+      </section>
+
+      <section class="pa-news">
+        <div class="pa-head">
+          <h2><span class="pa-no">2</span> Recent</h2>
+          <a class="pa-all" href="{{ '/news/' | relative_url }}">all news →</a>
+        </div>
+        <dl>
+          {%- assign news = site.news | reverse -%}
+          {%- for item in news limit: home.news_limit %}
+            <dt><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time></dt>
+            <dd>
+              {%- if item.inline -%}
+                {{ item.content | remove: '<p>' | remove: '</p>' | strip | emojify }}
+              {%- else -%}
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              {%- endif -%}
+            </dd>
+          {%- endfor %}
+        </dl>
+      </section>
+
+      <section class="pa-refs" id="pa-refs-a">
+        <div class="pa-head">
+          <h2><span class="pa-no">3</span> Selected References</h2>
+          <a class="pa-all" href="{{ '/publications/' | relative_url }}">all publications →</a>
+        </div>
+        {% bibliography --group_by none --query @*[selected=true]* --template bib_paper %}
+      </section>
+
+      <p class="pa-fn" id="pa-fn1">
+        <sup>1</sup
+        ><b
+          >{{ home.join }}
+          <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ home.join_link }}</a></b
+        >
+      </p>
+    </div>
+
+    <div class="pa-col">
+      <figure class="pa-me">
+        <img
+          src="{{ home.photo | prepend: '/assets/img/' | relative_url }}"
+          alt="{{ home.photo_alt }}"
+          width="1279"
+          height="1279"
+          loading="eager"
+        >
+        <figcaption>
+          {{ home.caption }}
+          <span>captioned by 🤖</span>
+        </figcaption>
+      </figure>
+      <ol class="pa-refs pa-refs-b" id="pa-refs-b" aria-label="Selected References, continued"></ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Paper-style balance: the reference list starts under Recent and continues under
+  // the photo. Try each split point and keep the one with the closest column heights.
+  (function () {
+    const a = document.querySelector("#pa-refs-a ol"),
+      b = document.getElementById("pa-refs-b"),
+      fn = document.querySelector(".pa-fn"),
+      fig = document.querySelector(".pa-me");
+    if (!a || !b) return;
+    const items = [...a.children],
+      [L, R] = document.querySelectorAll(".pa-col");
+    const mq = matchMedia("(max-width: 760px)");
+    // move an item only when it is in the wrong list, so focus and selection survive
+    const place = (k) =>
+      items.forEach((li, i) => {
+        const to = i < k ? a : b;
+        if (li.parentNode !== to) to.append(li);
+      });
+    function balance() {
+      if (mq.matches) return place(items.length);
+      let best = 1,
+        bestD = Infinity;
+      for (let k = 1; k <= items.length; k++) {
+        place(k);
+        const l = a.getBoundingClientRect().bottom - L.getBoundingClientRect().top + fn.offsetHeight;
+        const r = (k < items.length ? b : fig).getBoundingClientRect().bottom - R.getBoundingClientRect().top;
+        // prefer left <= right: the footnote then drops to the shared bottom line
+        const d = Math.abs(l - r) + (l > r ? 1e4 : 0);
+        if (d < bestD) {
+          bestD = d;
+          best = k;
+        }
+      }
+      place(best);
+    }
+    balance();
+    if (document.fonts) document.fonts.ready.then(balance);
+    addEventListener("load", balance);
+    let w = innerWidth;
+    addEventListener("resize", () => {
+      if (innerWidth === w) return; // phone URL bar showing or hiding
+      w = innerWidth;
+      balance();
+    });
+  })();
+</script>

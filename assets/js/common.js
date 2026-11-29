@@ -1,19 +1,26 @@
 $(document).ready(function () {
   // add toggle functionality to abstract, award and bibtex buttons
-  $("a.abstract").click(function () {
+  // keep aria-expanded on the Abs/Bib buttons in step with their panels
+  function syncExpanded(entry) {
+    entry.find(".links button.abstract").attr("aria-expanded", entry.find(".abstract.hidden").hasClass("open"));
+    entry.find(".links button.bibtex").attr("aria-expanded", entry.find(".bibtex.hidden").hasClass("open"));
+  }
+  $(".links .abstract").click(function () {
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
+    syncExpanded($(this).parent().parent());
   });
   $("a.award").click(function () {
     $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".award.hidden").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
   });
-  $("a.bibtex").click(function () {
+  $(".links .bibtex").click(function () {
     $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
+    syncExpanded($(this).parent().parent());
   });
   $("a").removeClass("waves-effect waves-light");
 

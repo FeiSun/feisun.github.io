@@ -2,7 +2,7 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-{% if page.permalink == '/projects/' or page.permalink == '/projects/model-editing/' or page.layout == 'workshop' %}lg{% else %}sm{% endif %} {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' %}
+      {% if page.permalink != '/' and page.home_style == nil %}
         <a class="navbar-brand title" style="margin-right: 0.3rem; font-family: 'Cairo Play'" href="{{ site.baseurl }}/">
           {% if site.title == 'blank' %}
             {% if site.first_name %}
@@ -25,7 +25,7 @@
           <!-- Social Icons -->
           <div class="navbar-brand social"> <strong>｜</strong> {% include social.liquid %}</div>
           {% endif %}
-      {% elsif site.enable_navbar_social %}
+      {% elsif site.enable_navbar_social and page.home_style != 'paper' %}
         <!-- Social Icons -->
         <div class="navbar-brand social"> {% include social.liquid %}</div>
       {% endif %}
