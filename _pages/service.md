@@ -220,11 +220,6 @@ _styles: |
     font-size: 1.05rem;
     margin-left: 0.3rem;
   }
-  .svc-mx-hint {
-    font-size: 0.82rem;
-    color: var(--global-text-color-light);
-    margin-top: 3px;
-  }
   .svc-legend { display: flex; flex-wrap: wrap; gap: 4px; }
   .svc-lg {
     display: inline-flex;
@@ -239,12 +234,6 @@ _styles: |
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
   .svc-lg:hover { border-color: var(--global-divider-color); background: var(--global-bg-color); }
-  .svc-lg b {
-    font-family: var(--svc-serif);
-    font-weight: 600;
-    color: var(--global-text-color);
-    font-variant-numeric: tabular-nums lining-nums;
-  }
   .svc-lg .svc-sw { width: 12px; height: 12px; border-radius: 3px; }
 
   .svc-grid {
@@ -342,47 +331,12 @@ _styles: |
   .svc-mx:has(.svc-lg[data-l="3"]:hover) .svc-cell:not(.l3),
   .svc-mx:has(.svc-lg[data-l="4"]:hover) .svc-cell:not(.l4) { opacity: 0.18; }
 
-  /* per-year activity histogram */
-  .svc-hist-bar {
-    align-self: end;
-    height: 46px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 3px;
-    margin-top: 0.9rem;
-  }
-  .svc-hist-bar i {
-    display: block;
-    width: 100%;
-    flex: none;
-    min-height: 2px;
-    border-radius: 3px 3px 1px 1px;
-    background: var(--c);
-    opacity: 0.35;
-  }
-  .svc-hist-bar span {
-    font-family: var(--svc-serif);
-    font-size: 0.7rem;
-    color: var(--global-text-color-light);
-    font-variant-numeric: tabular-nums lining-nums;
-  }
-  .svc-hist-label {
-    align-self: end;
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--global-text-color-light);
-    line-height: 1.25;
-  }
   @media (max-width: 640px) {
     .svc-mx { padding: 1rem 0.85rem 0.9rem; }
     .svc-grid { grid-template-columns: 58px repeat(var(--svc-n), minmax(0, 1fr)) 30px; gap: 3px; }
     .svc-vn { font-size: 0.76rem; }
     .svc-cell { height: 18px; border-radius: 4px; }
     .svc-yr:nth-child(odd) { visibility: hidden; }
-    .svc-hist-bar span { display: none; }
   }
 
   /* ---------- cross-page venue tracing ---------- */
@@ -484,7 +438,6 @@ _styles: |
   </div>
 
   {% capture mx_body %}
-  {% assign c1 = 0 %}{% assign c2 = 0 %}{% assign c3 = 0 %}{% assign c4 = 0 %}
   {% assign vk = 0 %}
   {% for g in s.matrix %}
     <div class="svc-field">{{ g.field }}</div>
@@ -497,7 +450,6 @@ _styles: |
           {% if v.pc and yr >= v.pc[0] and yr <= v.pc[1] %}{% assign lv = 1 %}{% endif %}
           {% for r in v.roles %}{% if r.y == yr and r.r > lv %}{% assign lv = r.r %}{% assign note = r.note %}{% endif %}{% endfor %}
           {% if lv > peak %}{% assign peak = lv %}{% endif %}
-          {% case lv %}{% when 1 %}{% assign c1 = c1 | plus: 1 %}{% when 2 %}{% assign c2 = c2 | plus: 1 %}{% when 3 %}{% assign c3 = c3 | plus: 1 %}{% when 4 %}{% assign c4 = c4 | plus: 1 %}{% endcase %}
           <span class="svc-cell l{{ lv }}" style="--i: {{ forloop.index0 }}; --k: {{ vk }};"{% if lv > 0 %} data-tip="{{ v.name }} {{ yr }} · {{ role_names[lv] }}{% if note %} ({{ note }}){% endif %}"{% endif %}></span>
         {% endfor %}
         <span class="svc-peak p{{ peak }}">{{ role_short[peak] }}</span>
@@ -505,28 +457,6 @@ _styles: |
       {% assign vk = vk | plus: 1 %}
     {% endfor %}
   {% endfor %}
-
-  {% assign hmax = 1 %}
-  {% capture hist %}
-  {% for yr in (mx.start..mx.end) %}
-    {% assign n = 0 %}
-    {% for g in s.matrix %}{% for v in g.venues %}
-      {% assign on = false %}
-      {% if v.pc and yr >= v.pc[0] and yr <= v.pc[1] %}{% assign on = true %}{% endif %}
-      {% for r in v.roles %}{% if r.y == yr %}{% assign on = true %}{% endif %}{% endfor %}
-      {% if on %}{% assign n = n | plus: 1 %}{% endif %}
-    {% endfor %}{% endfor %}
-    {% if n > hmax %}{% assign hmax = n %}{% endif %}
-    {{ n }},
-  {% endfor %}
-  {% endcapture %}
-  {% assign hist_vals = hist | strip_newlines | remove: " " | split: "," %}
-  <span class="svc-hist-label">Venues<br>/ year</span>
-  {% for n in hist_vals %}{% if n != "" %}
-    {% assign h = n | times: 34.0 | divided_by: hmax | round: 1 %}
-    <span class="svc-hist-bar"><span>{{ n }}</span><i style="height: {{ h }}px;"></i></span>
-  {% endif %}{% endfor %}
-  <span></span>
   {% endcapture %}
 
   <div class="svc-section-label">Reviewing &amp; Chairing</div>
@@ -534,14 +464,13 @@ _styles: |
     <div class="svc-mx-head">
       <div>
         <h3 class="svc-mx-title">Conference roles <em>{{ mx.start }} – {{ mx.end }}</em></h3>
-        <div class="svc-mx-hint">Each cell is one venue-year, shaded by the highest role held. Hover a role to spotlight it; click a venue to trace it across the page.</div>
         <div class="svc-trace">Tracing <strong class="svc-trace-name"></strong><button type="button">clear ✕</button></div>
       </div>
       <div class="svc-legend">
-        <span class="svc-lg" data-l="1"><span class="svc-sw l1"></span>PC <b>{{ c1 }}</b></span>
-        <span class="svc-lg" data-l="2"><span class="svc-sw l2"></span>Senior PC <b>{{ c2 }}</b></span>
-        <span class="svc-lg" data-l="3"><span class="svc-sw l3"></span>Area Chair <b>{{ c3 }}</b></span>
-        <span class="svc-lg" data-l="4"><span class="svc-sw l4"></span>Senior AC <b>{{ c4 }}</b></span>
+        <span class="svc-lg" data-l="1"><span class="svc-sw l1"></span>PC</span>
+        <span class="svc-lg" data-l="2"><span class="svc-sw l2"></span>Senior PC</span>
+        <span class="svc-lg" data-l="3"><span class="svc-sw l3"></span>Area Chair</span>
+        <span class="svc-lg" data-l="4"><span class="svc-sw l4"></span>Senior AC</span>
       </div>
     </div>
     <div class="svc-grid" style="--svc-n: {{ mx_n }};">
@@ -586,7 +515,7 @@ _styles: |
     nums.forEach(function (el) { el.textContent = "0"; io1.observe(el); });
   }
 
-  /* 2. reveal matrix + staircase when scrolled into view */
+  /* 2. reveal matrix when scrolled into view */
   var mxEl = page.querySelector(".svc-mx");
   if (mxEl) {
     if (hasIO && !reduce) {
