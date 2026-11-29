@@ -459,3 +459,23 @@
 
 - Assumptions/decisions: the theme-coloured progress bar under the navbar clashed with the paper home's hairline running head, and the page is only ~1.5 screens tall, so it is dropped for `home_style: paper` only (`_includes/header.liquid`). Other pages, including /home/preprint/, keep it.
 - Tests: built `/` and `/home/paper/` have no `#progress`; Pubs and preprint still do. Scrolled `/` at 1280: hairline only, no console errors (`progress-bar.js` runs on an empty jQuery set).
+
+## 2026-11-29: Switchable News designs; "Figure 1" style
+
+- Assumptions/decisions: "keep the original" read as keeping both earlier designs, the al-folio table (classic) and the month track (rhythm). `news_style` in `_pages/news.md` picks the live one (now `figure`), mirroring `home_style`; `/news/classic/`, `/news/rhythm/`, `/news/figure/` preview each (`sitemap: false`). Month labels are abbreviations (Jan–Dec) in both track styles (rhythm switched from single letters at the user’s request; its raise threshold also went from 2.7% to 3.6%, as in figure).
+- Tradeoffs/deviations: list items in the figure style carry no kind glyph; the figure and the hover link supply it. Reference numbers count from the oldest item, so adding news never renumbers old items.
+- Implementation notes: `_includes/news_style.liquid` dispatches; `news_figure.liquid` is new; `news_body.liquid` (item text, muted "Congrats to") and `news_marks_script.liquid` (row/mark hover) are shared with rhythm. Rhythm CSS moved unchanged from `_styles` into `_sass/_news.scss` (imported in `main.scss`) so the preview pages get it; shared glyph and text rules now also cover `.nf-*`. The caption uses the Libertinus Serif already loaded for the paper home.
+- Tests: /news/ has 27 marks and 27 references numbered [27]–[1]; four marks are raised (Aug 3 and Apr 3 2026, Oct 31 2025, Dec 14 2024); checked 1280 and 375 wide, light and dark, no horizontal overflow; hover enlarges the matching mark; rhythm and classic previews render as before.
+- Review (one independent reviewer), fixed: day-1 and month-end marks sat on month rules (x now kept inside its month); marks merged on phones (raise threshold 2.7% → 3.6%); single-year caption read "2025–2025" and empty news broke the figure (guards added); list date now "Aug 3" like the tooltip; list year headings enlarged to 1.05rem; `[n]` hidden from screen readers; hover script skips a missing row. Not changed: grey text at about 3.9:1 in light mode (site-wide token); serif caption kept on purpose; 10px month labels on phones.
+
+## 2026-11-29: Match Workshop corners to Misc
+
+- Assumptions/decisions: Used the Misc radius scale: 12px for the feature panel, 8px for archive images and their link outlines, and 6px for the postcard print.
+- Tests: Checked computed radii for all four entries at 1240px and 390px, verified no horizontal overflow and refreshed both visual previews.
+
+## 2026-11-29: Navbar no longer wobbles between pages
+
+- Cause: the active nav link is bold, and bold text is wider, so the right-aligned menu sat 1–3px differently on every page (ul left 508.7–511px at 1280). Before the page transition this was an instant 1–3px jump; with the `site-nav` view transition the browser animated that size/position change over 0.5s and stretched the menu snapshot, which read as a slow wobble.
+- Fix: each nav link reserves its bold width with a hidden `::after` copy of its label (`data-label` added in `_includes/header.liquid`; rule in `_sass/_base.scss`, weight fixed at 700 because `bolder` is relative and made the active link reserve 900). Menu snapshots in the transition are pinned to the right edge at their own size (`_home_paper.scss`), so home <-> other pages only cross-fade, never stretch.
+- Tests: link x positions identical on Pubs, Students, Projects, Service, Workshop, Misc and /home/preprint/ at 1280; phone menu on Misc renders normally.
+- Tradeoff: non-active links are a few px wider than before (gaps grow slightly). Dropdown links (none in use now) do not get the reserve.

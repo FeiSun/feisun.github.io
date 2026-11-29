@@ -533,6 +533,17 @@ body:has(.home-pa) #navbar {
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
+  // The menu is right-aligned and its width differs between the serif home and the
+  // other pages: pin both snapshots to the right edge at their own size and only
+  // cross-fade them, never stretch.
+  ::view-transition-old(site-nav),
+  ::view-transition-new(site-nav) {
+    width: auto;
+    height: 100%;
+    left: auto;
+    right: 0;
+  }
+
   // Keep each snapshot at its own proportions while the box changes size, so the
   // text is never stretched: it only scales and moves.
   ::view-transition-old(site-name),

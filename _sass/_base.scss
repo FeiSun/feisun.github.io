@@ -296,6 +296,19 @@ ul.task-list input[type="checkbox"] {
     }
   }
 
+  // Reserve each link's bold width, so the menu does not shift by a few pixels
+  // when the active (bold) item changes from page to page.
+  .navbar-nav .nav-link[data-label]::after {
+    content: attr(data-label);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 700; // the active link's weight (bolder than 500); not `bolder`, which is relative
+    pointer-events: none;
+    user-select: none;
+  }
+
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
     font-weight: bolder;
