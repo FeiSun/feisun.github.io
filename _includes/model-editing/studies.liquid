@@ -1,0 +1,41 @@
+<div class="me-studies">
+  {% for study in site.data.model_editing %}
+    <section class="me-study" id="{{ study.id }}" aria-labelledby="{{ study.id }}-heading">
+      <div class="me-study-copy">
+        <p class="me-citation-line">{{ study.venue }}</p>
+        <h2 id="{{ study.id }}-heading">{% if page.edition == 'one-edit' %}{{ study.question }}{% else %}{{ study.short_title }}{% endif %}</h2>
+        <p>{{ study.summary }}</p>
+        <p class="me-citation">{% unless page.edition == 'reading-room' and study.short_title == study.title %}<cite>{{ study.title }}</cite><br>{% endunless %}{{ study.authors }}</p>
+        <div class="me-paper-links">
+          <a href="{{ study.paper }}">Read paper</a>
+          <a href="{{ study.code }}">{{ study.code_label }}</a>
+        </div>
+      </div>
+      <figure class="me-evidence">
+        <h3>{{ study.evidence_title }}</h3>
+        {% case study.id %}
+          {% when 'butterfly' %}
+            <dl class="me-observation">
+              <dt>Factual update</dt><dd>Who acquired Twitter?</dd>
+              <dt>Effect on an unrelated task</dt><dd>GPT-J’s fluent stories gave way to repetitive text. Accuracy on three language and reasoning benchmarks fell toward chance.</dd>
+            </dl>
+          {% when 'rome' %}
+            <table>
+              <thead><tr><th scope="col">Mean quantity</th><th scope="col">Normal</th><th scope="col">Collapse</th></tr></thead>
+              <tbody><tr><th scope="row">Numerator norm</th><td>88.69</td><td>140.27</td></tr><tr><th scope="row">Absolute denominator</th><td>12.78</td><td><b>0.04</b></td></tr></tbody>
+            </table>
+          {% when 'mirage' %}
+            <div class="me-bar"><span>Synthetic evaluation <b>96.8%</b></span><i style="--value:96.8%" aria-hidden="true"></i></div>
+            <div class="me-bar"><span>WILD evaluation <b>38.5%</b></span><i style="--value:38.5%" aria-hidden="true"></i></div>
+          {% when 'locft' %}
+            <dl class="me-metrics">
+              <div><dt>Edit reliability</dt><dd>99.80%</dd></div>
+              <div><dt>Paraphrase generalization</dt><dd>57.60%</dd></div>
+              <div><dt>General capability</dt><dd>62.54%</dd></div>
+            </dl>
+        {% endcase %}
+        <figcaption>{{ study.context }} <a href="{{ study.source }}">{{ study.reference }}</a></figcaption>
+      </figure>
+    </section>
+  {% endfor %}
+</div>

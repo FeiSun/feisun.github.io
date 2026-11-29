@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/model-editing.css' | relative_url | bust_file_cache }}">
+{% assign edition_css = '/assets/css/model-editing-' | append: page.edition | append: '.css' %}
+<link rel="stylesheet" href="{{ edition_css | relative_url | bust_file_cache }}">
+<article class="me-project me-{{ page.edition }}" id="project-top">
+  <div class="me-path">
+    <a href="{{ '/projects/' | relative_url }}">← Projects</a>
+    {% if page.edition == 'one-edit' %}
+      <a href="{{ '/projects/model-editing/reading-room/' | relative_url }}">Reading room →</a>
+    {% else %}
+      <a href="{{ '/projects/model-editing/one-edit/' | relative_url }}">One edit →</a>
+    {% endif %}
+  </div>
+  {{ content }}
+  {% include model-editing/studies.liquid %}
+  <div class="me-end">
+    <a href="https://ict-star.github.io/projects/">More projects from STAR Group ↗</a>
+    <a href="#project-top">Back to top ↑</a>
+  </div>
+</article>

@@ -1,0 +1,93 @@
+- id: butterfly
+  venue: Findings of ACL 2024
+  question: When one edit breaks a model
+  short_title: The Butterfly Effect of Model Editing
+  summary: An editor can change a fact and damage a model in the same operation. HardEdit collects challenging
+    edits that expose these failures. A rise in perplexity, a measure of how well a model predicts text,
+    can help detect the damage before running a full suite of capability tests.
+  title: 'The Butterfly Effect of Model Editing: Few Edits Can Trigger Large Language Models Collapse'
+  authors: Wanli Yang, Fei Sun, Xinyu Ma, Xun Liu, Dawei Yin & Xueqi Cheng
+  paper: https://aclanthology.org/2024.findings-acl.322/
+  code: https://github.com/WanliYoung/Collapse-in-Model-Editing
+  code_label: Code & HardEdit
+  evidence_title: One edit to GPT-J
+  context: A single collapse case in the ROME experiments.
+  source: https://aclanthology.org/2024.findings-acl.322.pdf#page=1
+  reference: Figure 1
+  short_venue: ACL 2024
+  contents: The Butterfly Effect
+  headline: Detecting collapse
+  finding: We used an editing method called ROME to update GPT-J on who acquired Twitter. Asked to
+    tell a story, the model now produced a string of brackets. On a separate test, its accuracy at
+    predicting the last word of a passage fell from 61.36% to zero.
+- id: rome
+  venue: Findings of EMNLP 2024
+  question: How a small denominator amplifies an edit
+  short_title: The Fall of ROME
+  summary: ROME’s implementation represented a subject in two contexts, once with a prefix and once without.
+    When the subject came first in the prompt, those representations could differ enough to shrink the
+    denominator in the update formula and produce a large weight change. C-ROME stabilized these cases
+    by using the prefixed representation consistently. Matching the context when testing the edited model
+    recovered edit efficacy.
+  title: 'The Fall of ROME: Understanding the Collapse of LLMs in Model Editing'
+  authors: Wanli Yang, Fei Sun, Jiajun Tan, Xinyu Ma, Du Su, Dawei Yin & Huawei Shen
+  paper: https://aclanthology.org/2024.findings-emnlp.236/
+  code: https://github.com/WanliYoung/Collapse-in-Model-Editing
+  code_label: Code
+  evidence_title: Inside a GPT-J weight update
+  context: GPT-J means for 1,000 sampled COUNTERFACT edits and the HardCF collapse cases.
+  source: https://aclanthology.org/2024.findings-emnlp.236.pdf#page=3
+  reference: Table 1
+  short_venue: EMNLP 2024
+  contents: The Fall of ROME
+  headline: Explaining the failure
+  finding: ROME sometimes made a very large change to the model’s weights when updating a single
+    fact. The cause was a mismatch between two representations of the same subject. Fixing that
+    mismatch restored ordinary text prediction. Could the model also recall the new fact?
+- id: mirage
+  venue: ACL 2025
+  question: What if the test gives hints?
+  short_title: The Mirage of Model Editing
+  summary: A model can look more reliable when the evaluation supplies pieces of the correct answer or
+    hints at its length. The authors introduced QAEdit, a question-answering dataset, and WILD, a protocol
+    in which the model generates its answer freely. Scoring the complete response changed the picture
+    across six editors.
+  title: 'The Mirage of Model Editing: Revisiting Evaluation in the Wild'
+  authors: Wanli Yang, Fei Sun, Jiajun Tan, Xinyu Ma, Qi Cao, Dawei Yin, Huawei Shen & Xueqi Cheng
+  paper: https://aclanthology.org/2025.acl-long.745/
+  code: https://github.com/WanliYoung/Revisit-Editing-Evaluation
+  code_label: Code, QAEdit & WILD
+  evidence_title: Reliability on the same questions
+  context: Mean single-edit reliability across six editors on QAEdit with Llama-2-7b-chat.
+  source: https://aclanthology.org/2025.acl-long.745.pdf#page=5
+  reference: Table 3
+  short_venue: ACL 2025
+  contents: The Mirage of Model Editing
+  headline: Testing what was learned
+  finding: How much of a correct answer did the model produce on its own? Some editing tests give it
+    words from the reference answer as it goes. We built QAEdit from questions each model had
+    previously missed, then used WILD to score what the edited model generated on its own.
+- id: locft
+  venue: ICLR 2026
+  question: Teaching many edits together
+  short_title: Fine-tuning Done Right in Model Editing
+  summary: Training one fact to convergence before starting the next can encourage overfitting and interference
+    between edits. LocFT-BF revisits a set of edits in mini-batches across training epochs and restricts
+    updates to selected parameters. This breadth-first approach let the team test 100,000 edits together
+    on a 72-billion-parameter model.
+  title: Fine-tuning Done Right in Model Editing
+  authors: Wanli Yang, Rui Tang, Hongyu Zang, Du Su, Qi Cao, Jingang Wang, Huawei Shen, Xueqi Cheng &
+    Fei Sun
+  paper: https://proceedings.iclr.cc/paper_files/paper/2026/hash/74b8ccb5ad21871fd436867df19c35ac-Abstract-Conference.html
+  code: https://github.com/ICT-STAR/LocFT
+  code_label: LocFT code
+  evidence_title: After 100,000 edits
+  context: Qwen2.5-72B on ZsRE. Its general capability score before editing was 64.84%.
+  source: https://proceedings.iclr.cc/paper_files/paper/2026/file/74b8ccb5ad21871fd436867df19c35ac-Paper-Conference.pdf#page=10
+  reference: Section 5.2
+  short_venue: ICLR 2026
+  contents: Fine-tuning Done Right
+  headline: Scaling the updates
+  finding: Fine-tuning a model on one fact at a time can undo earlier edits. LocFT-BF revisits facts
+    in batches and changes only selected weights. In the largest experiment it handled 100,000
+    edits, though it answered the original questions much more reliably than paraphrases.

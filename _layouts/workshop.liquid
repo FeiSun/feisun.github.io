@@ -1,0 +1,34 @@
+---
+layout: default
+display_categories: [RecSys]
+---
+<link rel="stylesheet" href="{{ '/assets/css/workshop.css' | relative_url | bust_file_cache }}">
+{% assign view_css = '/assets/css/workshop-' | append: page.workshop_view | append: '.css' %}
+<link rel="stylesheet" href="{{ view_css | relative_url | bust_file_cache }}">
+<div class="ws-page">
+  <header class="{% if page.nav %}post-header{% else %}ws-heading{% endif %}">
+    <h1 class="post-title">Workshop</h1>
+    {% unless page.nav %}
+    <nav class="ws-views" aria-label="Workshop views">
+      {% assign views = 'folio,atlas,index' | split: ',' %}
+      {% for view in views %}
+        {% assign path = '/workshop/' | append: view | append: '/' %}
+        <a href="{{ path | relative_url }}"{% if page.workshop_view == view %} aria-current="page"{% endif %}>{{ view | capitalize }}</a>
+      {% endfor %}
+    </nav>
+    {% endunless %}
+  </header>
+  {% for category in layout.display_categories %}
+    {% assign workshops = site.workshop | where: 'category', category | sort: 'importance' | reverse %}
+    {% if workshops.size > 0 %}
+      <section class="projects">
+        <h2 class="category">{{ category | escape }}</h2>
+        {% case page.workshop_view %}
+          {% when 'folio' %}{% include workshop.liquid %}
+          {% when 'atlas' %}{% include workshop/atlas.liquid %}
+          {% when 'index' %}{% include workshop/index.liquid %}
+        {% endcase %}
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>

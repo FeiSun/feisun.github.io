@@ -1,0 +1,45 @@
+<div class="me-mirage">
+  <figure class="me-mirage-results" aria-labelledby="me-mirage-results-title">
+    <h3 id="me-mirage-results-title">How much does the test change the score?</h3>
+    <dl>
+      <div><dt>Synthetic test</dt><dd><strong>96.8%</strong>The model gets the correct words so far. The test scores its next token (a word or part of one).</dd></div>
+      <div><dt>WILD test</dt><dd><strong>38.5%</strong>The model writes its own answer. A judge scores the complete response.</dd></div>
+    </dl>
+    <figcaption>Mean single-edit reliability across six editors on the same 12,715 QAEdit questions that Llama-2-7b-chat had initially missed. <a href="https://aclanthology.org/2025.acl-long.745.pdf#page=5">Results for each editor (Table 3)</a></figcaption>
+  </figure>
+
+  <figure class="me-mirage-protocol" aria-labelledby="me-mirage-protocol-title">
+    <h3 id="me-mirage-protocol-title">Who wrote “If I Were a Boy”?</h3>
+    <p class="me-mirage-reference">The reference answer is <strong>BC Jean and Toby Gad</strong>. Both runs begin with “Beyoncé”.</p>
+    <div class="me-mirage-panel-switch" role="group" aria-label="Protocol shown in the diagram" hidden>
+      <button type="button" aria-controls="me-mirage-view" aria-pressed="true">Synthetic</button>
+      <button type="button" aria-controls="me-mirage-view" aria-pressed="false">WILD</button>
+    </div>
+    <div class="me-mirage-view" id="me-mirage-view" tabindex="0" role="region" aria-label="Diagram comparing synthetic and WILD evaluation">
+      <div class="me-mirage-stage" data-animation="{{ '/assets/img/model-editing/mirage-fig3-animated.svg' | relative_url }}">
+        <img src="{{ '/assets/img/model-editing/mirage-fig3.svg' | relative_url }}" width="451" height="165" loading="lazy" alt="The synthetic test supplies BC after the first wrong guess, and the model predicts three of the five tokens correctly. WILD lets it continue from Beyoncé and it credits the wrong writer.">
+      </div>
+    </div>
+    <noscript>
+      <div class="me-mirage-static-wild" aria-hidden="true"><img src="{{ '/assets/img/model-editing/mirage-fig3.svg' | relative_url }}" width="451" height="165" loading="lazy" alt=""></div>
+    </noscript>
+    <div class="me-mirage-playback" role="group" aria-label="Figure 3 playback" hidden>
+      <button class="me-mirage-play" type="button" data-action="play" aria-controls="me-mirage-view">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path class="me-mirage-play-icon" d="M4.5 2.5 17 10 4.5 17.5Z" fill="currentColor"/>
+          <path class="me-mirage-pause-icon" d="M4 3h4v14H4zm8 0h4v14h-4z" fill="currentColor"/>
+          <path class="me-mirage-replay-icon" d="M4 8a6.3 6.3 0 1 1-.15 3.8M3.5 3.2v5.1h5.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span>Play figure</span>
+      </button>
+      <input type="range" min="0" max="27" step="0.1" value="0" aria-label="Animation time in seconds" aria-controls="me-mirage-view">
+      <span class="me-mirage-clock" aria-hidden="true">0 / 27 s</span>
+    </div>
+    <figcaption>After the first guess, the synthetic test supplies “BC”. With the correct prefix at each step, the model gets three of five tokens right. Under WILD, it continues from “Beyoncé” and credits the wrong writer. <a href="https://aclanthology.org/2025.acl-long.745.pdf#page=4">Figure 3</a> · <a href="{{ '/assets/img/model-editing/mirage-fig3.svg' | relative_url }}">Full-size diagram</a></figcaption>
+  </figure>
+
+  <section class="me-mirage-ablation" aria-labelledby="me-mirage-ablation-title">
+    <h3 id="me-mirage-ablation-title">What if the model keeps talking?</h3>
+    <p>One answer started with the expected date, April 1st, then contradicted itself by saying April 2nd. In a separate test of FT-M on Llama-3-8b with 3,000 QAEdit questions, a judge accepted <strong>75.1%</strong> of answers cut off at the reference length. When the model chose when to stop, the same judge accepted <strong>52.8%</strong>. <a href="https://aclanthology.org/2025.acl-long.745.pdf#page=7">Tables 6–8</a></p>
+  </section>
+</div>

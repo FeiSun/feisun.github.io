@@ -1,0 +1,26 @@
+<div class="ws-index">
+  {% assign series_groups = workshops | group_by: 'series' %}
+  {% for group in series_groups %}
+    {% assign first_event = group.items | first %}
+    <section class="ws-index-series" aria-labelledby="ws-index-{{ forloop.index }}">
+      <header>
+        <h2 id="ws-index-{{ forloop.index }}" class="ws-index-name">{{ group.name | escape }}</h2>
+        <p class="ws-index-topic">{{ first_event.topic | escape }}</p>
+      </header>
+      <ul class="ws-index-editions">
+        {% for event in group.items %}
+          <li>
+            <a class="ws-index-entry"
+               href="{% if event.redirect %}{{ event.redirect | escape }}{% else %}{{ event.url | relative_url | escape }}{% endif %}"
+               aria-label="{{ event.year | escape }}, {{ event.venue | escape }} — {{ event.description | escape }}">
+              <span class="ws-index-year">{{ event.year | escape }}</span>
+              <span class="ws-index-leader" aria-hidden="true"></span>
+              <span class="ws-index-venue">{{ event.venue | escape }}</span>
+              <span class="ws-arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>

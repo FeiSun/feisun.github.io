@@ -1,0 +1,138 @@
+.me-feature .me-mirage {
+  --mirage-control: #285540;
+  --mirage-control-text: #fff;
+  min-width: 0;
+}
+
+html[data-theme="dark"] .me-feature .me-mirage {
+  --mirage-control: #b5d9ba;
+  --mirage-control-text: #132f20;
+}
+
+.me-mirage figure, .me-mirage-ablation {
+  min-width: 0;
+  margin: 1.6rem 0 0;
+}
+
+.me-mirage h3 {
+  margin: 0 0 .55rem;
+  font: 500 clamp(1.45rem, 3vw, 1.9rem)/1.15 var(--mf-serif);
+}
+
+.me-mirage figcaption {
+  color: var(--mf-muted);
+  margin-top: .6rem;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.me-mirage-results dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: .9rem 0 0;
+  padding: .85rem 0;
+  border-block: 1px solid var(--mf-rule);
+}
+
+.me-mirage-results dt { font-size: .88rem; font-weight: 600; }
+.me-mirage-results dd { margin: 0; max-width: 36ch; font-size: .9rem; line-height: 1.5; }
+
+.me-mirage-results dd strong {
+  display: block;
+  margin: .1rem 0 .3rem;
+  font: 500 clamp(2rem, 4vw, 2.7rem)/1.08 var(--mf-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.me-mirage .me-mirage-reference, .me-mirage-ablation p {
+  max-width: 76ch;
+  margin: .35rem 0 .8rem;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.me-mirage [hidden] { display: none !important; }
+
+.me-mirage-view {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background: #fff;
+  border: 1px solid var(--mf-rule);
+}
+
+.me-mirage-stage { position: relative; padding: .85rem; }
+.me-mirage-stage img { display: block; width: 100%; max-width: none; height: auto; }
+
+.me-mirage-stage object {
+  display: block;
+  position: absolute;
+  inset: .85rem;
+  width: calc(100% - 1.7rem);
+  height: calc(100% - 1.7rem);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.me-mirage-playing img { opacity: 0; }
+.me-mirage-playing object { opacity: 1; }
+.me-mirage-static-wild, .me-mirage-panel-switch { display: none; }
+
+.me-mirage-playback {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .55rem .75rem;
+  background: var(--mf-surface);
+  border: 1px solid var(--mf-rule);
+  border-top: 0;
+}
+
+.me-mirage-playback .me-mirage-play {
+  display: inline-flex;
+  flex: none;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 7.3rem;
+  padding: .4rem .8rem;
+  border: 1px solid var(--mirage-control);
+  border-radius: 5px;
+  background: var(--mirage-control);
+  color: var(--mirage-control-text);
+  font: 600 .85rem/1.2 var(--mf-sans);
+  cursor: pointer;
+}
+
+.me-mirage-play span { color: inherit; }
+.me-mirage-play:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.me-mirage-play svg { flex: none; width: 1.05rem; height: 1.05rem; }
+.me-mirage-play path { display: none; }
+.me-mirage-play[data-action="play"] .me-mirage-play-icon,
+.me-mirage-play[data-action="pause"] .me-mirage-pause-icon,
+.me-mirage-play[data-action="replay"] .me-mirage-replay-icon { display: inline; }
+
+.me-mirage-playback input { flex: 1; min-width: 0; height: 44px; accent-color: var(--mirage-control); }
+.me-mirage-clock { font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.me-mirage :is(button, input, [tabindex]):focus-visible { outline: 2px solid var(--mirage-control); outline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .me-mirage-results dl { gap: 1rem; }
+  .me-mirage-stage { width: 200%; padding: .6rem; }
+  .me-mirage-stage object { inset: .6rem; width: calc(100% - 1.2rem); height: calc(100% - 1.2rem); }
+  .me-mirage-panel-switch[hidden] + .me-mirage-view { overflow: hidden; }
+  .me-mirage-static-wild { display: block; overflow: hidden; background: white; border: 1px solid var(--mf-rule); border-top: 0; }
+  .me-mirage-static-wild img { display: block; width: 200%; height: auto; max-width: none; padding: .6rem; transform: translateX(-50%); }
+  .me-mirage-panel-switch { display: flex; gap: .35rem; margin: .25rem 0 .45rem; }
+  .me-mirage-panel-switch button { min-width: 5rem; min-height: 44px; border: 0; border-bottom: 2px solid var(--mf-rule); background: transparent; color: inherit; font: 500 .88rem/1.2 var(--mf-sans); cursor: pointer; }
+  .me-mirage-panel-switch [aria-pressed="true"] { border-bottom-color: var(--mirage-control); font-weight: 650; }
+  .me-mirage-playback { gap: .5rem; padding: .45rem .5rem; }
+}
+
+@media print {
+  .me-mirage-stage { width: 100%; }
+  .me-mirage .me-mirage-stage img { opacity: 1; }
+  .me-mirage-stage object, .me-mirage-panel-switch, .me-mirage-playback, .me-mirage-static-wild { display: none; }
+}

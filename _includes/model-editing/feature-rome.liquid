@@ -1,0 +1,63 @@
+{% assign rome_models = 'GPT-J|GPT-2-XL|Llama 2 7B' | split: '|' %}
+{% assign fall_paper = 'https://aclanthology.org/2024.findings-emnlp.236.pdf' %}
+<div class="rome-figure">
+  <figure class="rome-example" aria-labelledby="rome-figure-title">
+    <h3 id="rome-figure-title">Why does it matter where “Paris” appears?</h3>
+    <p>ROME edits a fact by changing how the model responds to its subject. The model represents the subject with a list of numbers called a <em>key</em>. The words before “Paris” can change its key.</p>
+    <div class="rome-prompts">
+      <div><span>No preceding words</span><div class="rome-sentence"><mark>Paris</mark> is in France.</div></div>
+      <div><span>With a prefix</span><div class="rome-sentence"><em>As you know,</em> <mark>Paris</mark> is in France.</div></div>
+    </div>
+    <figcaption>Illustrative prompts. ROME computes a key for the subject after several different prefixes and takes their average. <a href="{{ fall_paper }}#page=2">Equation 1</a></figcaption>
+  </figure>
+  <p class="rome-finding">The ROME code mixed that average with the key computed without a prefix. When the two differed sharply, the formula could divide by a number close to zero. A single edit could then change the model’s weights enough to disrupt ordinary text generation. <strong>C-ROME used the same averaged key throughout the calculation.</strong> <a href="{{ fall_paper }}#page=3">Equation 3 and its implementation (§3.1)</a></p>
+  <p class="rome-finding">Nearly every GPT-J and GPT-2-XL collapse case began with a single-token subject. In GPT-2-XL, moving the subject later in the prompt made its key resemble those from ordinary edits. <a href="{{ fall_paper }}#page=4">Figure 3</a></p>
+  <fieldset class="rome-models">
+    <legend>Single-edit results by model</legend>
+    {% for model in rome_models %}
+      <input class="rome-choice" type="radio" name="rome-model" id="rome-model-{{ forloop.index }}" aria-controls="rome-result-{{ forloop.index }}" {% if forloop.first %}checked{% endif %}>
+      <label for="rome-model-{{ forloop.index }}">{{ model }}</label>
+    {% endfor %}
+    {% for model in rome_models %}
+      {% case model %}
+        {% when 'GPT-J' %}
+          {% assign original = '49.04' %}
+          {% assign normal = '50.77|50.57' | split: '|' %}
+          {% assign collapse = '25,909.24|51.77' | split: '|' %}
+          {% assign denom = '12.78|0.04' | split: '|' %}
+          {% assign efficacy = '30.59%|100%' | split: '|' %}
+          {% assign paraphrase = '32.94%' %}
+        {% when 'GPT-2-XL' %}
+          {% assign original = '68.77' %}
+          {% assign normal = '74.32|70.28' | split: '|' %}
+          {% assign collapse = '26,084.66|70.71' | split: '|' %}
+          {% assign denom = '9.60|0.04' | split: '|' %}
+          {% assign efficacy = '5.19%|100%' | split: '|' %}
+          {% assign paraphrase = '16.88%' %}
+        {% when 'Llama 2 7B' %}
+          {% assign original = '33.18' %}
+          {% assign normal = '36.68|33.55' | split: '|' %}
+          {% assign collapse = '10,574.76|33.20' | split: '|' %}
+          {% assign denom = '2.63|0.01' | split: '|' %}
+          {% assign efficacy = '18.65%|91.27%' | split: '|' %}
+          {% assign paraphrase = '29.37%' %}
+      {% endcase %}
+      <div class="rome-result" id="rome-result-{{ forloop.index }}">
+        <p class="rome-divisor">For {{ model }}, the number ROME divided by had an average absolute value of <b>{{ denom[0] }}</b> across 1,000 ordinary edits. It shrank to <b>{{ denom[1] }}</b> in edits known to cause collapse (HardCF). <a href="{{ fall_paper }}#page=3">Table 1</a></p>
+        <table>
+          <caption>Could {{ model }} still predict ordinary text? <a href="{{ fall_paper }}#page=3">Table 2</a>
+            <span>Highest perplexity on the ME-PPL50 text sample after a single edit. Higher means worse predictions of the next token. C-ROME stayed close to the unedited score of <b>{{ original }}</b>.</span>
+          </caption>
+          <thead><tr><th scope="col">Single edits</th><th scope="col">ROME</th><th scope="col">C-ROME</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1,000 sampled non-collapse cases</th><td>{{ normal[0] }}</td><td>{{ normal[1] }}</td></tr>
+            <tr><th scope="row">Known collapse cases (HardCF)</th><td class="rome-extreme">{{ collapse[0] }}</td><td>{{ collapse[1] }}</td></tr>
+          </tbody>
+        </table>
+        <h4>Could {{ model }} recall the edited answer?</h4>
+        <p>On the collapse cases, C-ROME’s recall score was <b>{{ efficacy[0] }}</b> on the original prompts. Adding a prefix drawn from the editing step raised it to <b>{{ efficacy[1] }}</b>. The score on rephrased questions was <b>{{ paraphrase }}</b>. <a href="{{ fall_paper }}#page=5">Tables 4–5</a></p>
+      </div>
+    {% endfor %}
+  </fieldset>
+  <p class="rome-limit"><strong>Why Llama 2 differed remains open.</strong> Llama 2 inserts a special token before the subject. All 21 of its HardCF cases had names ending in a period, such as “Joe Garagiola Sr.” In four other models, the same edits barely changed perplexity. Collapse after a sequence of edits remains a separate open question. <a href="{{ fall_paper }}#page=5">Table 3</a> · <a href="{{ fall_paper }}#page=6">Limitations</a></p>
+</div>

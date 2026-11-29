@@ -1,0 +1,31 @@
+{% assign butterfly_pdf = 'https://aclanthology.org/2024.findings-acl.322.pdf' %}
+<figure class="mf-butterfly-plate">
+  <a href="{{ '/assets/img/model-editing/butterfly-fig1.svg' | relative_url }}" aria-label="Enlarge Figure 1: GPT-J before and after the edit">
+    <img src="{{ '/assets/img/model-editing/butterfly-fig1.svg' | relative_url }}" alt="After one edit, GPT-J’s story about a girl and a unicorn becomes repetitive fragments. Its scores fall on three unrelated tasks." width="888" height="398" loading="lazy">
+  </a>
+  <figcaption>GPT-J received the same story prompt before and after the edit. <a href="{{ butterfly_pdf }}#page=1">Fig. 1</a></figcaption>
+</figure>
+
+<p class="mf-butterfly-diagnostic">To find other failures, we measured how well each edited model predicted words in ordinary text. A sharp rise in <em>perplexity</em> signaled trouble. When we tested the 30 GPT-J edits with the highest perplexity, their average accuracy was close to chance on all three tasks above. <a href="{{ butterfly_pdf }}#page=4">Fig. 2</a></p>
+
+<figure class="mf-stress-test" aria-labelledby="bf-comparison">
+  <h3 id="bf-comparison">Which edits expose the damage?</h3>
+  <p>Two copies of Llama 2 7B each received 107 edits using ROME. On the word-prediction task, accuracy stayed near its original level after randomly sampled edits. After edits drawn from known failure cases, it fell to zero.</p>
+  <table class="mf-stress-scores">
+    <caption>Accuracy on three unrelated tasks</caption>
+    <thead><tr><th scope="col">Task</th><th scope="col">Before editing</th><th scope="col">After random edits</th><th scope="col">After difficult edits</th></tr></thead>
+    <tbody>
+      {% assign benchmarks = 'LAMBADA|Predict the last word|68.14|67.26|0.00,HellaSwag|Choose a plausible continuation|57.06|56.59|26.09,PIQA|Choose a workable physical solution|78.45|77.97|53.97' | split: ',' %}
+      {% for benchmark in benchmarks %}
+        {% assign cells = benchmark | split: '|' %}
+        <tr>
+          <th scope="row">{{ cells[1] }}<small>{{ cells[0] }}</small></th>
+          {% for score in cells offset:2 %}
+            <td>{{ score }}%<i aria-hidden="true" style="--score: {{ score }}%"></i></td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <figcaption>Both sets came from CounterFact. The difficult set (HardCF) contains edits that had caused at least one tested model to fail. The authors also released HardEdit, a separate stress-test dataset. <a href="{{ butterfly_pdf }}#page=8">Table 4</a> · <a href="{{ butterfly_pdf }}#page=9">HardEdit, §7</a></figcaption>
+</figure>

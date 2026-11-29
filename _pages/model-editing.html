@@ -1,0 +1,57 @@
+---
+layout: default
+title: Model editing
+permalink: /projects/model-editing/
+description: Four studies on what changes when a language model learns a new fact.
+---
+{% assign feature_css = 'feature,rome,mirage,locft' | split: ',' %}
+{% for sheet in feature_css %}
+  {% assign path = '/assets/css/model-editing-' | append: sheet | append: '.css' %}
+  <link rel="stylesheet" href="{{ path | relative_url | bust_file_cache }}">
+{% endfor %}
+<article class="me-feature" id="model-editing">
+  <header class="mf-heading">
+    <div class="mf-path"><a href="{{ '/projects/' | relative_url }}">← Projects</a><span aria-hidden="true">/</span>Model editing</div>
+    <div class="mf-mast">
+      <div>
+        <h1>Edit one fact. <em>What else <span>changes?</span></em></h1>
+        <p class="mf-deck">Four studies on what happens when you change a fact inside a language model.</p>
+        <p class="mf-credit">By <a href="https://yangwl.site">Wanli Yang</a>, <a href="{{ '/' | relative_url }}">Fei Sun</a> &amp; collaborators</p>
+      </div>
+      <figure class="mf-slip">
+        <figcaption><b>Editing slip</b><em>Illustrative example</em></figcaption>
+        <div class="mf-slip-lines">
+          <p>Mara lives in</p>
+          <div class="mf-slip-edit"><span class="sr-only">Original city: </span><del>Rome</del> <span class="sr-only">New city: </span><ins>Oslo</ins></div>
+        </div>
+        <div class="mf-slip-question"><b>After the edit</b><p>Which country does Mara live in?</p></div>
+      </figure>
+    </div>
+  </header>
+  {% include model-editing/cover-art.liquid %}
+  <nav class="mf-index" aria-label="Jump to a study">
+    {% for study in site.data.model_editing %}
+      <a href="#{{ study.id }}" class="mf-index-item">
+        <span class="mf-plate mf-plate-{{ study.id }}" aria-hidden="true"><svg viewBox="0 0 192 130"><use href="#me-art-{{ study.id }}"/></svg></span>
+        <span class="mf-index-label"><small>{{ study.short_venue }}</small>{{ study.contents }}<span class="mf-index-topic">{{ study.headline }}</span></span>
+      </a>
+    {% endfor %}
+  </nav>
+  {% for study in site.data.model_editing %}
+    <section class="mf-chapter" id="{{ study.id }}" aria-labelledby="mf-title-{{ study.id }}">
+      <header class="mf-chapter-head">
+        <div class="mf-study-meta">
+          <p class="mf-venue">{{ study.venue }}</p>
+          <div class="mf-paper-links"><a href="{{ study.paper }}">Read paper <span aria-hidden="true">↗</span></a><a href="{{ study.code }}">{{ study.code_label }} <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <h2 id="mf-title-{{ study.id }}">{{ study.short_title }}</h2>
+        <p class="mf-takeaway">{{ study.finding }}</p>
+      </header>
+      {% assign evidence = 'model-editing/feature-' | append: study.id | append: '.liquid' %}
+      {% include {{ evidence }} %}
+    </section>
+  {% endfor %}
+  <div class="mf-end"><a href="#model-editing">Back to top ↑</a></div>
+</article>
+<script defer src="{{ '/assets/js/model-editing-mirage.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/model-editing-locft.js' | relative_url | bust_file_cache }}"></script>

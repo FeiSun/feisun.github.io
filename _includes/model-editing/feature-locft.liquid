@@ -1,0 +1,130 @@
+{% assign locft_pdf = 'https://proceedings.iclr.cc/paper_files/paper/2026/file/74b8ccb5ad21871fd436867df19c35ac-Paper-Conference.pdf' %}
+<div class="locft-chapter">
+  <div class="locft-decisions">
+    <section>
+      <h3>When to revisit a fact</h3>
+      <p>We tested two training schedules on the same 1,000 ZsRE edits using FT-M on Llama-3-8B-Instruct. Finishing one fact at a time let earlier edits fade. The model scored <strong>75.3%</strong> on the original questions. Revisiting every fact on each pass raised that score to <strong>99.7%</strong>. <a href="{{ locft_pdf }}#page=4">Table 1 &amp; Fig. 3</a></p>
+      <figure class="locft-figure" id="locft-schedules" aria-label="Illustration of two training schedules">
+        <figcaption>Each dot marks one training update. Both schedules visit the same three facts three times. <a href="{{ locft_pdf }}#page=3">Based on Fig. 2</a></figcaption>
+        <div class="locft-plots" id="locft-plots">
+          {% assign pipelines = 'Depth-first,Breadth-first' | split: ',' %}
+          {% assign facts = 'A,B,C' | split: ',' %}
+          {% for pipeline in pipelines %}
+            {% if forloop.first %}
+              {% assign order = 'A,A,A,B,B,B,C,C,C' %}
+              {% assign description = 'Repeat one fact before moving on.' %}
+            {% else %}
+              {% assign order = 'A,B,C,B,C,A,C,A,B' %}
+              {% assign description = 'Visit every fact once per pass, then reshuffle.' %}
+            {% endif %}
+            {% assign updates = order | split: ',' %}
+            <div class="locft-plot" data-order="{{ order }}">
+              <h4>{{ pipeline }}</h4>
+              <p>{{ description }}</p>
+              <div class="locft-grid" role="img" aria-label="{{ pipeline }}. Facts visited, in update order: {{ updates | join: ', ' }}.">
+                {% for fact in facts %}
+                  <span class="locft-axis">Fact {{ fact }}</span>
+                  {% for update in updates %}
+                    <span class="locft-cell{% if update == fact %} locft-visit{% endif %}" data-update="{{ forloop.index }}"></span>
+                  {% endfor %}
+                {% endfor %}
+                <span class="locft-axis">Update</span>
+                {% for update in updates %}
+                  <span class="locft-tick" data-update="{{ forloop.index }}">{{ forloop.index }}</span>
+                {% endfor %}
+              </div>
+              <p class="locft-visit-label" hidden></p>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="locft-controls" role="group" aria-label="Training schedule playback" hidden>
+          <button type="button" class="locft-play" data-action="play" aria-controls="locft-plots">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path class="locft-play-icon" d="M4.5 2.5 17 10 4.5 17.5Z" fill="currentColor"/>
+              <path class="locft-pause-icon" d="M4 3h4v14H4zm8 0h4v14h-4z" fill="currentColor"/>
+              <path class="locft-replay-icon" d="M4 8a6.3 6.3 0 1 1-.15 3.8M3.5 3.2v5.1h5.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Play steps</span>
+          </button>
+          <input id="locft-update" type="range" min="1" max="9" value="1" step="1" aria-label="Training update" aria-controls="locft-plots">
+          <span class="locft-position" aria-hidden="true"></span>
+        </div>
+      </figure>
+    </section>
+    <section>
+      <h3>How many facts per update?</h3>
+      <p>With one fact per update, breadth-first training cut the model’s score on five general tasks from 57.26% to 39.3%. We tried batches of 1 to 64 examples. Larger batches preserved more of these skills, though scores on rephrased questions dipped slightly for FT-M and more for AdaLoRA. <a href="{{ locft_pdf }}#page=5">Fig. 4</a> · <a href="{{ locft_pdf }}#page=8">Unedited baseline</a></p>
+    </section>
+  </div>
+
+  <section class="locft-localization">
+    <h3>Which weights should change?</h3>
+    <p>We tried five targets per layer on Llama-3-8B, from the entire layer down to one matrix in its feed-forward network. Across 160 trials on 1,000 edits, broader updates tended to handle rephrasing better. We chose targets that preserved more of the model’s ability to do math, translate, and answer questions across subjects. <a href="{{ locft_pdf }}#page=6">Fig. 5 &amp; Table 2</a></p>
+
+    {% assign locft_sites = 'Llama-3-8B|32|22|Feed-forward output matrix,Mistral-7B|32|23|Entire layer,Qwen2.5-7B|28|6|Feed-forward output matrix' | split: ',' %}
+    <fieldset class="locft-results">
+      <legend>Full fine-tuning vs. LocFT-BF</legend>
+      <p class="locft-strip-key">Each strip shows one model’s layers in order. The highlighted layer contains the weights trained by LocFT-BF.</p>
+      <div class="locft-choices">
+        {% for site_data in locft_sites %}
+          {% assign site_values = site_data | split: '|' %}
+          {% assign layer_count = site_values[1] | plus: 0 %}
+          {% assign chosen_layer = site_values[2] | plus: 0 %}
+          {% assign last_layer = layer_count | minus: 1 %}
+          <input type="radio" class="locft-model" id="locft-model-{{ forloop.index }}" name="locft-model" aria-controls="locft-result-{{ forloop.index }}" {% if forloop.first %}checked{% endif %}>
+          <label for="locft-model-{{ forloop.index }}">
+            <strong>{{ site_values[0] }}</strong>
+            <span class="locft-layer-strip" aria-hidden="true" style="--layers: {{ layer_count }}">
+              {% for layer in (0..last_layer) %}<i{% if layer == chosen_layer %} class="chosen"{% endif %}></i>{% endfor %}
+            </span>
+            <span>Layer {{ chosen_layer }} · {{ site_values[3] }}</span>
+          </label>
+        {% endfor %}
+        {% for site_data in locft_sites %}
+          {% assign site_values = site_data | split: '|' %}
+          {% case site_values[0] %}
+            {% when 'Llama-3-8B' %}
+              {% assign all_weights = '98.47,87.57,40.44' | split: ',' %}
+              {% assign selected_weights = '95.07,79.10,56.03' | split: ',' %}
+              {% assign unedited = '57.26' %}
+            {% when 'Mistral-7B' %}
+              {% assign all_weights = '96.43,87.40,16.07' | split: ',' %}
+              {% assign selected_weights = '95.00,71.43,41.38' | split: ',' %}
+              {% assign unedited = '44.82' %}
+            {% when 'Qwen2.5-7B' %}
+              {% assign all_weights = '99.17,84.73,59.05' | split: ',' %}
+              {% assign selected_weights = '98.77,75.67,60.83' | split: ',' %}
+              {% assign unedited = '58.52' %}
+          {% endcase %}
+          <div class="locft-panel" id="locft-result-{{ forloop.index }}">
+            <table>
+              <caption>{{ site_values[0] }} after 3,000 ZsRE edits in LlamaFactory</caption>
+              <thead><tr><th scope="col">Test</th><th scope="col" class="locft-full">All weights</th><th class="locft-scale" aria-hidden="true"><span>0%</span><span>100%</span></th><th scope="col" class="locft-local">Selected weights</th></tr></thead>
+              <tbody>
+                {% assign metrics = 'Original questions (reliability),Rephrased questions (generalization),General capability (five-task average)' | split: ',' %}
+                {% for metric in metrics %}
+                  {% assign idx = forloop.index0 %}
+                  <tr>
+                    <th scope="row">{{ metric }}</th>
+                    <td>{{ all_weights[idx] }}%</td>
+                    <td class="locft-comparison" aria-hidden="true">
+                      <div class="locft-track" style="--all: {{ all_weights[idx] }}%; --selected: {{ selected_weights[idx] }}%"><i></i></div>
+                    </td>
+                    <td>{{ selected_weights[idx] }}%</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            <p class="locft-baseline">Before editing, {{ site_values[0] }} scored {{ unedited }}% on general capability.</p>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="locft-caption">Across all three models, training only the selected weights gave higher general capability scores and lower scores on rephrased questions. <a href="{{ locft_pdf }}#page=20">Table 8</a></p>
+    </fieldset>
+  </section>
+
+  <aside class="mf-scale-note" aria-label="The 100,000-edit experiment">
+    <h3>What held up at 100,000 edits?</h3>
+    <p>With LocFT-BF, Qwen2.5-72B scored <strong>99.80%</strong> on the original ZsRE questions and <strong>57.60%</strong> on paraphrases. Its general capability score fell from 64.84% to 62.54%. Adding new facts requires another training run over the accumulated edits. Grouping requests reduces how often this is needed. <a href="{{ locft_pdf }}#page=10">§5.2</a> · <a href="{{ locft_pdf }}#page=5">§2.5</a></p>
+  </aside>
+</div>

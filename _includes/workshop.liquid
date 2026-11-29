@@ -1,20 +1,48 @@
-<div class="col">
-  <a href="{% if workshop.redirect %}{{ workshop.redirect }}{% else %}{{ workshop.url | relative_url }}{% endif %}">
-    <div class="card h-100 hoverable">
-      {% if workshop.img %}
-        {%
-          include figure.liquid
-          loading="eager"
-          path=workshop.img
-          sizes = "250px"
-          alt="workshop thumbnail"
-          class="card-img-top"
-        %}
-      {% endif %}
-      <div class="card-body">
-        <h2 class="card-title">{{ workshop.title }}</h2>
-        <p class="card-text">{{ workshop.description }}</p>
+{% assign feature = workshops | first %}
+{% if feature %}
+  <a class="ws-cover" href="{% if feature.redirect %}{{ feature.redirect | escape }}{% else %}{{ feature.url | relative_url }}{% endif %}">
+    <div class="ws-cover-main">
+      <div class="ws-cover-type">
+        <h2>{{ feature.series | default: feature.title | escape }}</h2>
+        <p>{{ feature.description | escape }}</p>
       </div>
+      <svg class="ws-cover-art" viewBox="-190 -155 380 310" aria-hidden="true" focusable="false">
+        <defs>
+          <ellipse id="ws-orbit" cx="0" cy="0" rx="67" ry="20" />
+        </defs>
+        <g transform="rotate(-26) scale(1 .83)" fill="none" stroke-width="1.05">
+          {% for step in (0..89) %}
+            {% assign angle = step | times: 4 %}
+            {% assign twist = step | times: 2 %}
+            <use href="#ws-orbit" transform="rotate({{ angle }}) translate(104 0) rotate({{ twist }})" />
+          {% endfor %}
+        </g>
+      </svg>
+    </div>
+    <div class="ws-cover-foot">
+      <span>{{ feature.venue | escape }} <b>·</b> {{ feature.year }}</span>
+      <span class="ws-cover-link">Workshop website <i class="ws-arrow" aria-hidden="true"></i></span>
     </div>
   </a>
-</div>
+{% endif %}
+
+{% if workshops.size > 1 %}
+  <section class="ws-backlist" aria-labelledby="ws-past">
+    <h2 id="ws-past">Earlier workshops</h2>
+    <ul>
+      {% for workshop in workshops offset:1 %}
+        <li>
+          <a href="{% if workshop.redirect %}{{ workshop.redirect | escape }}{% else %}{{ workshop.url | relative_url }}{% endif %}">
+            <span class="ws-year">{{ workshop.year }}</span>
+            <span class="ws-entry-title">
+              <strong>{{ workshop.series | default: workshop.title | escape }}</strong>
+              <span>{{ workshop.description | escape }}</span>
+            </span>
+            <span class="ws-venue">{{ workshop.venue | escape }}</span>
+            <i class="ws-arrow" aria-hidden="true"></i>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

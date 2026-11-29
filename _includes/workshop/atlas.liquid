@@ -1,0 +1,26 @@
+<ul class="ws-atlas">
+  {% for workshop in workshops %}
+    {% assign image = workshop.img %}
+    {% if workshop.atlas_image %}{% assign image = workshop.atlas_image | bust_file_cache %}{% endif %}
+    {% assign destination = workshop.url | relative_url %}
+    {% if workshop.redirect %}{% assign destination = workshop.redirect %}{% endif %}
+    <li class="ws-atlas-entry{% if forloop.first %} ws-atlas-lead{% endif %}">
+      <a class="ws-atlas-link" href="{{ destination | escape }}">
+        {% if image %}
+          <div class="ws-atlas-photo">
+            <img src="{{ image | relative_url | escape }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          </div>
+        {% endif %}
+        <div class="ws-atlas-caption">
+          <h3 class="ws-atlas-title">{{ workshop.series | escape }} {{ workshop.year }}</h3>
+          <p class="ws-atlas-description">{{ workshop.topic | default: workshop.description | escape }}</p>
+          <p class="ws-atlas-venue">
+            {{ workshop.venue | escape }}
+            <span class="ws-arrow" aria-hidden="true"></span>
+          </p>
+          {% if workshop.location %}<p class="ws-atlas-location">{{ workshop.location | escape }}</p>{% endif %}
+        </div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
