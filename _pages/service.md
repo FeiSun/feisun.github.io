@@ -385,53 +385,6 @@ _styles: |
     .svc-hist-bar span { display: none; }
   }
 
-  /* ---------- ascent staircase ---------- */
-  .svc-asc-label { align-self: center; color: var(--global-text-color-light); font-weight: 400; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .svc-asc { position: relative; height: 112px; margin: 0.2rem 0 0.4rem; }
-  .svc-asc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .svc-asc .guide { stroke: var(--global-divider-color); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
-  .svc-asc .line { fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .svc-asc .area { fill: url(#svcAscFill); }
-  .svc-asc-draw { position: absolute; inset: 0; clip-path: inset(0 0 0 0); transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1); }
-  .svc-js .svc-mx:not(.is-in) .svc-asc-draw { clip-path: inset(0 100% 0 0); }
-  .svc-ms {
-    position: absolute;
-    width: 9px; height: 9px;
-    margin: -4.5px 0 0 -4.5px;
-    border-radius: 50%;
-    background: var(--svc-surface);
-    border: 2px solid var(--c);
-    z-index: 2;
-    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--d) * 1.6s);
-  }
-  .svc-ms.top { background: var(--c); box-shadow: 0 0 0 4px var(--svc-badge-bg), 0 0 14px var(--c); }
-  .svc-ms-label {
-    position: absolute;
-    bottom: calc(100% + 7px);
-    right: -2px;
-    white-space: nowrap;
-    font-size: 0.72rem;
-    line-height: 1.2;
-    color: var(--global-text-color-light);
-    text-align: right;
-  }
-  .svc-ms.anchor-left .svc-ms-label { right: auto; left: -2px; text-align: left; }
-  .svc-ms-label b { color: var(--global-text-color); font-weight: 600; margin-right: 4px; }
-  .svc-ms-label em { font-family: var(--svc-serif); font-style: italic; margin-right: 4px; }
-  .svc-js .svc-mx:not(.is-in) .svc-ms { opacity: 0; transform: scale(0.3); }
-  .svc-asc-scale { position: relative; height: 112px; }
-  .svc-asc-scale i {
-    position: absolute; left: 0; right: 0;
-    transform: translateY(-50%);
-    font-style: normal; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em;
-    text-align: center; color: var(--global-text-color-light); opacity: 0.75;
-  }
-  @media (max-width: 640px) {
-    .svc-ms-label span { display: none; }
-    .svc-asc-label { font-size: 0.62rem; }
-  }
-
   /* ---------- cross-page venue tracing ---------- */
   button.svc-vn {
     background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
@@ -489,7 +442,6 @@ _styles: |
 {% assign mx_n = mx.end | minus: mx.start | plus: 1 %}
 {% assign role_names = "-,Program Committee,Senior PC,Area Chair,Senior Area Chair" | split: "," %}
 {% assign role_short = "-,PC,SPC,AC,SAC" | split: "," %}
-{% assign role_first = "-,First PC,First Senior PC,First Area Chair,First Senior AC" | split: "," %}
 {% assign pc_count = 0 %}{% assign chair_count = 0 %}{% assign pc_first = 9999 %}
 {% for g in s.matrix %}{% for v in g.venues %}
   {% if v.pc %}{% assign pc_count = pc_count | plus: 1 %}{% if v.pc[0] < pc_first %}{% assign pc_first = v.pc[0] %}{% endif %}{% endif %}
@@ -530,62 +482,6 @@ _styles: |
       </div>
     {% endfor %}
   </div>
-
-  {% assign cum = 0 %}{% assign steps = "" %}{% assign ms = "" %}
-  {% for yr in (mx.start..mx.end) %}
-    {% assign ymax = 0 %}{% assign yv = "" %}
-    {% for g in s.matrix %}{% for v in g.venues %}
-      {% assign lv = 0 %}
-      {% if v.pc and yr >= v.pc[0] and yr <= v.pc[1] %}{% assign lv = 1 %}{% endif %}
-      {% for r in v.roles %}{% if r.y == yr and r.r > lv %}{% assign lv = r.r %}{% endif %}{% endfor %}
-      {% if lv > ymax %}{% assign ymax = lv %}{% assign yv = v.name %}{% elsif lv == ymax and lv > 0 %}{% assign yv = yv | append: " · " | append: v.name %}{% endif %}
-    {% endfor %}{% endfor %}
-    {% if ymax > cum %}{% assign cum = ymax %}{% assign ms = ms | append: forloop.index0 | append: "~" | append: cum | append: "~" | append: yv | append: "|" %}{% endif %}
-    {% assign steps = steps | append: cum | append: "," %}
-  {% endfor %}
-  {% assign lvls = steps | split: "," %}
-  {% assign path = "" %}
-  {% for L in lvls %}
-    {% assign Ln = L | plus: 0 %}{% assign y = Ln | times: -20 | plus: 110 %}
-    {% assign x1 = forloop.index | times: 100 %}
-    {% if forloop.first %}{% assign path = "M 0 " | append: y %}{% else %}{% assign path = path | append: " V " | append: y %}{% endif %}
-    {% assign path = path | append: " H " | append: x1 %}
-  {% endfor %}
-  {% assign vbw = mx_n | times: 100 %}
-  {% assign ms_list = ms | split: "|" %}
-  {% assign ms_last = ms_list | last %}
-  {% capture ascent_row %}
-    <span class="svc-asc-label">Highest<br>role</span>
-    <div class="svc-asc" style="grid-column: 2 / span {{ mx_n }};">
-      <div class="svc-asc-draw">
-        <svg viewBox="0 0 {{ vbw }} 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="svcAscFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="var(--global-theme-color)" stop-opacity="0.28" />
-              <stop offset="1" stop-color="var(--global-theme-color)" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          {% for k in (1..4) %}{% assign gy = k | times: -20 | plus: 110 %}<line class="guide" x1="0" x2="{{ vbw }}" y1="{{ gy }}" y2="{{ gy }}" />{% endfor %}
-          <path class="area" d="{{ path }} V 100 H 0 Z" />
-          <path class="line" d="{{ path }}" />
-        </svg>
-      </div>
-      {% for m in ms_list %}
-        {% assign parts = m | split: "~" %}
-        {% assign idx = parts[0] | plus: 0 %}{% assign ml = parts[1] | plus: 0 %}
-        {% assign left = idx | times: 100.0 | divided_by: mx_n | round: 3 %}
-        {% assign top = ml | times: -20 | plus: 110 %}
-        {% assign d = idx | times: 1.0 | divided_by: mx_n | round: 3 %}
-        {% assign myear = mx.start | plus: idx %}
-        <span class="svc-ms{% if m == ms_last %} top{% endif %}{% if left < 30 %} anchor-left{% endif %}" style="left: {{ left }}%; top: {{ top }}%; --d: {{ d }};">
-          <span class="svc-ms-label"><b>{{ role_first[ml] }}</b><em>&rsquo;{{ myear | append: "" | slice: 2, 2 }}</em><span>{{ parts[2] }}</span></span>
-        </span>
-      {% endfor %}
-    </div>
-    <span class="svc-asc-scale" aria-hidden="true">
-      {% for k in (1..4) %}{% assign gy = k | times: -20 | plus: 110 %}<i style="top: {{ gy }}%;">{{ role_short[k] }}</i>{% endfor %}
-    </span>
-  {% endcapture %}
 
   {% capture mx_body %}
   {% assign c1 = 0 %}{% assign c2 = 0 %}{% assign c3 = 0 %}{% assign c4 = 0 %}
@@ -652,7 +548,6 @@ _styles: |
       <span></span>
       {% for yr in (mx.start..mx.end) %}<span class="svc-yr">&rsquo;{{ yr | append: "" | slice: 2, 2 }}</span>{% endfor %}
       <span class="svc-yr">peak</span>
-      {{ ascent_row }}
       {{ mx_body }}
     </div>
   </div>
