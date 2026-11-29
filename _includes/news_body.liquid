@@ -1,0 +1,11 @@
+{% comment %} One news item's text; a trailing "Congrats to ..." is set in the quiet tone. {% endcomment %}
+{% if include.item.inline %}
+  {% assign nb_body = include.item.content | remove: '<p>' | remove: '</p>' | emojify %}
+  {% if nb_body contains 'Congrats to' %}
+    {{ nb_body | replace_first: 'Congrats to', '<span class="nw-thanks">Congrats to' | append: '</span>' }}
+  {% else %}
+    {{ nb_body }}
+  {% endif %}
+{% else %}
+  <a href="{{ include.item.url | relative_url }}">{{ include.item.title }}</a>
+{% endif %}

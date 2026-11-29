@@ -2,6 +2,7 @@
 layout: post
 date: 2025-08-01 18:00:00
 inline: true
+kind: award
 related_posts: false
 ---
 

@@ -1,0 +1,80 @@
+{% comment %}
+  News, "figure" style: a paper-style Figure 1 (one lane per year on a shared month axis, one mark
+  per item, shaped by `kind`) over the items numbered like a reference list, oldest = [1].
+{% endcomment %}
+{% assign nf_news = site.news | sort: 'date' | reverse %}
+{% assign nf_years = nf_news | group_by_exp: 'n', "n.date | date: '%Y'" %}
+{% assign nf_months = 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec' | split: ',' %}
+{% if nf_years.size > 1 %}
+  {% assign nf_span = nf_years.last.name | append: '–' | append: nf_years.first.name %}
+{% else %}
+  {% assign nf_span = nf_years.first.name %}
+{% endif %}
+{% if nf_news.size > 0 %}
+<div class="nf-page">
+  <figure class="nf-fig">
+    <div class="nf-plot" role="img" aria-label="News by month, {{ nf_span }}. Every item is listed below.">
+      {% assign nf_n = nf_news.size %}
+      {% for year in nf_years %}
+        <div class="nf-row">
+          <span class="nf-y">{{ year.name }}</span>
+          <div class="nf-lane">
+            {% comment %} x = middle of the day, as a percentage of a 12 x 31 day year, kept clear of the month rules. A mark closer than 3.6% to the one before it is raised. {% endcomment %}
+            {% assign nf_prev = 200 %}
+            {% assign nf_up = false %}
+            {% for item in year.items %}
+              {% assign nf_m = item.date | date: '%-m' | minus: 1 | times: 62 %}
+              {% assign nf_x = item.date | date: '%-d' | minus: 1 | times: 2 | plus: 1 | at_least: 4 | at_most: 58 | plus: nf_m | times: 1000 | divided_by: 744 | divided_by: 10.0 %}
+              {% assign nf_gap = nf_prev | minus: nf_x %}
+              {% if nf_gap < 3.6 and nf_up == false %}
+                {% assign nf_up = true %}
+              {% else %}
+                {% assign nf_up = false %}
+              {% endif %}
+              {% assign nf_prev = nf_x %}
+              <a
+                class="nf-mark{% if nf_up %} nf-mark--up{% endif %} nw-g nw-g--{{ item.kind | default: 'paper' }}"
+                href="#{{ item.slug }}"
+                style="left: {{ nf_x }}%"
+                title="[{{ nf_n }}] {{ item.date | date: '%b %-d' }}"
+                tabindex="-1"
+              ></a>
+              {% assign nf_n = nf_n | minus: 1 %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+      <div class="nf-row nf-axis">
+        <span></span>
+        <div class="nf-months">
+          {% for m in nf_months %}<span>{{ m }}</span>{% endfor %}
+        </div>
+      </div>
+    </div>
+    <figcaption class="nf-cap">
+      <b>Figure 1.</b> News by date, {{ nf_span }}.
+      <span><i class="nw-g nw-g--paper"></i>paper,</span> <span><i class="nw-g nw-g--service"></i>service,</span>
+      <span><i class="nw-g nw-g--workshop"></i>workshop,</span> <span><i class="nw-g nw-g--award"></i>award.</span>
+    </figcaption>
+  </figure>
+  {% assign nf_n = nf_news.size %}
+  {% for year in nf_years %}
+    <h2 class="nf-year">{{ year.name }}</h2>
+    <ol class="nf-list">
+      {% for item in year.items %}
+        <li class="nf-ref" id="{{ item.slug }}">
+          <span class="nf-n" aria-hidden="true">[{{ nf_n }}]</span>
+          <time class="nf-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d' }}</time>
+          <div class="nf-text">
+            {% include news_body.liquid item=item %}
+          </div>
+        </li>
+        {% assign nf_n = nf_n | minus: 1 %}
+      {% endfor %}
+    </ol>
+  {% endfor %}
+</div>
+{% include news_marks_script.liquid %}
+{% else %}
+  <p>No news so far...</p>
+{% endif %}

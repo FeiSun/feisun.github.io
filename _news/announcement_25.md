@@ -2,6 +2,7 @@
 layout: post
 date: 2026-08-11 10:05:00
 inline: true
+kind: paper
 related_posts: false
 ---
 

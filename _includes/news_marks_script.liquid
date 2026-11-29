@@ -1,0 +1,17 @@
+<script>
+  // Hovering a row lights its mark on the track or figure, and the other way round.
+  document.querySelectorAll('.nw-mark, .nf-mark').forEach(function (mark) {
+    var row = document.getElementById(mark.getAttribute('href').slice(1));
+    if (!row) return;
+    [mark, row].forEach(function (el) {
+      el.addEventListener('mouseenter', function () {
+        mark.classList.add('is-on');
+        row.classList.add('is-on');
+      });
+      el.addEventListener('mouseleave', function () {
+        mark.classList.remove('is-on');
+        row.classList.remove('is-on');
+      });
+    });
+  });
+</script>

@@ -1,0 +1,61 @@
+{% comment %}
+  News, "rhythm" style: one section per year. Each year head carries a 12-month track with one mark per
+  news item, placed by date and shaped by the item's `kind` (paper, service, workshop, award).
+{% endcomment %}
+{% assign nw_news = site.news | sort: 'date' | reverse %}
+{% assign nw_years = nw_news | group_by_exp: 'n', "n.date | date: '%Y'" %}
+{% assign nw_months = 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec' | split: ',' %}
+<div class="nw-page">
+  <ul class="nw-legend">
+    <li><i class="nw-g nw-g--paper"></i>Paper</li>
+    <li><i class="nw-g nw-g--service"></i>Service</li>
+    <li><i class="nw-g nw-g--workshop"></i>Workshop</li>
+    <li><i class="nw-g nw-g--award"></i>Award</li>
+  </ul>
+  {% for year in nw_years %}
+    <section class="nw-year">
+      <header class="nw-head">
+        <h2 class="nw-num">{{ year.name }}</h2>
+        <div class="nw-track" aria-hidden="true">
+          <div class="nw-months">
+            {% for m in nw_months %}<span>{{ m }}</span>{% endfor %}
+          </div>
+          {% comment %} x = middle of the day, as a percentage of a 12 x 31 day year. A mark closer than 3.6% to the one before it is raised above the line. {% endcomment %}
+          {% assign nw_prev = 200 %}
+          {% assign nw_up = false %}
+          {% for item in year.items %}
+            {% assign nw_m = item.date | date: '%-m' | minus: 1 | times: 62 %}
+            {% assign nw_x = item.date | date: '%-d' | minus: 1 | times: 2 | plus: 1 | plus: nw_m | times: 1000 | divided_by: 744 | divided_by: 10.0 %}
+            {% assign nw_gap = nw_prev | minus: nw_x %}
+            {% if nw_gap < 3.6 and nw_up == false %}
+              {% assign nw_up = true %}
+            {% else %}
+              {% assign nw_up = false %}
+            {% endif %}
+            {% assign nw_prev = nw_x %}
+            <a
+              class="nw-mark{% if nw_up %} nw-mark--up{% endif %} nw-g nw-g--{{ item.kind | default: 'paper' }}"
+              href="#{{ item.slug }}"
+              style="left: {{ nw_x }}%"
+              title="{{ item.date | date: '%b %-d' }}"
+              tabindex="-1"
+            ></a>
+          {% endfor %}
+        </div>
+      </header>
+      <ol class="nw-list">
+        {% for item in year.items %}
+          {% assign nw_kind = item.kind | default: 'paper' %}
+          <li class="nw-row" id="{{ item.slug }}">
+            <time class="nw-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d' }}</time>
+            <div class="nw-text">
+              {% include news_body.liquid item=item %}
+            </div>
+            <i class="nw-g nw-g--{{ nw_kind }}" role="img" aria-label="{{ nw_kind | capitalize }}"></i>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+</div>
+{% include news_marks_script.liquid %}

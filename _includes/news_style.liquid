@@ -1,0 +1,11 @@
+{% comment %}
+  News page in one of three styles: classic (al-folio table) | rhythm | figure.
+  Usage: {% include news_style.liquid style=page.news_style %}
+{% endcomment %}
+{% if include.style == 'figure' %}
+  {% include news_figure.liquid %}
+{% elsif include.style == 'rhythm' %}
+  {% include news_rhythm.liquid %}
+{% else %}
+  {% include news.liquid %}
+{% endif %}
