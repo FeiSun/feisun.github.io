@@ -149,7 +149,8 @@
       </div>
     </div>
   </nav>
-  {% if site.enable_progressbar %}
+  {%- comment -%} the paper home style has its own hairline under the navbar {%- endcomment -%}
+  {% if site.enable_progressbar and page.home_style != 'paper' %}
     <!-- Scrolling Progress Bar -->
     <progress id="progress" value="0">
       <div class="progress-container">

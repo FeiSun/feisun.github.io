@@ -454,3 +454,8 @@
 - Cause: the deploy was correct (live main.css has all `.home-pa` rules; a fresh browser renders the paper layout). The stylesheet link is `main.css?<md5>`, but `bust_css_cache` in `_plugins/cache-bust.rb` hashed `assets/_sass`, which does not exist, so the query was always the md5 of an empty string (`d41d8cd9…`). Browsers holding the previous main.css kept using it with the new HTML.
 - Fix: hash `{_sass,assets/css}` instead (58 files). Local build now links `main.css?4ee5d7c0…`; the query changes whenever any stylesheet source changes.
 - Tests: live https://ofey.me/ in the browser pane after load shows the paper layout and icons; local restart shows the new hash.
+
+## 2026-11-29: No scroll progress bar on the paper home
+
+- Assumptions/decisions: the theme-coloured progress bar under the navbar clashed with the paper home's hairline running head, and the page is only ~1.5 screens tall, so it is dropped for `home_style: paper` only (`_includes/header.liquid`). Other pages, including /home/preprint/, keep it.
+- Tests: built `/` and `/home/paper/` have no `#progress`; Pubs and preprint still do. Scrolled `/` at 1280: hairline only, no console errors (`progress-bar.js` runs on an empty jQuery set).
