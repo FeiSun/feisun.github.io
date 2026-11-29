@@ -10,6 +10,7 @@
 .ws-atlas-link {
   display: block;
   height: 100%;
+  border-radius: 8px;
   color: var(--global-text-color);
 }
 
@@ -23,6 +24,7 @@
   width: 100%;
   height: 100%;
   display: block;
+  border-radius: 8px;
   object-fit: cover;
   object-position: center top;
 }
@@ -90,8 +92,65 @@
 
 .ws-atlas-lead .ws-atlas-venue { margin-top: .9rem; }
 
+.ws-postcard {
+  --postcard-paper: #f5f4eb;
+  --postcard-ink: #193c32;
+  --postcard-rule: #c7cabc;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--postcard-paper);
+  border-radius: 12px;
+  color: var(--postcard-ink);
+}
+
+html[data-theme="dark"] .ws-postcard {
+  --postcard-paper: #202d28;
+  --postcard-ink: #e1ece1;
+  --postcard-rule: #586a60;
+}
+
+.ws-postcard:is(:hover, :focus) { color: var(--postcard-ink); text-decoration: none; }
+.ws-postcard :is(div, p, h3, span) { color: inherit; }
+.ws-postcard-print {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: clamp(6px, .75vw, 10px) solid #fffdf1;
+  border-radius: 6px;
+  transform: rotate(-2deg);
+  box-shadow: 0 4px 10px #27251c2b;
+}
+
+.ws-postcard-letter { border-left: 1px solid var(--postcard-rule); padding-left: clamp(1rem, 2.5vw, 2rem); }
+.ws-postcard-address { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin: .3rem 0 1.25rem; }
+.ws-postcard-address span { font: 600 .72rem/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; }
+.ws-postcard-address h3 {
+  border: 3px double currentColor;
+  padding: .15rem .45rem;
+  margin: 0;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .06em;
+  transform: rotate(4deg);
+}
+
+.ws-postcard-greeting, .ws-postcard-message { font-family: "Libertinus Serif", Georgia, serif; }
+.ws-postcard-greeting { font-size: clamp(2rem, 3.8vw, 2.9rem); line-height: 1.03; font-style: italic; margin: 0 0 .65rem; }
+.ws-postcard-message { font-size: 1.23rem; line-height: 1.32; margin: 0; }
+.ws-postcard-cta { display: inline-block; margin-top: 1rem; border-bottom: 1px solid var(--postcard-rule); font-size: .88rem; font-weight: 600; }
+.ws-postcard-cta .ws-arrow { margin-left: .2em; }
+.ws-postcard:is(:hover, :focus-visible) .ws-postcard-cta { border-color: currentColor; }
+
 @media (max-width: 640px) {
   .ws-atlas { grid-template-columns: 1fr; gap: 1.35rem; }
   .ws-atlas-lead { padding-bottom: 1.35rem; }
   .ws-atlas-lead .ws-atlas-link { grid-template-columns: 1fr; gap: 1rem; }
+  .ws-postcard { grid-template-columns: 1fr; gap: 1.4rem; }
+  .ws-postcard-letter { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--postcard-rule); }
+  .ws-postcard-address { margin-bottom: 1rem; }
 }

@@ -1,26 +1,41 @@
 <ul class="ws-atlas">
   {% for workshop in workshops %}
-    {% assign image = workshop.img %}
-    {% if workshop.atlas_image %}{% assign image = workshop.atlas_image | bust_file_cache %}{% endif %}
     {% assign destination = workshop.url | relative_url %}
     {% if workshop.redirect %}{% assign destination = workshop.redirect %}{% endif %}
     <li class="ws-atlas-entry{% if forloop.first %} ws-atlas-lead{% endif %}">
-      <a class="ws-atlas-link" href="{{ destination | escape }}">
-        {% if image %}
-          <div class="ws-atlas-photo">
-            <img src="{{ image | relative_url | escape }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+      {% if forloop.first and workshop.postcard %}
+        <a class="ws-postcard" href="{{ destination | escape }}">
+          <img class="ws-postcard-print" src="{{ workshop.postcard.image | bust_file_cache | relative_url | escape }}" width="1008" height="672" alt="">
+          <div class="ws-postcard-letter">
+            <div class="ws-postcard-address">
+              <span>{{ workshop.location | escape }}</span>
+              <h3>{{ workshop.series | escape }} {{ workshop.year | escape }}</h3>
+            </div>
+            <p class="ws-postcard-greeting">{{ workshop.postcard.greeting | escape }}</p>
+            <p class="ws-postcard-message">{{ workshop.postcard.message | escape }}</p>
+            <span class="ws-postcard-cta">Workshop details <i class="ws-arrow" aria-hidden="true"></i></span>
           </div>
-        {% endif %}
-        <div class="ws-atlas-caption">
-          <h3 class="ws-atlas-title">{{ workshop.series | escape }} {{ workshop.year }}</h3>
-          <p class="ws-atlas-description">{{ workshop.topic | default: workshop.description | escape }}</p>
-          <p class="ws-atlas-venue">
-            {{ workshop.venue | escape }}
-            <span class="ws-arrow" aria-hidden="true"></span>
-          </p>
-          {% if workshop.location %}<p class="ws-atlas-location">{{ workshop.location | escape }}</p>{% endif %}
-        </div>
-      </a>
+        </a>
+      {% else %}
+        {% assign image = workshop.img %}
+        {% if workshop.atlas_image %}{% assign image = workshop.atlas_image | bust_file_cache %}{% endif %}
+        <a class="ws-atlas-link" href="{{ destination | escape }}">
+          {% if image %}
+            <div class="ws-atlas-photo">
+              <img src="{{ image | relative_url | escape }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            </div>
+          {% endif %}
+          <div class="ws-atlas-caption">
+            <h3 class="ws-atlas-title">{{ workshop.series | escape }} {{ workshop.year }}</h3>
+            <p class="ws-atlas-description">{{ workshop.topic | default: workshop.description | escape }}</p>
+            <p class="ws-atlas-venue">
+              {{ workshop.venue | escape }}
+              <span class="ws-arrow" aria-hidden="true"></span>
+            </p>
+            {% if workshop.location %}<p class="ws-atlas-location">{{ workshop.location | escape }}</p>{% endif %}
+          </div>
+        </a>
+      {% endif %}
     </li>
   {% endfor %}
 </ul>

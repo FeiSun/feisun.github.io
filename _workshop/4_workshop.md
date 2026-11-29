@@ -12,6 +12,10 @@ venue: The Web Conference
 topic: Human-Centered Recommender Systems
 atlas_image: assets/img/workshop/atlas/hcrs_www2027.webp
 location: Dublin, Ireland
+postcard:
+  image: assets/img/workshop/atlas/dublin-postcard.webp
+  greeting: See you in Dublin.
+  message: We’re holding the third Workshop on Human-Centered Recommender Systems at The Web Conference 2027. We’d love to see your contributions.
 related_publications: false
 ---
 
