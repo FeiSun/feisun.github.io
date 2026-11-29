@@ -479,3 +479,11 @@
 - Fix: each nav link reserves its bold width with a hidden `::after` copy of its label (`data-label` added in `_includes/header.liquid`; rule in `_sass/_base.scss`, weight fixed at 700 because `bolder` is relative and made the active link reserve 900). Menu snapshots in the transition are pinned to the right edge at their own size (`_home_paper.scss`), so home <-> other pages only cross-fade, never stretch.
 - Tests: link x positions identical on Pubs, Students, Projects, Service, Workshop, Misc and /home/preprint/ at 1280; phone menu on Misc renders normally.
 - Tradeoff: non-active links are a few px wider than before (gaps grow slightly). Dropdown links (none in use now) do not get the reserve.
+
+## 2026-11-29: Three alternative HCRS poster concepts
+
+- Assumptions/decisions: retained the English 4:5 social format and made each concept usable as a standalone call for papers.
+- Tradeoffs/deviations: each poster focuses on one question and uses the workshop website for the full scope.
+- Implementation notes: exported the proof, receipt, and rings PNGs and a three-up comparison under `_previews/`.
+- Tests: checked titles, workshop details, deadline and website in all three images against the CFP, verified 1080 × 1350 exports, and reviewed each at 360 pixels wide.
+- Follow-ups: the official workshop day remains to be confirmed.
