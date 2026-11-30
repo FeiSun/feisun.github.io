@@ -223,6 +223,7 @@ exclude:
   - README.md
   - implementation-notes.md
   - PRODUCT.md
+  - DESIGN.md
   - readme_preview/
   - vendor
   # al-folio template pages and old drafts
