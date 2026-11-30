@@ -1,3 +1,4 @@
+# `name`, `url`, `note` are used by the classic People style; `card` holds the extra fields of the cards style.
 PhD:
 
 Master:
@@ -6,39 +7,100 @@ Undergraduate:
   - name: "Jiayue Pu (UCAS 2026)"
     url: "https://pujiayue.github.io/"
     note: "-> RUC (GSAI) PhD, advisor: Jun Xu"
+    card:
+      was: "Undergraduate, UCAS 2026"
+      role: "PhD student, with Jun Xu"
+      place: "Gaoling School of AI, Renmin University of China"
+      short: "RUC"
+      logo: ruc
 
   - name: "Xun Liu (UCAS 2025)"
     url: "https://antiquality.github.io/"
     note: "-> UIUC PhD, advisor: Bo Li"
+    card:
+      was: "Undergraduate, UCAS 2025"
+      role: "PhD student, with Bo Li"
+      place: "University of Illinois Urbana-Champaign"
+      short: "UIUC"
+      logo: uiuc
 
   - name: "Ruichen Qiu (UCAS 2024)"
     url: "https://reed-qiuu.github.io/"
     note: "-> AMSS, CAS PhD, advisor: Xiao-Shan Gao"
+    card:
+      was: "Undergraduate, UCAS 2024"
+      role: "PhD student, with Xiao-Shan Gao"
+      place: "Academy of Mathematics and Systems Science, CAS"
+      short: "AMSS, CAS"
+      logo: cas
 
 Intern:
   - name: "Chong Chen"
     url: "https://chenchongthu.github.io/"
     note: "THU PhD, 2021 -> Huawei (Genius Youth)"
+    card:
+      was: "Intern 2021, THU PhD"
+      role: "Genius Youth"
+      place: "Huawei"
+      short: "Huawei"
+      logo: huawei
 
   - name: "Shiwen Wu"
     url: "https://scholar.google.com/citations?user=9tbaXDIAAAAJ"
     note: "PKU Master, 2021 -> PhD Student @HKUST"
+    card:
+      was: "Intern 2021, PKU Master"
+      role: "PhD student"
+      place: "Hong Kong University of Science and Technology"
+      short: "HKUST"
+      logo: hkust
+      wide: true # wordmark, not a square mark
 
   - name: "Shuchang Liu"
     url: "https://scholar.google.com/citations?user=kivnB4QAAAAJ"
     note: "Rutgers PhD, 2019 -> Kuaishou"
+    card:
+      was: "Intern 2019, Rutgers PhD"
+      place: "Kuaishou"
+      short: "Kuaishou"
+      logo: kuaishou
+      wide: true # wordmark, not a square mark
 
   - name: "Zhuofeng Wu"
     url: "https://cserxy.github.io/"
-    note: "UMich PhD, 2019 -> Amazon"
+    note: "UMich PhD, 2019 -> Apple"
+    card:
+      was: "Intern 2019, UMich PhD"
+      place: "Apple"
+      short: "Apple"
+      logo: apple
 
   - name: "Xu Xie"
     note: "PKU PhD, 2019-2022 -> JQ Investments"
+    card:
+      was: "Intern 2019–2022, PKU PhD"
+      place: "JQ Investments"
+      short: "JQ Investments"
+      logo: jq
+      wide: true # wordmark, not a square mark
 
   - name: "Yuan Zhang"
     url: "https://scholar.google.com/citations?user=wQOqpxEAAAAJ"
     note: "PKU PhD, 2019 -> ByteDance"
+    card:
+      was: "Intern 2019, PKU PhD"
+      place: "ByteDance"
+      short: "ByteDance"
+      logo: bytedance
+      wide: true # wordmark, not a square mark
 
   - name: "Tianshu Lv"
     url: "https://scholar.google.com/citations?user=XZXIQlgAAAAJ"
     note: "PKU PhD, 2018 -> Kendall Square"
+    card:
+      was: "Intern 2018, PKU PhD"
+      place: "Kendall Square Capital"
+      short: "Kendall Square"
+      logo: kendall
+      wide: true # wordmark, not a square mark
+      also: "Tianshu Lyu" # spelling used on papers

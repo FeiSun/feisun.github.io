@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <rect width="360" height="360" fill="#dfe9f1"/>
+  <circle cx="180" cy="196" r="128" fill="#eef4f8"/>
+  <path d="M180 98 L210 160 L277 169 L228 216 L240 283 L180 251 L120 283 L132 216 L83 169 L150 160 Z" fill="#f4cf77" stroke="#f4cf77" stroke-width="34" stroke-linejoin="round"/>
+  <g fill="#4a4036"><ellipse cx="156" cy="198" rx="7.5" ry="9.5"/><ellipse cx="204" cy="198" rx="7.5" ry="9.5"/></g>
+  <g fill="#fff"><circle cx="158.500" cy="194.500" r="2.600"/><circle cx="206.500" cy="194.500" r="2.600"/></g>
+  <path d="M167 216 Q180 229 193 216" fill="none" stroke="#4a4036" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#ee9f7c" opacity=".6"><ellipse cx="136" cy="216" rx="11" ry="7"/><ellipse cx="224" cy="216" rx="11" ry="7"/></g>
+  <path d="M138 106 L138 138 Q180 158 222 138 L222 106 Z" fill="#33475b"/>
+  <path d="M180 66 L272 102 L180 138 L88 102 Z" fill="#41586f"/>
+  <path d="M180 102 Q232 106 256 118 L256 152" fill="none" stroke="#e58a5f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M249 150 L263 150 L267 180 L245 180 Z" fill="#e58a5f"/>
+</svg>

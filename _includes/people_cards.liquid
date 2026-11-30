@@ -1,0 +1,130 @@
+{% comment %} People page, "cards" style. Data: _plugins/people-cards.rb. Styles: _sass/_people_cards.scss. {% endcomment %}
+<div class="post pc-page">
+  <header class="post-header">
+    <h1 class="post-title">People</h1>
+    <p class="post-description">
+      The <a href="https://ict-star.github.io/">STAR Group</a> is a part of the State Key Laboratory of AI Safety.
+    </p>
+  </header>
+
+  <div class="pc">
+    {% for section in site.data.people_cards %}
+      <section class="pc-sec">
+        <h2>{{ section.title }}</h2>
+        {% for group in section.groups %}
+          <div class="pc-grp">
+            <span class="pc-l">{{ group.label }}</span>
+            <ul class="pc-row">
+              {% for p in group.people %}
+                <li>
+                  <button type="button" class="pc-t" data-id="{{ p.slug }}" data-co="{{ p.co }}" aria-expanded="false" aria-controls="pc-card">
+                    <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="360" height="360">
+                    <span class="pc-n">{{ p.name | escape }}</span>
+                    {% if p.note %}<span class="pc-m">{{ p.note | escape }}</span>{% endif %}
+                  </button>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+
+    <div class="pc-store" hidden>
+      {% for section in site.data.people_cards %}
+        {% for group in section.groups %}
+          {% for p in group.people %}
+            <div data-for="{{ p.slug }}">
+              <div class="pc-in">
+                <div class="pc-pic">
+                  <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="360" height="360">
+                  {% if p.homepage or p.scholar or p.github %}
+                    <p class="pc-ic">
+                      {% if p.homepage -%}
+                        <a href="{{ p.homepage | escape }}" aria-label="Website" title="Website"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+                      {%- endif %}
+                      {% if p.scholar -%}
+                        <a href="{{ p.scholar | escape }}" aria-label="Google Scholar" title="Google Scholar"
+                          ><i class="ai ai-google-scholar" aria-hidden="true"></i
+                        ></a>
+                      {%- endif %}
+                      {% if p.github -%}
+                        <a href="{{ p.github | escape }}" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                      {%- endif %}
+                    </p>
+                  {% endif %}
+                </div>
+                <div class="pc-b">
+                  {% if p.logo -%}
+                    <img
+                      class="pc-lg{% if p.wide %} wide{% endif %}"
+                      src="{{ p.logo | append: '.png' | prepend: '/assets/img/people/logos/' | relative_url }}"
+                      alt=""
+                    >
+                  {%- endif %}
+                  <h3 class="pc-h">{{ p.name | escape }}</h3>
+                  <p class="pc-s">{{ p.line | escape }}</p>
+                  {% if p.award %}
+                    <p class="pc-aw"><a href="{{ p.award.url | escape }}">{{ p.award.name | escape }}</a>, {{ p.award.for | escape }}</p>
+                  {% endif %}
+                  {% if p.place %}
+                    <p class="pc-to">{{ p.role | escape }}<span>{{ p.place | escape }}</span></p>
+                  {% endif %}
+                  {% if p.lead %}
+                    <div class="pc-f">
+                      <span class="pc-v">{{ p.lead.venue | escape }}</span>
+                      <a class="pc-p" href="{{ p.lead.url | relative_url | escape }}">{{ p.lead.title | escape }}</a>
+                      {% if p.lead.co.size > 0 %}
+                        <span class="pc-ch">
+                          {% for q in p.lead.co -%}
+                            <button type="button" data-go="{{ q.slug }}">
+                              <img src="{{ q.img | prepend: '/assets/img/people/' | relative_url }}" alt=""><span>{{ q.name | escape }}</span>
+                            </button>
+                          {%- endfor %}
+                        </span>
+                      {% endif %}
+                      {% if p.rest.size > 0 %}
+                        <button type="button" class="pc-more" aria-expanded="false">
+                          {{ p.rest.size }} more paper{% if p.rest.size > 1 %}s{% endif %} <i aria-hidden="true">&#8595;</i>
+                        </button>
+                        <div class="pc-rest" inert>
+                          <ul>
+                            {% for x in p.rest %}
+                              <li style="--i: {{ forloop.index0 | at_most: 8 }}">
+                                <a href="{{ x.url | relative_url | escape }}">{{ x.title | escape }}</a>
+                                <span class="v">{{ x.venue | escape }}</span>
+                                {% if x.co.size > 0 %}
+                                  <span class="pc-ch mini">
+                                    {% for q in x.co -%}
+                                      <button type="button" data-go="{{ q.slug }}" aria-label="{{ q.name | escape }}" title="{{ q.name | escape }}">
+                                        <img src="{{ q.img | prepend: '/assets/img/people/' | relative_url }}" alt="">
+                                      </button>
+                                    {%- endfor %}
+                                  </span>
+                                {% endif %}
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <p class="pc-join">
+    {{ site.data.home.join }} <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ site.data.home.join_link }}</a>
+  </p>
+  <p class="pc-thanks">
+    Supported by the National Key R&amp;D Program, the Strategic Priority Research Program of CAS, the Beijing Natural Science Foundation, ICT, and
+    Meituan.
+  </p>
+</div>
+
+{% include people_cards_script.liquid %}

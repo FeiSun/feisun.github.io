@@ -1,0 +1,558 @@
+/*******************************************************************************
+ * People page, "cards" style (_includes/people_cards.liquid). Pick it with
+ * `people_style: cards` in _pages/profiles.md.
+ ******************************************************************************/
+
+.pc-page {
+  --pc-ink: var(--global-text-color);
+  --pc-soft: var(--global-text-color-light);
+  --pc-line: var(--global-divider-color);
+  --pc-accent: var(--global-theme-color);
+  --pc-serif: "Libertinus Serif", Georgia, serif;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--pc-accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pc-accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  .post-description a,
+  .pc-join a,
+  .pc-aw a {
+    color: var(--pc-accent);
+  }
+}
+
+/* roster */
+.pc {
+  position: relative;
+}
+
+.pc-sec {
+  margin-top: 2.75rem;
+
+  h2 {
+    margin: 0;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--pc-line);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+}
+
+.pc-grp {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0 1.25rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--pc-line) 55%, transparent);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.pc-l {
+  padding-top: 0.1rem;
+  font-size: 0.85rem;
+  color: var(--pc-soft);
+}
+
+.pc-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.2rem 1.1rem;
+
+  > li {
+    min-width: 0;
+  }
+}
+
+.pc-t {
+  all: unset;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 6px;
+
+  &:focus-visible {
+    outline: 2px solid var(--pc-accent);
+    outline-offset: 3px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--pc-line);
+    transition:
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover img,
+  &.co img,
+  &[aria-expanded="true"] img {
+    transform: translateY(-2px);
+  }
+
+  /* wrote a paper with the open person */
+  &.co img {
+    box-shadow:
+      0 0 0 2px var(--global-bg-color),
+      0 0 0 3px color-mix(in srgb, var(--pc-accent) 70%, transparent);
+  }
+
+  &[aria-expanded="true"] .pc-n {
+    color: var(--pc-accent);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.pc-n {
+  display: block;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.08rem;
+    height: 1.5px;
+    background: var(--pc-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.pc-m {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--pc-soft);
+}
+
+.pc-join {
+  margin-top: 3rem !important;
+  font-size: 0.95rem;
+}
+
+.pc-thanks {
+  margin-top: 0.5rem !important;
+  font-size: 0.8rem;
+  color: var(--pc-soft);
+}
+
+/* card */
+.pc-card {
+  position: absolute;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.2)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+  transition: opacity 0.42s ease;
+
+  &.on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible .pc-box {
+    outline: 2px solid var(--pc-accent);
+    outline-offset: 2px;
+  }
+}
+
+.pc-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--global-bg-color);
+  border: 1px solid var(--pc-line);
+  border-radius: 10px;
+}
+
+.pc-caret {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  left: var(--cx, 40px);
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--global-bg-color);
+  border-left: 1px solid var(--pc-line);
+  border-top: 1px solid var(--pc-line);
+  transform: rotate(45deg);
+
+  .up > & {
+    top: auto;
+    bottom: -6px;
+    transform: rotate(225deg);
+  }
+}
+
+.pc-in {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0 1.4rem;
+  padding: 1.2rem 1.4rem 1.1rem 1.2rem;
+
+  &.pc-ghost {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+}
+
+.pc-fly {
+  position: absolute;
+  z-index: 8;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 6px;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.pc-pic > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.pc-ic {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-top: 0.5rem !important;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    font-size: 1rem;
+    color: var(--pc-soft) !important;
+    text-decoration: none !important;
+    transition:
+      color 0.2s,
+      background 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--pc-accent) !important;
+      background: color-mix(in srgb, var(--pc-accent) 9%, transparent);
+    }
+
+    &:focus-visible {
+      border-radius: 50%;
+    }
+  }
+}
+
+.pc-lg {
+  float: right;
+  width: 3rem;
+  height: 3rem;
+  margin: 0.05rem 0 0.3rem 1rem;
+  object-fit: contain;
+  object-position: right top;
+
+  &.wide {
+    width: 6.4rem;
+    height: 2.1rem;
+  }
+
+  html[data-theme="dark"] & {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+  }
+}
+
+.pc-h {
+  margin: 0 0 0.2rem;
+  font-family: var(--pc-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pc-s {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--pc-soft);
+}
+
+.pc-page .pc-aw {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  color: var(--pc-soft);
+}
+
+.pc-page .pc-to {
+  margin-top: 0.3rem;
+  font-family: var(--pc-serif);
+  font-size: 0.92rem;
+  line-height: 1.35;
+
+  span {
+    display: block;
+    color: color-mix(in srgb, var(--pc-ink) 72%, transparent);
+  }
+}
+
+.pc-f {
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--pc-line);
+}
+
+.pc-v {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.7rem;
+  color: var(--pc-soft);
+}
+
+.pc-p {
+  display: block;
+  font-family: var(--pc-serif);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.pc-ch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  margin-top: 0.45rem;
+
+  button {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.12rem 0.55rem 0.12rem 0.14rem;
+    border: 1px solid color-mix(in srgb, var(--pc-line) 70%, transparent);
+    border-radius: 99px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--pc-accent);
+      border-color: color-mix(in srgb, var(--pc-accent) 45%, transparent);
+      background: color-mix(in srgb, var(--pc-accent) 6%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pc-accent);
+      outline-offset: 1px;
+    }
+  }
+
+  img {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 4px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &.mini {
+    grid-column: 1 / -1;
+    margin-top: 0.15rem;
+
+    button {
+      padding: 0.1rem;
+      border-color: transparent;
+    }
+  }
+}
+
+.pc-more {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: max-content;
+  margin-top: 0.7rem;
+  font-size: 0.75rem;
+  color: var(--pc-soft);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--pc-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pc-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  i {
+    display: inline-block;
+    font-style: normal;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &[aria-expanded="true"] i {
+    transform: rotate(180deg);
+  }
+}
+
+.pc-rest {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.on {
+    grid-template-rows: 1fr;
+  }
+
+  > ul {
+    min-height: 0;
+    max-height: 15rem;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 1rem;
+    align-items: baseline;
+    padding: 0.42rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--pc-line) 55%, transparent);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i) * 45ms);
+
+    &:first-child {
+      margin-top: 0.6rem;
+    }
+  }
+
+  &.on li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .v {
+    font-size: 0.7rem;
+    color: var(--pc-soft);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .pc-grp {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .pc-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.8rem;
+  }
+
+  .pc-in {
+    grid-template-columns: 1fr;
+    padding: 1.1rem 1.1rem 1.2rem;
+  }
+
+  .pc-pic {
+    order: 2;
+    margin-top: 0.5rem;
+
+    > img {
+      display: none;
+    }
+  }
+
+  .pc-ic {
+    justify-content: flex-start;
+    margin: 0 0 0 -0.35rem !important;
+  }
+
+  .pc-h {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-card,
+  .pc-t img,
+  .pc-n::after,
+  .pc-rest,
+  .pc-rest li,
+  .pc-more i {
+    transition: none;
+  }
+}
