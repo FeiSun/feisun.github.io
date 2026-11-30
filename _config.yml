@@ -225,6 +225,12 @@ exclude:
   - PRODUCT.md
   - readme_preview/
   - vendor
+  # al-folio template pages and old drafts
+  - _pages/cv.md
+  - _pages/repositories.md
+  - _pages/teaching.md
+  - bkup/
+  - recycle.zip
 keep_files:
   - CNAME
   - .nojekyll
