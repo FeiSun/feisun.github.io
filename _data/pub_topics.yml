@@ -1,0 +1,66 @@
+# The shelf on Pubs (pub_style: shelf). A paper, by its key in papers.bib, may be in several volumes.
+# A paper not listed here is on the page but in no volume. `lines` is the title as set on the spine.
+volumes:
+  - {id: editing, lines: [Knowledge, "& Editing"], cloth: "#a93420", foil: "#ffdeb1", mark_dark: "#cf5640", cover: c, height: 236}
+  - {id: uncertainty, lines: ["Uncertainty", "& Hallucination"], cloth: "#dfaa34", foil: "#233c38", mark: "#b07f12", mark_dark: "#dfaa34", cover: b, height: 222}
+  - {id: safety, lines: [Jailbreak, "& Watermark"], cloth: "#42353f", foil: "#e6c291", mark_dark: "#8b7486", cover: e, height: 214}
+  - {id: agents, lines: [Agents, "& Reasoning"], cloth: "#3a6379", foil: "#f0e2b8", mark_dark: "#5fa0bb", cover: d, height: 228}
+  - {id: models, lines: [Recommender, Models], cloth: "#243d4f", foil: "#e6d9aa", mark_dark: "#5b83a0", cover: a, height: 242}
+  - {id: robust, lines: [Robustness, "& Privacy"], cloth: "#456049", foil: "#f5daad", mark_dark: "#719b79", cover: e, height: 226}
+  - {id: human, lines: [Human-Centered, RecSys], cloth: "#c37172", foil: "#260d14", cover: c, height: 234}
+  - {id: text, lines: [Language, "& Text"], cloth: "#c4c684", foil: "#344839", mark: "#8f9148", mark_dark: "#c4c684", cover: d, height: 206, lean: true}
+papers:
+  zhang2026abstention: [uncertainty]
+  tan2026membubble: [agents]
+  huang-etal-2026-revisiting: [safety]
+  tan-etal-2026-BaseCal: [uncertainty]
+  fu-etal-2026-Steering: [safety]
+  tang-etal-2026-Interactive: [models, human, agents]
+  zhang-etal-2026-AsarRec: [robust, models]
+  yang-etal-2026-ft: [editing]
+  guan-etal-2026-dynamic: [agents]
+  zhang-etal-2026-GoalRank: [models]
+  su-etal-2026-auditing: [human, agents]
+  tan-etal-2025-consistent: [uncertainty]
+  fu-etal-2025-jailbreak: [safety]
+  yang-etal-2025-mirage: [editing]
+  huang-etal-2025-low: [safety]
+  hua-etal-2025-inductionbench: [agents]
+  li-etal-2025-reinforced: [editing]
+  yuan-etal-2025-fact: [uncertainty]
+  li-etal-2025-prdetect: [safety, robust]
+  zhang-2025-fall: [robust]
+  yang-etal-2024-fall: [editing]
+  tan-etal-2024-blinded: [editing]
+  yang-etal-2024-butterfly: [editing]
+  tao-etal-2024-trust: [uncertainty]
+  tan-etal-2024-Unlink: [robust]
+  wu-2024-attack: [robust]
+  zhang-2024-adv: [robust]
+  zhang-2024-lorec: [robust]
+  zhang2024understanding: [robust]
+  tao-2023-adv: [robust]
+  Chen-2023-privacy: [robust, human]
+  wang-2022-mia: [robust]
+  liu-2022-rank: [models]
+  xie-etal-2021-factual-consistency: [uncertainty, text]
+  Xie-2022-causcf: [models]
+  Wu-2022-GNN: [models]
+  xie-2022-Contrastive: [models]
+  Chen-2022-unlearn: [robust]
+  Liu-2021-Slate: [models]
+  Chen-2021-multi: [models, human]
+  deng-2021-conv: [models]
+  ge-2021-fairness: [human]
+  Xie-2021-user: [models]
+  liu-2020-Intent: [models]
+  Chen-2020-Distillation: [models]
+  ge-2020-echo: [human]
+  Zhang-2020-graph: [models]
+  Lin-2019-pareto: [models]
+  fei-2019-BERT4REC: [models]
+  sun-2018-point: [text]
+  sun-2016-aaai: [text]
+  sun-2016-sparse: [text]
+  sun-2015-learning: [text]
+  sun-2011-dom: [text]

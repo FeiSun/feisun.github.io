@@ -17,6 +17,13 @@ layout: default
     </p>
   </header>
 
+  {% comment %} Pubs page style: classic | shelf. Set `pub_style` in _pages/publications.md. {% endcomment %}
+  {% if page.pub_style == 'shelf' %}
+    {% assign shelf = content | pub_shelf %}
+    {% include pub_shelf.liquid shelf=shelf %}
+    {% assign content = shelf.content %}
+  {% endif %}
+
   <article>
     {{ content }}
   </article>

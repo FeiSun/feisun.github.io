@@ -1,0 +1,100 @@
+/* Pubs page, "shelf" style: the book shelf above the list (_includes/pub_shelf.liquid). */
+// The CSS minifier breaks `calc(a + b)` and, in some places, `#fff` with alpha. Check the built page after edits.
+/*! purgecss start ignore */
+.ps { --board: #d3bf9c; --edge: #a58d6c; margin: 1.5rem 0 2.25rem; }
+html[data-theme="dark"] .ps { --board: #5b4c39; --edge: #3d3226; }
+.ps-scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-inline: 3px; margin-inline: -3px; }
+@media (pointer: coarse) {
+  .ps-scroll { scrollbar-width: none; }
+  .ps-scroll::-webkit-scrollbar { display: none; }
+}
+.ps-case { display: flex; align-items: flex-end; gap: 2px; min-width: 900px; padding: 34px 22px 0 6px; border-bottom: 2px solid var(--edge); }
+.ps-scroll::after { content: ""; display: block; min-width: 900px; height: 9px; background: linear-gradient(var(--board), color-mix(in srgb, var(--board) 86%, #000)); border-radius: 0 0 2px 2px; }
+.ps-vol { position: relative; flex: var(--w) 1 0; min-width: 0; height: var(--h); transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ps-vol.is-lean { margin-left: 23px; transform: translateY(0) rotate(-7deg); transform-origin: 0 100%; }
+.ps-vol:has([aria-pressed="true"]) { transform: translateY(-16px); }
+.ps-vol.is-lean:has([aria-pressed="true"]) { transform: translateY(-16px) rotate(0deg); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.ps-book { position: relative; isolation: isolate; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 3px 5px 2px 2px; background: var(--cloth); color: var(--foil); cursor: pointer; box-shadow: inset 2px 0 2px color-mix(in srgb, #fff 20%, transparent), inset -4px 0 5px #0004, 2px 1px 3px #0004; transition: filter 0.24s; }
+.ps-book::before, .ps-book::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.ps-book::before { z-index: -1; background: repeating-linear-gradient(0deg, transparent 0 2px, #fff1 2px 3px), repeating-linear-gradient(91deg, #1d160708 0 1px, transparent 1px 3px); opacity: 0.45; }
+.ps-book::after { background: linear-gradient(90deg, #05050155, #fff2 4%, transparent 9%, transparent 87%, #1a160921 94%, #fff2 96%, #0003); }
+.ps-book:focus { outline: none; }
+.ps-book:focus-visible { outline: 2px solid var(--global-text-color); outline-offset: 2px; }
+.ps-vol:has(:focus-visible) { z-index: 1; }
+.ps.is-filtered .ps-book[aria-pressed="false"] { filter: saturate(0.55) brightness(0.94); }
+@media (hover: hover) {
+  /* the strip below keeps a lifted book hovered at its foot */
+  .ps-vol::after { content: ""; position: absolute; inset: 100% 0 auto; height: 8px; }
+  .ps-vol:hover:has([aria-pressed="false"]) { transform: translateY(-6px); }
+  .ps-vol.is-draft:hover:has([aria-pressed="false"]) { transform: translateY(-5px) rotate(4deg); }
+  .ps-vol.is-lean:hover:has([aria-pressed="false"]) { transform: translateY(-5px) rotate(-5deg); }
+  .ps.is-filtered .ps-book[aria-pressed="false"]:hover { filter: none; }
+}
+
+.ps-title { position: absolute; inset: 22px 0 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; writing-mode: vertical-rl; font: 600 1.3rem/1.1 "Libertinus Serif", Palatino, Georgia, serif; letter-spacing: 0.005em; white-space: nowrap; }
+.ps .ps-title, .ps .ps-title span, .ps .ps-face { color: inherit; } /* _base.scss colours every span */
+.ps .ps-b .ps-title { color: var(--cloth); }
+.ps-orn { position: absolute; bottom: 12px; left: 50%; width: 28px; height: 28px; transform: translateX(-50%); }
+.ps-face { position: absolute; z-index: -1; pointer-events: none; }
+.ps-a .ps-title { writing-mode: horizontal-tb; inset-block: 30px 56px; font-size: 1.16rem; line-height: 1.28; }
+.ps-a .ps-face { inset: 16px 9px 52px; border: 2px solid; border-radius: 90px 90px 0 0; opacity: 0.65; }
+.ps-a .ps-orn { width: 32px; height: 32px; bottom: 10px; }
+.ps-b .ps-face { inset: 16px 9px 50px; background: var(--foil); }
+.ps-b .ps-title, .ps-d .ps-title { font-style: italic; font-weight: 400; font-size: 1.42rem; }
+.ps-b .ps-title { font-size: 1.28rem; }
+[data-topic="human"] .ps-title { font-size: 1.24rem; }
+.ps-e .ps-orn { width: 25px; height: 25px; bottom: 8px; }
+.ps-c .ps-face { inset: 15px 9px 50px; border: 1px solid; outline: 1px solid; outline-offset: 2px; opacity: 0.7; }
+.ps-d .ps-face { inset: 0; opacity: 0.85; background: linear-gradient(currentColor 0 0) 0 13px / 100% 4px no-repeat, linear-gradient(currentColor 0 0) 0 calc(100% - 48px) / 100% 4px no-repeat; }
+.ps-e .ps-face { inset: 0; opacity: 0.85; background: linear-gradient(currentColor 0 0) 0 9px / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 14px / 100% 5px no-repeat, linear-gradient(currentColor 0 0) 0 calc(100% - 46px) / 100% 5px no-repeat, linear-gradient(currentColor 0 0) 0 calc(100% - 41px) / 100% 2px no-repeat; }
+
+/* the draft: clipped sheets leaning on the first book */
+.ps-vol.is-draft { flex: none; width: 112px; height: 150px; margin: 0 15px 0 4px; transform: translateY(0) rotate(6deg); transform-origin: 100% 100%; }
+.ps-vol.is-draft:has([aria-pressed="true"]) { transform: translateY(-16px) rotate(0deg); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ps-draft { overflow: visible; background: none; box-shadow: none; border-radius: 1px; }
+.ps-draft::before, .ps-draft::after { content: none; }
+.ps .ps-draft span { color: #3a3a3c; }
+.ps-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: 19px 10px 12px 20px; background: #fffef9; box-shadow: 0 0 0 1px #d8d4c8, 1px 1px 4px #0003; text-align: center; }
+html[data-theme="dark"] .ps-sheet { background: #dedacd; box-shadow: 0 0 0 1px #b5b0a1, 1px 1px 4px #0006; }
+.ps-sheet:nth-last-of-type(3) { transform: rotate(-3deg) translate(-3px, 1px); }
+.ps-sheet:nth-last-of-type(4) { transform: rotate(-5deg) translate(-4px, -1px); }
+.ps-head { flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font: 600 8px/1.2 "Libertinus Serif", Palatino, Georgia, serif; text-wrap: balance; }
+.ps-stamp { position: absolute; left: 5px; bottom: 14px; writing-mode: vertical-rl; transform: rotate(180deg); font: 8.5px/1 "Libertinus Serif", Palatino, Georgia, serif; white-space: nowrap; }
+.ps .ps-draft .ps-stamp { color: #8b8f98; }
+.ps-lines { flex: 1; background: repeating-linear-gradient(#bdbcb7 0 1px, transparent 1px 5px); clip-path: polygon(0 0, 100% 0, 100% 37%, 62% 37%, 62% 45%, 100% 45%, 100% 86%, 44% 86%, 44% calc(100% - 3px), 0 calc(100% - 3px)); }
+.ps-pen { position: absolute; left: 18px; top: 68px; width: 90px; height: 74px; color: #c4473d; }
+.ps-clip { position: absolute; top: -5px; left: 50%; width: 30px; height: 15px; transform: translateX(-50%); border-radius: 2px 2px 3px 3px; background: linear-gradient(#3b3c40, #1f2023); }
+.ps-clip::before { content: ""; position: absolute; left: 7px; bottom: 100%; width: 16px; height: 11px; border: 1.5px solid #8d9096; border-bottom: 0; border-radius: 8px 8px 0 0; }
+.ps-vol { isolation: isolate; }
+
+/* set down, a leaning book tips back against its neighbour and settles */
+.ps-vol:is(.is-lean, .is-draft).is-settling { transition: transform 0.5s linear(0, 0.12 18%, 0.5 38%, 1 55%, 0.9 66%, 1 78%, 0.97 88%, 1); }
+
+/* the same colours beside each paper */
+.publications li[data-topics] .pub { position: relative; }
+.ps-marks { position: absolute; right: 100%; margin-right: 8px; top: 1.25rem; display: flex; gap: 2px; }
+.ps-marks i { width: 4px; height: 17px; border-radius: 1px; background: var(--mark); }
+html[data-theme="dark"] .ps-marks i { background: var(--mark-dark); }
+.ps-status, .ps-topics { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.ps ~ article .publications [hidden] { display: none !important; }
+
+/* a 15px gutter holds three marks */
+@media (max-width: 980px) {
+  .ps-marks { margin-right: 2px; gap: 1px; }
+  .ps-marks i { width: 3px; }
+}
+@media (max-width: 640px) {
+  .ps { margin-inline: -15px; }
+  .ps-scroll { margin-inline: 0; padding-inline: 15px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-vol, .ps-vol.is-settling, .ps-vol:has([aria-pressed="true"]), .ps-book { transition: none !important; }
+}
+@media print {
+  .ps, .ps-marks { display: none !important; }
+  .ps ~ article .publications li[data-topics][hidden] { display: list-item !important; }
+  .ps ~ article .publications ol.bibliography[hidden] { display: block !important; }
+  .ps ~ article .publications h2.bibliography[hidden] { display: flex !important; }
+}
+/*! purgecss end ignore */
