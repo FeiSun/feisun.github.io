@@ -309,15 +309,59 @@ html[data-theme="dark"] .home-pa {
 
 /* photo, cropped a little at the sides; this height keeps the columns level */
 .pa-me {
-  img {
+  .pa-photo {
     display: block;
     width: 344px;
     max-width: 100%;
-    height: auto;
     margin: 0 auto;
+    perspective: 900px;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+
+  .pa-photo-print {
+    position: relative;
+    display: block;
+    transform-style: preserve-3d;
+    transition: transform 520ms ease-in-out;
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  .pa-photo.is-turned .pa-photo-print { transform: rotateY(180deg); }
+
+  img, .pa-photo-back { border-radius: 4px; }
+
+  img, .pa-photo-back {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 10 / 11;
     object-fit: cover;
     object-position: 72% 50%;
+  }
+
+  .pa-photo-back {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 8% 14%; // text a little above the middle
+    transform: rotateY(180deg);
+    background: #f6f1e5;
+    color: #34435e; // blue-black ink
+    font: italic clamp(0.95rem, 2vw, 1.3rem)/1.45 var(--pa-serif);
+    text-align: left;
+
+    span {
+      transform: rotate(-2deg);
+    }
   }
 
   figcaption {
@@ -423,7 +467,7 @@ ol.pa-refs {
   .pa-me {
     order: 1;
 
-    img {
+    .pa-photo {
       width: 58%;
     }
   }

@@ -82,13 +82,19 @@
 
     <div class="pa-col">
       <figure class="pa-me">
-        <img
-          src="{{ home.photo | prepend: '/assets/img/' | relative_url }}"
-          alt="{{ home.photo_alt }}"
-          width="1279"
-          height="1279"
-          loading="eager"
-        >
+        <div class="pa-photo">
+          <span class="pa-photo-print">
+            <img
+              src="{{ home.photo | prepend: '/assets/img/' | relative_url }}"
+              alt="{{ home.photo_alt }}"
+              width="1279"
+              height="1279"
+              loading="eager"
+              draggable="false"
+            >
+            <span class="pa-photo-back" aria-hidden="true"><span>Shurijo, Okinawa.<br>The robot missed the wind.</span></span>
+          </span>
+        </div>
         <figcaption>
           {{ home.caption }}
           <span>captioned by 🤖</span>
@@ -100,6 +106,26 @@
 </div>
 
 <script>
+  (() => {
+    const photo = document.querySelector(".pa-photo");
+    let previous = null;
+
+    photo.addEventListener("click", (event) => {
+      // Some touch browsers send two single clicks for a double tap.
+      const isPair = previous && (
+        event.detail > 1 ||
+        (event.timeStamp - previous.time <= 350 && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) <= 20)
+      );
+      if (!isPair) {
+        previous = { time: event.timeStamp, x: event.clientX, y: event.clientY };
+        return;
+      }
+      previous = null;
+      photo.classList.toggle("is-turned");
+    });
+    photo.addEventListener("pointercancel", () => { previous = null; });
+  })();
+
   // Paper-style balance: the reference list starts under Recent and continues under
   // the photo. Try each split point and keep the one with the closest column heights.
   (function () {
