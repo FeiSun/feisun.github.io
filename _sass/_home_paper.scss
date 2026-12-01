@@ -94,7 +94,6 @@ html[data-theme="dark"] .home-pa {
 
 /* title block */
 .pa-name {
-  padding-top: 1.75rem;
   text-align: center;
   font-family: var(--pa-sans);
   font-weight: 300;
@@ -177,7 +176,7 @@ html[data-theme="dark"] .home-pa {
   display: inline-flex; // hugs the icons, centred by .pa-auth
   justify-content: center;
   gap: 4px;
-  margin-top: 10px;
+  margin-top: 6px;
 
   a {
     display: grid;
@@ -203,7 +202,7 @@ html[data-theme="dark"] .home-pa {
 /* abstract: centred, single column */
 .pa-abs {
   max-width: 33.5em;
-  margin: 30px auto 0;
+  margin: 16px auto 0;
   line-height: 1.48;
   text-align: justify;
   hyphens: auto;
@@ -214,7 +213,7 @@ html[data-theme="dark"] .home-pa {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
-  margin-top: 36px;
+  margin-top: 28px;
   font-size: 0.98em;
 
   h2 {
@@ -225,15 +224,6 @@ html[data-theme="dark"] .home-pa {
     font-size: 1.12rem;
     font-weight: 600;
     color: var(--pa-ink);
-  }
-
-  p {
-    text-align: justify;
-    hyphens: auto;
-  }
-
-  section p + p {
-    text-indent: 1.4em;
   }
 
   dl {
@@ -280,8 +270,24 @@ html[data-theme="dark"] .home-pa {
   font-style: italic;
 }
 
-.pa-runin {
-  font-weight: 600;
+.pa-res {
+  h3 {
+    margin: 0 0 1px;
+    font-family: var(--pa-serif);
+    font-size: 1em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: inherit;
+    color: var(--pa-ink);
+  }
+
+  p + h3 {
+    margin-top: 10px;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* footnote sits at the foot of the left column */
@@ -290,7 +296,6 @@ html[data-theme="dark"] .home-pa {
   padding-top: 22px;
   font-size: 0.86rem;
   line-height: 1.4;
-  text-align: left !important;
   background: linear-gradient(var(--pa-ink), var(--pa-ink)) 0 16px / 110px 0.5px no-repeat;
 
   sup {
@@ -302,13 +307,17 @@ html[data-theme="dark"] .home-pa {
   }
 }
 
-/* photo at its own (square) ratio */
+/* photo, cropped a little at the sides; this height keeps the columns level */
 .pa-me {
   img {
     display: block;
-    width: 86%;
+    width: 344px;
+    max-width: 100%;
     height: auto;
     margin: 0 auto;
+    aspect-ratio: 10 / 11;
+    object-fit: cover;
+    object-position: 72% 50%;
   }
 
   figcaption {
@@ -372,7 +381,6 @@ ol.pa-refs {
 @media (max-width: 760px) {
   // the site container already adds ~56px above the content on phones
   .home-pa .pa-name {
-    padding-top: 0;
     margin-top: -1rem;
     font-size: 2.15rem;
   }
@@ -392,7 +400,6 @@ ol.pa-refs {
   }
 
   .pa-abs,
-  .pa-cols p,
   .pa-me figcaption {
     text-align: left;
     hyphens: manual;
@@ -417,7 +424,7 @@ ol.pa-refs {
     order: 1;
 
     img {
-      width: 62%;
+      width: 58%;
     }
   }
 

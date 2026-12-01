@@ -30,12 +30,12 @@ paper_intro: >-
   and my master's and bachelor's degrees from Beijing Institute of Technology.
 
 paper_research:
-  - title: Knowledge mechanisms in LLMs.
+  - title: Knowledge mechanisms in LLMs
     text: >-
       How a model acquires a fact, where it keeps it, when it trusts retrieved context
-      over its own memory, and how a fact can be edited or removed: reverse-engineering
+      over its own memory, and how a fact can be [edited](/projects/model-editing/) or removed: reverse-engineering
       the brain of a neural network.
-  - title: Safety in AI applications.
+  - title: Safety in AI applications
     text: >-
       Jailbreaking, uncertainty and robustness, in LLMs and in recommender systems
       that serve real users.

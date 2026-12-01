@@ -34,12 +34,11 @@
   <div class="pa-cols">
     <div class="pa-col">
       <section class="pa-res">
-        <h2><span class="pa-no">1</span> Research</h2>
+        <h2><span class="pa-no">1</span> Research<sup><a href="#pa-fn1" id="pa-fnref1" aria-label="Footnote 1">1</a></sup></h2>
         {%- for item in research %}
+          <h3>{{ item.title }}</h3>
           <p>
-            <span class="pa-runin">{{ item.title }}</span>
             {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip -}}
-            {%- if forloop.last -%}<sup><a href="#pa-fn1" id="pa-fnref1" aria-label="Footnote 1">1</a></sup>{%- endif -%}
           </p>
         {%- endfor %}
       </section>
