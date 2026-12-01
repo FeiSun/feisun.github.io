@@ -1,0 +1,9 @@
+/* The Misc entry: six folded booklets */
+.ad-fold{margin-bottom:1.5rem}
+.ad-fold .ad-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;margin-top:.35rem}
+.ad-book,.ad-book:hover{display:block;color:inherit;text-decoration:none}
+.ad-book{border-radius:3px}
+.ad-book .bk{pointer-events:none}
+.ad-book:focus-visible{outline:2px solid var(--global-theme-color);outline-offset:4px}
+@media(max-width:767px){.ad-fold .ad-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}}
+@media(max-width:440px){.ad-fold .ad-shelf{gap:14px 16px}}

@@ -1,0 +1,17 @@
+.bk{position:relative;display:block;filter:drop-shadow(0 1px 1px #2a1c1030) drop-shadow(0 9px 9px #2a1c1026)}
+.bk-part{position:absolute;left:0;top:0;display:block;transform-origin:0 0;overflow:hidden;background:#fffefa;backface-visibility:hidden}
+.bk .bk-leaf img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;margin:0}
+/* light falls from the left; folds gather shade */
+.bk-shade{position:absolute;inset:0;pointer-events:none}
+.bk-in .bk-shade{background:linear-gradient(90deg,#33261a61,#33261a33 45%,#33261a24);box-shadow:inset 0 0 0 .6px #33261a2e}
+.bk-out .bk-shade{background:linear-gradient(90deg,#33261a1f,#33261a05 26%,#33261a00 70%,#33261a14);box-shadow:inset 0 0 0 .6px #33261a2e}
+.bk-cover{border-radius:1.5px 0 0 1.5px;background:var(--cloth);background-image:repeating-linear-gradient(0deg,#fff0 0 1.4px,#ffffff1f 1.6px,#fff0 2.2px),repeating-linear-gradient(90deg,#0000 0 1.2px,#00000017 1.5px,#0000 2px),linear-gradient(105deg,#ffffff26,#fff0 42%,#0000001c)}
+.bk-cover .bk-shade{background:linear-gradient(90deg,#0000002e 0,#0000001a 4%,#ffffff2b 4.600%,#0000001f 6.500%,#0000 10%,#0000 92%,#00000024);box-shadow:inset 0 .8px 0 #ffffff3d,inset 0 -1px 0 #0000002b}
+.bk-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--w)*.115) calc(var(--w)*.08) calc(var(--w)*.095) calc(var(--w)*.165);color:#fff5e2}
+.bk .bk-face span{color:inherit}
+.bk-venue,.bk-count{font:400 calc(var(--w)*.1)/1.15 Poppins,sans-serif;white-space:nowrap;letter-spacing:.005em}
+.bk-title{margin-top:calc(var(--w)*.13);font:400 calc(var(--w)*.162)/1.08 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.bk-count{margin-top:auto;padding-top:calc(var(--w)*.06);border-top:.7px solid #fff5e273}
+html[data-theme=dark] .bk-leaf img{filter:brightness(.9)}
+html[data-theme=dark] .bk{filter:drop-shadow(0 1px 1px #0006) drop-shadow(0 9px 10px #0007)}
+@media(max-width:767px){.bk-venue,.bk-count{display:none}.bk-title{margin-top:0;font-size:calc(var(--w)*.172)}}
