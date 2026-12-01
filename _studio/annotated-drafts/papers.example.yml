@@ -1,0 +1,20 @@
+# Copy to private/papers.yml (not in git). Newest first: the page shows the papers in this order.
+#   dir    folder under assets/pdf/paper/ (not in git) with the annotated PDFs
+#   only   which files in it are drafts (default *.pdf);  skip: leave out files whose name contains this
+#   was    working titles: from this day on (last mark of the draft) the draft was called so; "" = the final title
+#   blank  boxes to white out, in PDF points from the top left: file, page, then [left, top, right, bottom]
+
+- slug: example
+  title: "A Full Title: As Published"
+  short: "A Full Title"
+  by: "First Author et al."
+  venue: "ACL 2027"
+  url: "https://aclanthology.org/"
+  color: "#374e75"
+  dir: "example/ACL 27"
+  only: "draft*.pdf"
+  was:
+    - {from: "2026-12-01", title: "An Early Title"}
+    - {from: "2027-01-10", title: ""}
+  blank:
+    - {file: "draft 12.30.pdf", page: 1, boxes: [[195, 748, 620, 842]]}

@@ -19,3 +19,6 @@ implementation-notes.md
 /assets/pdf/paper/
 /assets/pdf/blinded_23_11_5.pdf
 /flight_data.csv
+/_studio/annotated-drafts/private/
+/_studio/annotated-drafts/font/*.ttf
+__pycache__/
