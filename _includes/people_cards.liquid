@@ -121,10 +121,13 @@
   <p class="pc-join">
     {{ site.data.home.join }} <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ site.data.home.join_link }}</a>
   </p>
-  <p class="pc-thanks">
-    Supported by the National Key R&amp;D Program, the Strategic Priority Research Program of CAS, the Beijing Natural Science Foundation, ICT, and
-    Meituan.
-  </p>
+  <section class="pc-sec">
+    <h2>Acknowledgements</h2>
+    <p class="mt-2">
+      Supported by the National Key R&amp;D Program, the National Natural Science Foundation of China, the Strategic Priority Research Program of CAS,
+      the Beijing Natural Science Foundation, ICT, and Meituan.
+    </p>
+  </section>
 </div>
 
 {% include people_cards_script.liquid %}
