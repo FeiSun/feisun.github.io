@@ -1,0 +1,56 @@
+[
+ {
+  "slug": "basecal",
+  "title": "BaseCal",
+  "venue": "ACL 2026",
+  "color": "#374e75",
+  "n": 8,
+  "full": "BaseCal: Unsupervised Confidence Calibration via Base Model Signals",
+  "url": "https://aclanthology.org/2026.acl-long.234"
+ },
+ {
+  "slug": "locft",
+  "title": "Fine-tuning Done Right",
+  "venue": "ICLR 2026",
+  "color": "#366353",
+  "n": 8,
+  "full": "Fine-tuning Done Right in Model Editing",
+  "url": "https://openreview.net/pdf?id=cfHuA5jsPt"
+ },
+ {
+  "slug": "mirage",
+  "title": "The Mirage of Model Editing",
+  "venue": "ACL 2025",
+  "color": "#8f4b65",
+  "n": 12,
+  "full": "The Mirage of Model Editing: Revisiting Evaluation in the Wild",
+  "url": "https://aclanthology.org/2025.acl-long.745.pdf"
+ },
+ {
+  "slug": "rome",
+  "title": "The Fall of ROME",
+  "venue": "EMNLP 2024",
+  "color": "#396370",
+  "n": 6,
+  "full": "The Fall of ROME: Understanding the Collapse of LLMs in Model Editing",
+  "url": "https://aclanthology.org/2024.findings-emnlp.236.pdf"
+ },
+ {
+  "slug": "butterfly",
+  "title": "The Butterfly Effect",
+  "venue": "ACL 2024",
+  "color": "#975421",
+  "n": 4,
+  "full": "The Butterfly Effect of Model Editing: Few Edits Can Trigger Large Language Models Collapse",
+  "url": "https://aclanthology.org/2024.findings-acl.322"
+ },
+ {
+  "slug": "blinded",
+  "title": "Blinded by Generated Contexts",
+  "venue": "ACL 2024",
+  "color": "#a8382e",
+  "n": 5,
+  "full": "Blinded by Generated Contexts: How Language Models Merge Generated and Retrieved Contexts When Knowledge Conflicts?",
+  "url": "https://aclanthology.org/2024.acl-long.337/"
+ }
+]

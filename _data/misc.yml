@@ -53,3 +53,10 @@ citation_vis:
 #     tag: "Interactive"
 #     summary: "One-line description of what it does."
 extra_items: []
+
+annotated_drafts:
+  title: "Annotated Drafts"
+  subtitle: "— My Notes on Students’ Papers"
+  url: "/misc/annotated-drafts/"
+  cta: "Open"
+  style: clip # fold: booklets; clip: clipped manuscripts. Both at /misc/drafts-styles/

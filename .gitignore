@@ -14,3 +14,8 @@ vendor
 PRODUCT.md
 DESIGN.md
 implementation-notes.md
+# annotated drafts and design mocks: private
+/_previews/
+/assets/pdf/paper/
+/assets/pdf/blinded_23_11_5.pdf
+/flight_data.csv

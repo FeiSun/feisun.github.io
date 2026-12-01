@@ -1,0 +1,35 @@
+---
+layout: page
+title: Annotated Drafts
+permalink: /misc/annotated-drafts/
+nav: false
+---
+
+<link rel="preload" href="hand-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hand.css">
+<link rel="stylesheet" href="style.css">
+<noscript>
+<ul>
+{% for p in site.data.annotated_drafts %}<li><a href="{{ p.url }}">{{ p.full }}</a>, {{ p.venue }}, {{ p.n }} drafts</li>
+{% endfor %}</ul>
+<style>#redink{display:none}</style>
+</noscript>
+<section id="redink" class="mathjax_ignore tex2jax_ignore" aria-label="Annotated drafts">
+      <div id="papers"></div>
+      <div id="player">
+      <p id="was"></p>
+      <div id="view"><div id="stage"><div id="world"></div><i id="end"></i></div>
+      <button id="back" class="pg" aria-label="Earlier pages"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button id="more" class="pg" aria-label="Later pages"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+      <div id="bar">
+        <button id="prev" aria-label="Previous note"><svg viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button id="play" aria-label="Play"><svg viewBox="0 0 20 20"><path class="a" d="M6 3.5v13l10.5-6.5z"/><path class="b" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z"/></svg></button>
+        <button id="next" aria-label="Next note"><svg viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        <div id="line" role="slider" tabindex="0" aria-label="Time" aria-valuemin="0"></div>
+        <time id="clock"></time>
+      </div>
+      <p id="panel" lang="zh" aria-live="polite" hidden></p>
+      </div>
+    </section>
+<script src="data.js"></script>
+<script src="app.js"></script>

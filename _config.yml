@@ -232,6 +232,9 @@ exclude:
   - _pages/teaching.md
   - bkup/
   - recycle.zip
+  # annotated drafts: private
+  - assets/pdf/paper/
+  - assets/pdf/blinded_23_11_5.pdf
 keep_files:
   - CNAME
   - .nojekyll
@@ -266,6 +269,10 @@ defaults:
       path: "misc/citations_vis"
     values:
       sitemap: false
+  - scope:
+      path: "misc/annotated-drafts"
+    values:
+      sitemap: false
 
 sass:
   sass_dir: _sass
@@ -278,7 +285,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["misc/citations_vis/**"]
+  exclude: ["misc/citations_vis/**", "misc/annotated-drafts/**"]
 
 # -----------------------------------------------------------------------------
 # Terser

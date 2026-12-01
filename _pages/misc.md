@@ -295,6 +295,8 @@ _styles: |
     <div class="misc-section-label">Interactive</div>
   {% endif %}
 
+  {% include annotated_drafts_entry.liquid %}
+
   <section class="misc-showcase" aria-label="{{ cv.title }}">
     <div class="misc-showcase-top">
       <div>
