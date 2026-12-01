@@ -20,7 +20,15 @@ research:
   - title: Safety challenges in AI applications,
     text: especially in LLMs and recommender systems.
 
-# "paper" style wording; falls back to `research` above when removed.
+# "paper" style wording; each falls back to `intro` / `research` above when removed.
+paper_intro: >-
+  I am an associate professor at the [Institute of Computing Technology](http://english.ict.cas.cn/)
+  (ICT), Chinese Academy of Sciences, where I lead the [STAR Group](https://ict-star.github.io/),
+  part of the State Key Laboratory of AI Safety. Before returning to ICT in 2022, I spent five
+  years at Alibaba, first on the recommendation team at Taobao and then at DAMO Academy. I received
+  my Ph.D. in Computer Science from ICT in 2017, advised by Xueqi Cheng, Jiafeng Guo and Jun Xu,
+  and my master's and bachelor's degrees from Beijing Institute of Technology.
+
 paper_research:
   - title: Knowledge mechanisms in LLMs.
     text: >-

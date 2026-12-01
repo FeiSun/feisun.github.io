@@ -25,12 +25,11 @@
 
   <div class="pa-auth">
     <b>{{ home.role }}</b><br>
-    {{ home.affiliation }}
-    <span class="pa-prev"><i>Previously</i>&ensp;{{ home.previously }}</span>
+    {{ home.affiliation }}<br>
     <nav class="pa-icons" aria-label="Elsewhere">{% include social.liquid %}</nav>
   </div>
 
-  <div class="pa-abs">{{ home.intro | markdownify }}</div>
+  <div class="pa-abs">{{ home.paper_intro | default: home.intro | markdownify }}</div>
 
   <div class="pa-cols">
     <div class="pa-col">

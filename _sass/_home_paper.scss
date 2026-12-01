@@ -173,13 +173,6 @@ html[data-theme="dark"] .home-pa {
   line-height: 1.4;
 }
 
-.pa-prev {
-  display: block;
-  margin-top: 5px;
-  font-size: 0.84rem;
-  color: var(--pa-meta);
-}
-
 .pa-icons {
   display: inline-flex; // hugs the icons, centred by .pa-auth
   justify-content: center;
