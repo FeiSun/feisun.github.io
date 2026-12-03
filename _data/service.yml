@@ -72,7 +72,7 @@ matrix:
     venues:
       - name: SIGIR
         pc: [2019, 2025]
-        roles: [{ y: 2025, r: 2 }, { y: 2026, r: 2 }]
+        roles: [{ y: 2025, r: 2 }, { y: 2026, r: 2 }, { y: 2027, r: 2 }]
       - name: WebConf
         pc: [2019, 2025]
         roles: [{ y: 2025, r: 2, note: short papers }, { y: 2026, r: 2 }]
@@ -84,6 +84,7 @@ matrix:
         roles: [{ y: 2026, r: 2 }]
       - name: KDD
         pc: [2021, 2023]
+        roles: [{ y: 2027, r: 3 }]
       - name: SIGIR-AP
         roles: [{ y: 2025, r: 2 }]
   - field: AI
