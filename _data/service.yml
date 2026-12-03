@@ -75,7 +75,7 @@ matrix:
         roles: [{ y: 2025, r: 2 }, { y: 2026, r: 2 }, { y: 2027, r: 2 }]
       - name: WebConf
         pc: [2019, 2025]
-        roles: [{ y: 2025, r: 2, note: short papers }, { y: 2026, r: 2 }]
+        roles: [{ y: 2025, r: 2, note: short papers }, { y: 2026, r: 2 }, { y: 2027, r: 3 }]
       - name: WSDM
         pc: [2021, 2024]
         roles: [{ y: 2026, r: 2, note: short papers }, { y: 2027, r: 2 }]
