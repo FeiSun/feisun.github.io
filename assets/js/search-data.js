@@ -46,7 +46,7 @@ ninja.data = [{
           },
         },{id: "nav-misc",
           title: "Misc",
-          description: "Interactive explorations, side toys, and occasional notes outside formal papers.",
+          description: "Interactive explorations and side toys outside formal papers.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/misc/";
