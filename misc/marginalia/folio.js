@@ -424,16 +424,14 @@ function paperBase(c,h){
   light.addColorStop(0,'#cda77013');light.addColorStop(.42,'#ffffff14');light.addColorStop(.8,'#fffeef1f');light.addColorStop(1,'#b6915d0d');
   c.fillStyle=light;c.fillRect(0,0,552,h);
   if(h<600)return;
-  // The corner flattens out, leaving a fine diagonal crease.
-  const edge=c.createLinearGradient(488,0,544,-56);
-  edge.addColorStop(0,'#845e2100');edge.addColorStop(.11,'#7f5b2a15');
-  edge.addColorStop(.13,'#fffef7dc');edge.addColorStop(.25,'#ba985712');edge.addColorStop(1,'#9b743121');
-  c.fillStyle=edge;c.fillRect(488,0,64,64);
-  for(const y of [h/3,h*2/3]){
-    const fold=c.createLinearGradient(0,y-13,0,y+14);
-    fold.addColorStop(0,'#67452000');fold.addColorStop(.47,'#805b3210');fold.addColorStop(.53,'#ffffff9c');fold.addColorStop(1,'#ffffff00');
-    c.fillStyle=fold;c.fillRect(0,y-13,552,27);
-  }
+
+  // A single sheet of warm, uncoated stock. Only the edges catch the light.
+  c.fillStyle='#fffdf652';c.fillRect(0,0,552,h);
+  const edge=c.createLinearGradient(0,0,552,0);
+  edge.addColorStop(0,'#7c60301d');edge.addColorStop(.015,'#ffeeb900');
+  edge.addColorStop(.97,'#80602d00');edge.addColorStop(1,'#63441910');
+  c.fillStyle=edge;c.fillRect(0,0,552,h);
+  c.strokeStyle='#5a432418';c.lineWidth=.8;c.strokeRect(.4,.4,551.2,h-.8);
 }
 const canvasBg=surface(1104,540),pagePaint=canvasBg.getContext('2d');
 pagePaint.scale(2,2);paperBase(pagePaint,270);
@@ -478,13 +476,6 @@ function imprint(c,row,start,baseline,advance,scale=1){
   }
   c.restore()
 }
-function masthead(c,y){
-  const tone='#bf351e';
-  c.textBaseline='alphabetic';c.font='bold 16px "Courier New",monospace';
-  c.fillStyle=tone;c.textAlign='left';c.fillText('M A R G I N A L I A',46,y);
-  c.textAlign='right';c.fillText('2026',503,y);
-  line(c,[46,y+13],[503,y+13],tone+'b0',1);
-}
 let phraseTask;
 let carriagePos={mode:'intro',x:0,col:0,row:0,top:0};
 function paintPage(lines,pos,omit){
@@ -501,7 +492,7 @@ function paintPage(lines,pos,omit){
     }
   }
   const lead=224-pos.row*lineStep-pos.top;
-  if(lead>99)masthead(c,lead-112);
+  if(lead>99){c.save();c.translate(0,lead-152);letterhead(c);c.restore()}
   for(let j=max(0,pos.row-6);j<=pos.row;j++){
     const row=lines[j];
     imprint(c,omit&&j===pos.row?row.filter(a=>a!==omit):row,68,lead+j*lineStep,pitch);
@@ -841,97 +832,184 @@ reduce.addEventListener('change',()=>{settleMotion?.();renderInk()});
 
 let printLines=[],pageIndex=0;
 const perSheet=22;
-// A 3:4 print. Only the published day totals and the written observation go on the slip.
+
+const printSerif='"Libertinus Serif",Baskerville,"Times New Roman","Songti SC",STSong,serif';
+const printUI='"Poppins",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+const printMono='"Courier New",monospace';
+const questionPath=new Path2D($('.question path').getAttribute('d'));
+const markInk=getComputedStyle($('.question')).fill;
+function letterhead(c,day=false,t=1){
+  c.save();
+  c.globalAlpha=travel((t-.47)/.53);
+  c.textBaseline='alphabetic';
+  c.textAlign='left';c.fillStyle=inks.black;c.font='italic 36px '+printSerif;
+  c.fillText('Marginalia',48,56);
+  const start=65+c.measureText('Marginalia').width;
+  c.textAlign='right';c.fillStyle=inks.black;
+  c.font=day?'500 15px '+printUI:'italic 25px '+printSerif;
+  const label=day?tr('2026  /  论文批注日签','2026  /  Daybook'):'2026';
+  c.fillText(label,504,55);
+  const end=488-c.measureText(label).width;
+  const markX=(start+end)/2;
+  line(c,[start,47],[markX-20,47],'#ad6a5594',.85);
+  line(c,[markX+20,47],[end,47],'#ad6a5594',.85);
+  c.globalAlpha=1;
+  const scale=mix(1,.135,t);
+  c.translate(mix(274,markX,t),mix(129,46,t));
+  c.scale(scale,scale);c.translate(-274,-129);
+  c.fillStyle=markInk;c.fill(questionPath);
+  c.restore();
+}
+
+// Close the year with the actual 31 keystrokes and their one empty cell.
+function closingLine(c){
+  const row=bookmarks.last.cells,pitch=14;
+  c.textAlign='center';c.font='bold 20px '+printSerif;
+  for(let i=0;i<row.length;i++){
+    const x=59+i*pitch;
+    if(row[i]==='?'){c.fillStyle=inks.red;c.fillText('?',x,781)}
+    else dot(c,x,776,1.55,'#4e463e');
+  }
+  c.strokeStyle=inks.red;c.lineWidth=1.15;
+  c.strokeRect(59+row.length*pitch-5,767,10,17);
+}
+function printLetter(c,rows,count,t=1){
+  const year=source&&!article&&mode!=='draft',front=mode==='intro';
+  const lead=224-carriagePos.top-(carriagePos.row-pageIndex*perSheet)*lineStep;
+  const step=year?(english?31.8:33.5):30.5;
+  c.save();
+  if(!front)c.translate(0,(lead-152)*(1-t));
+  letterhead(c,false,front?t:1);
+  c.restore();
+  let y=year?113:103;
+  for(const [i,row] of rows.entries()){
+    // Follow each baseline from the moving carriage to its place on the letter.
+    const origin=front?y+196:(lead+i*lineStep)*288/270;
+    const baseline=mix(origin,y,t);
+    if(row.length&&baseline>-20&&baseline<830){
+      imprint(c,row,mix(68,year?52:61,t),baseline,mix(pitch,year?13.9:13.4,t));
+    }
+    y+=step*(year&&!row.length ? .59 : 1);
+  }
+  if(year){
+    if(front||cursor===letterChars.length)closingLine(c);
+  }else{
+    c.fillStyle='#776959';c.font='15px '+printMono;c.textAlign='center';
+    c.fillText(count>1?pad(pageIndex+1)+'  /  '+pad(count):'—  '+pad(pageIndex+1)+'  —',276,783);
+  }
+}
+
+// Daily print on the same stationery, in a 3:4 format.
 function printDay(c,d){
-  const black=inks.black,red=inks.red;
-  const serif='"Libertinus Serif","Baskerville","Times New Roman","Songti SC",serif',ui='"Poppins",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+  const {black,red}=inks;
   function text(t,x,y,font,color=black,align='left'){
     c.textAlign=align;c.fillStyle=color;c.font=font;c.fillText(t,x,y);
   }
-  function rule(y){line(c,[40,y],[512,y],'#2a282553',.8)}
-  paperBase(c,736);
-  const mono='bold 14px "Courier New",monospace';
-  text('M A R G I N A L I A',40,47,mono,red);
-  text(tr('2026   /   论文批注日签',"2026   /   Daybook"),512,47,'14px '+ui,red,'right');
-  line(c,[40,63],[512,63],red,1);
-  text(pad(d.m),35,178,'125px '+serif);
-  dot(c,170,169,8.2,red);
-  text(pad(d.day),188,178,'125px '+serif);
-  text(tr('星期'+d.week[1],d.week),512,136,'24px '+serif,black,'right');
-  text(pad(d.index)+'  /  '+d.total,512,172,'17px "Courier New",monospace',red,'right');
-  rule(205);
-  // Keep numbers and their punctuation on one line.
-  c.font='500 24px '+serif;
-  const rows=[''];
-  for(const word of observations[d.date][+english].match(/[A-Za-z]+|[0-9]+(?:[,.][0-9]+)*%?|./gu)){
-    const i=rows.length-1;
-    if(!/^[，。？、！]$/.test(word)&&c.measureText(rows[i]+word).width>461)rows.push(word.trimStart());
-    else rows[i]+=word;
+  letterhead(c,true);
+  text(pad(d.m),41,192,'128px '+printSerif);
+  dot(c,177,183,7.3,red);
+  text(pad(d.day),195,192,'128px '+printSerif);
+  text(tr('星期'+d.week[1],d.week),504,149,'24px '+printSerif,black,'right');
+  text(pad(d.index)+'  /  '+d.total,504,191,'bold 17px '+printMono,red,'right');
+  const note=observations[d.date][+english];
+  const words=english?note.match(/\S+\s*/g):note.match(/(?:\d+(?:[.,:]\d+)*%?|.)[，。？！、]*\s*/gu);
+  c.font='500 25px '+printSerif;
+  function wrap(width){
+    const rows=[''];
+    for(const word of words){
+      const i=rows.length-1;
+      if(c.measureText(rows[i]+word).width>width)rows.push(word.trimStart());
+      else rows[i]+=word;
+    }
+    return rows;
   }
-  rows.forEach((row,i)=>text(row,40,293+(i-(rows.length-1)/2)*38,'500 24px '+serif));
-  rule(365);
+  // Balance short entries without adding lines or stranding punctuation.
+  const full=wrap(456);
+  const compact=wrap(min(456,c.measureText(note).width/full.length+24));
+  const rows=compact.length===full.length?compact:full;
+  rows.forEach((row,i)=>text(row,48,305+(i-(rows.length-1)/2)*35,'500 25px '+printSerif));
+  line(c,[48,394],[504,394],'#30291f44',.9);
   const values=[fmt(d.n),fmt(d.chars),fmt(d.q),(d.mm/1000).toFixed(2)];
   tr(['批注 / 条','文字 / 字符','问号 / 个','高亮 / 米'],['Marks','Characters','Questions','Highlight (m)']).forEach((name,i)=>{
-    const x=[40,151,305,417][i];
-    text(name,x,396,'14px '+ui,'#55554c');
-    text(values[i],x,445,'42px '+serif,i?black:red);
+    const x=[48,150,289,400][i];
+    text(name,x,419,'14px '+printUI,'#5e574f');
+    text(values[i],x,463,'40px '+printSerif,i?black:red);
   });
-  rule(472);
-  text(tr('一天里的批注',"Marks by hour"),40,507,'16px '+ui);
-  text(d.peak,512,507,'15px '+ui,red,'right');
-  const peak=max(...d.hours),tick=472/24;
+  text(tr('一天里的批注','Marks by hour'),48,535,'16px '+printUI);
+  text(d.peak,504,535,'15px '+printUI,red,'right');
+  const peak=max(...d.hours),tick=456/24;
   for(let h=0;h<=24;h++){
-    const x=40+h*tick;
+    const x=48+h*tick;
     if(h%6===0){
-      line(c,[x,528],[x,619],'#29282231',.8);
-      text(pad(h),x,642,'14px "Courier New",monospace','#54544b',h===0?'left':h===24?'right':'center');
+      line(c,[x,557],[x,638],'#29282231',.8);
+      text(pad(h),x,660,'14px '+printMono,'#544f48',h===0?'left':h===24?'right':'center');
     }
     if(h===24)break;
-    const n=d.hours[h],height=n?90*n/peak:1;
+    const n=d.hours[h],height=n?80*n/peak:1;
     c.fillStyle=n===peak?red:n?black:'#aaa99f';
-    c.fillRect(x+2,619-height,tick-4,height);
+    c.fillRect(x+2,638-height,tick-4,height);
   }
-  rule(669);
-  text(tr(d.files+' 份文件，'+d.pages+' 页有批注',countOf(d.files,'file')+', '+countOf(d.pages,'page')),40,702,'15px '+ui);
-  text(tr('晚八点起 '+sum(d.hours.slice(20))+' 条',sum(d.hours.slice(20))+' after 8 pm'),512,702,'15px '+ui,red,'right');
+  text(tr(d.files+' 份文件，'+d.pages+' 页有批注',countOf(d.files,'file')+', '+countOf(d.pages,'page')),48,703,'15px '+printUI);
+  text(tr('晚八点起 '+sum(d.hours.slice(20))+' 条',sum(d.hours.slice(20))+' after 8 pm'),504,703,'15px '+printUI,red,'right');
+}
+// Keep a full-resolution plate for export. Resample it to the screen so
+// single horizontal strokes survive even on the smallest displays.
+const snapshot=$('#snapshot'),printRaster=surface(1);
+function displayPrint(){
+  if(!printed.open)return;
+  const width=round(snapshot.getBoundingClientRect().width*min(3,devicePixelRatio||1));
+  snapshot.width=width;snapshot.height=round(width*printRaster.height/printRaster.width);
+  const c=snapshot.getContext('2d');
+  c.imageSmoothingQuality='high';
+  c.drawImage(printRaster,0,0,snapshot.width,snapshot.height);
 }
 function drawPrint(){
-  const canvas=$('#snapshot'),s=3;
+  const canvas=printRaster,s=3;
   const journal=article?.journal;
   canvas.width=552*s;canvas.height=(journal?736:817)*s;
   const c=canvas.getContext('2d');
   c.scale(s,s);
+  paperBase(c,canvas.height/s);
+  const visible=printLines.slice(pageIndex*perSheet,(pageIndex+1)*perSheet);
   const count=journal?1:Math.ceil(printLines.length/perSheet);
   if(journal){
     printDay(c,journal);
-    canvas.ariaLabel=article.date+tr('，'+journal.n+' 条批注。',', '+countOf(journal.n,'mark')+'. ')+observations[journal.date][+english];
+    snapshot.ariaLabel=article.date+tr('，'+journal.n+' 条批注。',', '+countOf(journal.n,'mark')+'. ')+observations[journal.date][+english];
   }else{
-
-    paperBase(c,817);
-    masthead(c,45);
-    const visible=printLines.slice(pageIndex*perSheet,(pageIndex+1)*perSheet);
-    canvas.ariaLabel=mode==='draft'?tr('草稿，第 '+(pageIndex+1)+' 页','Draft, page '+(pageIndex+1)):
+    printLetter(c,visible,count);
+    snapshot.ariaLabel=mode==='draft'?tr('草稿，第 '+(pageIndex+1)+' 页','Draft, page '+(pageIndex+1)):
       visible.map(row=>row.map(a=>a.c).join('')).join('\n')||tr('空白信纸','Blank sheet');
-    visible.forEach((vals,i)=>imprint(c,vals,68,101+i*30,13));
-    c.fillStyle='#874937';c.font='14px "Courier New", monospace';c.textAlign='center';
-    c.fillText('—  '+pad(pageIndex+1)+'  —',276,777);
   }
   $('#sheetNo').textContent=(pageIndex+1)+' / '+count;
   for(const node of [$('#sheetNo'),$('#sheetPrev'),$('#sheetNext')])node.hidden=count<2;
-  $('#sheetPrev').disabled=pageIndex===0;
-  $('#sheetNext').disabled=pageIndex+1===count;
-  $('#printPreview').scrollTop=0;
+  const prev=$('#sheetPrev'),next=$('#sheetNext'),active=document.activeElement;
+  prev.disabled=pageIndex===0;
+  next.disabled=pageIndex+1===count;
+  if(active===prev&&prev.disabled)next.focus({preventScroll:true});
+  if(active===next&&next.disabled)prev.focus({preventScroll:true});
+  displayPrint();
+  return visible;
 }
-// The roller holds the bottom edge until the sheet clears it. The hand can let go at any point.
-const peel=$('#peel'),snapshot=$('#snapshot'),loose=surface(1),leaveRoll=.42;
+
+// Keep a single leading edge from the platen to the reading position.
+const peel=$('#peel'),preview=$('#printPreview'),loose=surface(1);
+const leaveRoll=.32;
 loose.id='paperFlight';loose.setAttribute('aria-hidden','true');
 let slip=null,hand=null,paperFrame=0,suppressTap=false;
-function flightContext(){
-  const ratio=min(devicePixelRatio||1,1.6,2200/max(innerWidth,innerHeight));
+function prepareFlight(){
+  const src=stock.getBoundingClientRect(),slit=$('#platen').getBoundingClientRect().top;
+  const lift=clamp(min(src.width*.36,src.top*.57),40,116);
+  Object.assign(slip,{src,slit,lift,dx:0,dy:0});
+  if(printed.open)slip.dest=snapshot.getBoundingClientRect();
+  if(reduce.matches)return;
+  const ratio=min(devicePixelRatio||1,2,2600/max(innerWidth,innerHeight));
   loose.width=round(innerWidth*ratio);loose.height=round(innerHeight*ratio);
-  const ctx=loose.getContext('2d');
-  ctx.scale(ratio,ratio);
-  return ctx;
+  slip.ctx=loose.getContext('2d');
+  slip.ctx.scale(ratio,ratio);
+  press.classList.add('emptySlot');
+  if(printed.open){
+    printed.classList.add('moving');printed.append(loose);
+  }else document.body.append(loose);
 }
 function startPull(){
   const playing=running;
@@ -942,151 +1020,139 @@ function startPull(){
   printed.classList.toggle('slip',!!article?.journal);
   $('#fullTitle').textContent=article?.journal?tr('批注日签','Day slip'):mode==='draft'?tr('草稿','Draft'):
     article?article.short?tr('批注原话','Original phrase'):tr('批注 · ','Note · ')+article.date:tr('全年回顾','The year in review');
-  drawPrint();
-  const src=stock.getBoundingClientRect(),slit=$('#platen').getBoundingClientRect().top;
-  const lift=clamp(min(src.width*.34,src.top*.68),42,145);
-  const face=surface(1104,1300),ink=face.getContext('2d');
-  ink.scale(2,2);paperBase(ink,650);
-  ink.drawImage(impression,0,0,552,288);
-  if(mode==='intro'){
-    ink.fillStyle='#ed4c2f';
-    ink.fill(new Path2D($('.question path').getAttribute('d')));
-    dot(ink,274,208,18,ink.fillStyle);
-  }
-  const flap=parseFloat(getComputedStyle(peel,'::before').width);
-  slip={ctx:flightContext(),src,slit,lift,face,flap,playing,page:pageIndex,dx:0,side:1,p:0,goal:0,dest:null};
-  document.body.append(loose);
-  press.classList.add('emptySlot');
+  const rows=drawPrint();
+  const face=surface(1104,printRaster.height*2/3),c=face.getContext('2d');
+  c.scale(2,2);
+  paperBase(c,face.height/2);
+  const grain=c.createPattern(face,'no-repeat');
+  slip={face,grain,rows,playing,page:pageIndex,side:1,p:0,goal:0,dest:null};
+  prepareFlight();
 }
+
+// As the stock feeds, the question becomes the printer's mark. The next
+// lines are already on the sheet when they emerge above the roller.
+function feedingPage(p){
+  const t=travel(p/.54);
+  if(t===1)return printRaster;
+  const {face,grain,rows}=slip,c=face.getContext('2d');
+  c.save();c.resetTransform();c.fillStyle=grain;c.fillRect(0,0,face.width,face.height);c.restore();
+  if(!article?.journal&&pageIndex===slip.page){
+    printLetter(c,rows,Math.ceil(printLines.length/perSheet),t);
+  }else{
+    c.drawImage(impression,0,0,552,288);
+    c.globalAlpha=t;
+    c.drawImage(printRaster,0,0,552,face.height/2);
+    c.globalAlpha=1;
+  }
+  return face;
+}
+
 function paperPose(p){
-  const s=slip,{ctx:c,src,slit,lift,flap,face}=s;
-  const dest=s.dest||src;
-  const feed=clamp(p/leaveRoll,0,1),fly=clamp((p-leaveRoll)/(1-leaveRoll),0,1);
-  const flat=travel(fly),flex=sin(Math.PI*feed/2)*(1-flat),arc=sin(Math.PI*fly);
-  const width=mix(src.width,dest.width,flat);
-  const twist=s.side*(flex*.13+arc*.095);
-  const headroom=width*.5*abs(sin(-twist+s.side*arc*(.11-.18*fly)));
-  const top=max(min(src.top,8)+headroom,mix(src.top-lift*feed,dest.top,flat)-arc*min(24,src.top*.09));
-  const bottom=mix(slit,dest.bottom,flat)-arc*width*.28*(1-flat);
-  const middle=mix(src.left+src.width/2,dest.left+dest.width/2,flat);
-  const bend=width*(.043*flex+.04*arc);
-  const shade=travel((p-.4)/.53);
-  const reach=1-travel((p-.28)/.34);
+  const s=slip,{ctx:c,src,slit,lift}=s,dest=s.dest||src;
   s.p=p;
-  c.clearRect(0,0,innerWidth,innerHeight);
-  if(printed.open)printed.style.setProperty('--veil',String(.68*shade));
+  const feed=min(1,p/leaveRoll),fly=travel((p-leaveRoll)/.63);
+  const float=sin(Math.PI*fly),held=feed*(1-fly);
+  const lip=sin(Math.PI*clamp((p-leaveRoll)/.38,0,1));
+  const drop=clamp(s.dy/130,0,1);
+  const width=mix(src.width,dest.width,fly)*(1-.04*drop);
+  const height=printRaster.height/3;
+  const px=mix(src.left+src.width/2,dest.left+dest.width/2,fly)-width*.045*float;
+  const rise=src.top-lift*feed;
+  const top=mix(rise,dest.top,fly)+s.dy-lip*min(14,src.width*.04);
+  const bottom=mix(slit,dest.top+dest.height*(1-.04*drop),travel((p-.39)/.56))+s.dy-lip*min(34,src.width*.12);
+  const extent=mix((slit-rise)*552/src.width,height,travel((p-leaveRoll)/.29));
+  const curl=clamp(1-(bottom-top)*552/(width*extent),0,.62);
+  if(printed.open){
+    printed.style.setProperty('--veil',travel((p-.09)/.7)*(1-.24*drop));
+    printed.style.setProperty('--actions',travel((p-.76)/.21)*(1-travel(drop/.58)));
+  }
   setFeed(carriagePos.top,0,carriagePos.row+2*feed);
-  // Cross-sections with independent tilt and apparent width. The upper edge leads the lower one.
-  const bands=64,edges=[];
-  for(let i=0;i<=bands;i++){
-    const v=i/bands,free=1-v,curve=sin(v*Math.PI);
-    const angle=-twist*free*free+s.side*arc*(.11-.18*fly);
-    const depth=bend*curve;
-    const hw=width*.5+depth*.44;
-    const x=middle+s.dx*flex*free+s.side*depth*.64-arc*width*.07;
-    const y=mix(top,bottom,v)-depth*.64;
-    const dx=hw*cos(angle),dy=hw*sin(angle);
-    edges.push({x,y,dx,dy});
+  c.clearRect(0,0,innerWidth,innerHeight);
+  // Cross sections contract towards the roller. Their tangents turn
+  // independently, so the held corner leads and the trailing edge follows.
+  const edges=[],n=clamp(round((bottom-top)/5),32,112);
+  for(let i=0;i<=n;i++){
+    const u=i/n,v=u+curl*u*(1-u),bow=sin(Math.PI*u);
+    const angle=-s.side*(.09*held*(1-u)+.052*float)+s.dx*.0009+s.side*s.dy*.00032;
+    const r=width*.5*(1+.038*bow*(held+float)-.13*curl*u*u);
+    const x=px+s.dx*(1-u*held)+width*bow*(s.side*.017*held+.012*float);
+    const y=mix(top,bottom,v);
+    edges.push({x,y,dx:r*cos(angle),dy:r*sin(angle)});
   }
-  const first=edges[0],corner=flap*reach;
-  const right=[first.x+first.dx,first.y+first.dy];
-  const foldA=[right[0]-corner,right[1]-corner*first.dy/first.dx];
-  const foldB=[right[0],right[1]+corner];
-  const shape=new Path2D();
-  edges.forEach(({x,y,dx,dy},i)=>i?shape.lineTo(x-dx,y-dy):shape.moveTo(x-dx,y-dy));
-  for(let i=bands;i>=0;i--){
-    const {x,y,dx,dy}=edges[i];
-    if(y+dy>=foldB[1])shape.lineTo(x+dx,y+dy);
+  const paper=new Path2D();
+  for(const a of edges)paper.lineTo(a.x-a.dx,a.y-a.dy);
+  for(let i=n;i>=0;i--){
+    const a=edges[i];paper.lineTo(a.x+a.dx,a.y+a.dy);
   }
-  shape.lineTo(...foldB);shape.lineTo(...foldA);shape.closePath();
+  paper.closePath();
   c.save();
-  if(!fly){c.beginPath();c.rect(0,0,innerWidth,slit);c.clip()}
-  c.shadowColor='rgba(31,23,12,'+(.13+.16*shade)+')';
-  c.shadowBlur=4+shade*36+arc*18;c.shadowOffsetY=3+shade*13+arc*18;
-  c.fillStyle='#faf8ef';c.fill(shape);
-  c.shadowColor='transparent';c.clip(shape);
-  // Align the current line with the corresponding line of the printed sheet as it unrolls.
-  const liveHeight=(slit-src.top+feed*lift)*552/src.width;
-  const baseline=101+(carriagePos.row%perSheet)*30;
-  const changesFace=mode==='intro'||article?.journal||s.page!==pageIndex;
-  const lineRatio=30/lineStep*270/288;
-  const offset=changesFace?0:baseline-(224-carriagePos.top)*30/lineStep;
-  const portion=travel(fly/.96);
-  const origin=mix(offset,0,portion);
-  const span=mix(liveHeight*lineRatio,snapshot.height/3,portion);
-  const printedInk=changesFace?travel((fly-.18)/.29):travel(fly/.24);
-  for(let i=0;i<bands;i++){
+  if(p<=leaveRoll){c.beginPath();c.rect(0,0,innerWidth,slit);c.clip()}
+  c.shadowColor='rgba(26,20,12,'+(.16+.19*fly)+')';
+  c.shadowBlur=6+fly*36+float*14;c.shadowOffsetY=3+fly*12+float*14;
+  c.fillStyle='#fbf9f2';c.fill(paper);c.shadowColor='transparent';c.clip(paper);
+  const image=feedingPage(p),unit=extent*image.width/552/n;
+  for(let i=0;i<n;i++){
     const a=edges[i],b=edges[i+1],dx=(a.dx+b.dx)/2,dy=(a.dy+b.dy)/2;
-    const bleed=(1+abs(b.dy-a.dy)*.6)/max(1,b.y-a.y);
+    const bleed=(.75+abs(b.dy-a.dy)*.55)/max(1,b.y-a.y);
     c.save();
     c.transform(2*dx,2*dy,b.x-a.x,b.y-a.y,a.x-dx,a.y-dy);
-    const strip=(img,y,h)=>c.drawImage(img,0,y+h*(i-bleed)/bands,img.width,h*(1+2*bleed)/bands,0,-bleed,1,1+2*bleed);
-    if(printedInk<1){
-      if(changesFace){
-        c.globalAlpha=1-travel(fly/.21);
-        if(c.globalAlpha>0)strip(face,0,liveHeight*2);
-      }else strip(face,(origin-offset)*2/lineRatio,span*2/lineRatio);
-    }
-    if(printedInk>0){
-      c.globalAlpha=printedInk;
-      strip(snapshot,origin*3,span*3);
-    }
+    c.drawImage(image,0,(i-bleed)*unit,image.width,(1+2*bleed)*unit,0,-bleed,1,1+2*bleed);
     c.restore();
   }
-  const roll=c.createLinearGradient(0,top,0,bottom);
-  roll.addColorStop(0,'rgba(116,79,40,'+flex*.12+')');
-  roll.addColorStop(.32,'rgba(255,255,255,'+flex*.3+')');
-  roll.addColorStop(.72,'rgba(128,97,54,'+arc*.15+')');
-  roll.addColorStop(.94,'rgba(89,62,22,'+flex*.02+')');
-  roll.addColorStop(1,'rgba(67,45,16,'+(.18*(1-flat))+')');
-  c.fillStyle=roll;c.fill(shape);
-  if(corner>.5){
-    const crease=c.createLinearGradient(right[0],right[1],foldA[0],foldB[1]);
-    crease.addColorStop(.45,'#cec3ab');crease.addColorStop(.85,'#fbf8ec');
-    c.shadowColor='#48341863';c.shadowBlur=corner*.19;c.shadowOffsetY=corner*.065;
-    c.beginPath();c.moveTo(...foldA);c.lineTo(...foldB);
-    c.quadraticCurveTo(foldA[0]+corner*.51,foldB[1]-.04*corner,foldA[0]-.025*corner,foldB[1]);
-    c.closePath();c.fillStyle=crease;c.fill();
-  }
+  const wash=c.createLinearGradient(0,top,0,bottom);
+  wash.addColorStop(0,'rgba(80,58,34,'+(.08*held)+')');
+  wash.addColorStop(.23,'rgba(255,255,246,'+(.17*float)+')');
+  wash.addColorStop(.6,'rgba(78,57,25,'+(.045*float)+')');
+  wash.addColorStop(.87,'rgba(255,252,233,'+(.26*curl)+')');
+  wash.addColorStop(1,'rgba(59,42,18,'+(.19*(1-fly)+.24*curl)+')');
+  c.fillStyle=wash;c.fill(paper);
   c.restore();
 }
 function finishPull(out){
   cancelAnimationFrame(paperFrame);paperFrame=0;
   loose.remove();loose.width=loose.height=1;
   printed.classList.remove('moving');
-  printed.style.removeProperty('--veil');
+  printed.style.removeProperty('--veil');printed.style.removeProperty('--actions');
   setFeed(carriagePos.top,0,carriagePos.row);
   if(out){
-    slip.p=1;printed.querySelector('.close').focus({preventScroll:true});
+    press.classList.add('emptySlot');slip.p=1;
+    printed.querySelector('.close').focus({preventScroll:true});
   }else{
     const resumeTyping=slip.playing&&!printed.open;
     slip=null;press.classList.remove('emptySlot');
     if(printed.open)printed.close();
+    snapshot.width=snapshot.height=printRaster.width=printRaster.height=1;printLines=[];
     if(resumeTyping&&!document.hidden&&mode==='letter'&&cursor<letterChars.length)startLetter();
   }
 }
-function moveSheet(out){
+function moveSheet(out,speed=0){
   cancelAnimationFrame(paperFrame);
-  const from=slip.p,to=Number(out);
+  const {p:from,dx,dy}=slip,to=Number(out),distance=abs(to-from);
   slip.goal=to;
-  if(out){
+  if(out&&!printed.open){
     printed.classList.add('moving');
-    printed.style.setProperty('--veil','0');
-    printed.append(loose);
-    printed.showModal();
+    printed.style.setProperty('--veil','0');printed.style.setProperty('--actions','0');
+    printed.append(loose);printed.showModal();displayPrint();
     slip.dest=snapshot.getBoundingClientRect();
   }
-  if(reduce.matches||from===to){finishPull(out);return}
-  const start=performance.now(),duration=(out?1120:820)*Math.sqrt(abs(to-from));
+  if(reduce.matches||(!distance&&!dy&&!dx)){finishPull(out);return}
+  const start=performance.now();
+  const duration=distance?(out?938:735)*pow(distance,.68)/(1+min(.32,speed*.28)):220;
+  const momentum=min(1.4,speed*1.9);
   let separated=from>=leaveRoll;
   const step=now=>{
-    const f=clamp((now-start)/duration,0,1);
-    const p=mix(from,to,travel(f));
+    const t=clamp((now-start)/duration,0,1);
+    // Keep the release velocity, then brake as the paper seats in the roller.
+    const progress=t+t*(1-t)*(momentum*(1-t)+(out?0:t));
+    const p=mix(from,to,progress);
     if((p>=leaveRoll)!==separated){
       separated=!separated;strikeSound(separated?'rustle':'tooth');
     }
+    slip.dx=dx*pow(1-t,3);
+    slip.dy=dy*(out?pow(1-t,3):1-travel((t-.08)/.61));
+    if(t>=1){finishPull(out);return}
     paperPose(p);
-    if(f<1)paperFrame=requestAnimationFrame(step);else finishPull(out);
+    paperFrame=requestAnimationFrame(step);
   };
   step(start);
 }
@@ -1096,69 +1162,104 @@ function takePage(){
 }
 function putBack(){
   if(!slip||!printed.open||slip.goal===0)return;
-  if(slip.p===1){
-    const dest=snapshot.getBoundingClientRect();
-    Object.assign(slip,{src:stock.getBoundingClientRect(),slit:$('#platen').getBoundingClientRect().top,ctx:flightContext(),dest});
-    printed.append(loose);printed.classList.add('moving');
-  }
+  hand=null;
+  if(!loose.isConnected)prepareFlight();
   strikeSound('rustle');moveSheet(false);
 }
 printed.oncancel=e=>{e.preventDefault();putBack()};
 $('#pull').onclick=peel.onclick=takePage;
-// Corner and paper share one gesture. An ordinary tap still draws a date or focuses the draft.
-stock.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0||composing||slip||grip)return;
+
+// A tap still chooses a day or focuses the draft. Drag up to take the
+// letter, or drag the open letter down to return it to the roller.
+function gripPaper(e){
+  const returning=e.currentTarget===preview;
+  if(!e.isPrimary||e.button!==0||composing||hand||grip||paperFrame)return;
+  if(returning ? slip?.p!==1 : slip)return;
+  const target=e.target.closest('button')||e.target;
+  if(!returning&&mode==='draft'&&target!==peel)return;
   suppressTap=false;
-  if(mode==='draft'&&e.target!==peel)return;
   e.preventDefault();e.stopPropagation();
-  hand={id:e.pointerId,x:e.clientX,y:e.clientY,source:e.target,tick:0};
-  e.target.setPointerCapture(e.pointerId);
+  hand={id:e.pointerId,x:e.clientX,y:e.clientY,source:target,returning,tick:0,amount:0,speed:0,time:e.timeStamp};
+  target.setPointerCapture(e.pointerId);
   readyAudio();
-},true);
-stock.onpointermove=e=>{
+}
+function dragPaper(e){
   if(hand?.id!==e.pointerId)return;
-  const dx=e.clientX-hand.x,dy=hand.y-e.clientY;
-  if(!slip&&Math.hypot(dx,dy)<5)return;
-  if(!slip){
-    suppressTap=true;startPull();
-    slip.side=clamp(2*(hand.x-slip.src.left)/slip.src.width-1,-1,1);
+  const dx=e.clientX-hand.x,dy=(e.clientY-hand.y)*(hand.returning?1:-1);
+  if(!hand.dragging){
+    if(Math.hypot(dx,dy)<5)return;
+    suppressTap=true;
+    if(dy<4||dy<abs(dx)*.6)return;
+    hand.dragging=true;
+    if(hand.returning)prepareFlight();else startPull();
+    const box=hand.returning?slip.dest:slip.src;
+    slip.side=clamp(2*(hand.x-box.left)/box.width-1,-1,1);
+    hand.range=hand.returning?clamp(box.height*.24,74,156):slip.lift;
   }
-  slip.dx=clamp(dx,-slip.src.width*.4,slip.src.width*.4);
-  const distance=max(0,dy+abs(dx)*.27);
-  const amount=clamp(distance/slip.lift,0,1);
-  const tick=Math.floor(amount*4);
-  if(tick>hand.tick)strikeSound('tooth');
-  hand.tick=tick;
-  paperPose(leaveRoll*amount);
-};
+  const amount=clamp(dy/hand.range,0,1),dt=max(1,e.timeStamp-hand.time);
+  hand.speed=mix(hand.speed,(amount-hand.amount)*hand.range/dt,.65);
+  hand.amount=amount;hand.time=e.timeStamp;
+  if(reduce.matches)return;
+  if(hand.returning){
+    slip.dx=clamp(dx*.45,-70,70);
+    slip.dy=hand.range*(1-Math.exp(-max(0,dy)/hand.range));
+    paperPose(1);
+  }else{
+    slip.dx=clamp(dx*.65,-slip.src.width*.33,slip.src.width*.33);
+    const tick=Math.floor(amount*4);
+    if(tick>hand.tick)strikeSound('tooth');
+    hand.tick=tick;
+    paperPose(leaveRoll*amount);
+  }
+}
 function releasePaper(e){
   if(hand?.id!==e.pointerId)return;
-  const target=hand.source;hand=null;
-  if(slip){
-    const take=e.type==='pointerup'&&slip.p>=leaveRoll*.53;
-    if(take)strikeSound('rustle');
-    moveSheet(take);
-  }else if(target===draft&&e.type==='pointerup')switchToDraft(true);
+  const last=hand;hand=null;
+  if(!last.dragging){
+    if(!suppressTap&&last.source===draft&&e.type==='pointerup')switchToDraft(true);
+    return;
+  }
+  const speed=e.timeStamp-last.time<85?last.speed:0;
+  const commit=e.type==='pointerup'&&last.amount>.24&&last.amount+speed*58/last.range>.53;
+  if(commit)strikeSound('rustle');
+  moveSheet(last.returning?!commit:commit,commit?max(0,speed):0);
 }
-stock.onpointerup=stock.onpointercancel=stock.onlostpointercapture=releasePaper;
+for(const area of [stock,preview]){
+  area.addEventListener('pointerdown',gripPaper,true);
+  area.onpointermove=dragPaper;
+  area.onpointerup=area.onpointercancel=area.onlostpointercapture=releasePaper;
+  area.addEventListener('click',e=>{
+    if(suppressTap&&e.detail){e.stopPropagation();e.preventDefault()}
+    suppressTap=false;
+  },true);
+}
 function cancelPull(){
-  if(hand)releasePaper({pointerId:hand.id,type:'pointercancel'});
+  if(!hand)return;
+  suppressTap=true;
+  releasePaper({pointerId:hand.id,type:'pointercancel'});
 }
 addEventListener('blur',cancelPull);
-stock.addEventListener('click',e=>{
-  if(suppressTap&&e.detail){e.stopPropagation();e.preventDefault()}
-  suppressTap=false;
-},true);
-addEventListener('resize',()=>{
+function settleSheet(){
+  if(hand)suppressTap=true;
   hand=null;
-  if(slip&&loose.isConnected)finishPull(!!slip.goal);
-});
+  if(slip&&(loose.isConnected||!printed.open))finishPull(!!slip.goal);
+  displayPrint();
+}
+addEventListener('resize',settleSheet);
+reduce.addEventListener('change',settleSheet);
+printed.onkeydown=e=>{
+  if(paperFrame||hand||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    $(e.key==='ArrowRight'?'#sheetNext':'#sheetPrev').click();
+  }
+};
 
 $('#sheetNext').onclick=()=>{pageIndex++;drawPrint()};
 $('#sheetPrev').onclick=()=>{pageIndex--;drawPrint()};
 $('#save').onclick=()=>{
   const a=document.createElement('a');
-  a.href=$('#snapshot').toDataURL('image/png');
+  a.href=printRaster.toDataURL('image/png');
   a.download='Marginalia-2026-'+(article?.journal?.date||pad(pageIndex+1))+'.png';
   a.click();
 };

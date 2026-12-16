@@ -99,18 +99,21 @@ nav: false
           <svg class="parts runner" viewBox="0 0 1000 900" aria-hidden="true"><path d="M146 344H854" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
           <div class="carriage">
             <div class="paperSlot"><div class="stock">
-              <canvas id="sheet" aria-hidden="true"></canvas>
-              <svg class="question" aria-hidden="true" viewBox="0 0 552 288">
-                <path d="M216 99 C216 60 244 37 277 37 C313 37 336 58 336 89 C336 117 318 131 302 144 Q288 155 288 172 H260 C260 146 268 136 287 120 C300 109 305 102 305 90 C305 74 294 64 277 64 C259 64 246 77 246 99Z"/>
-                <circle cx="274" cy="208" r="18"/>
-              </svg>
+              <div class="paperFace" aria-hidden="true">
+                <canvas id="sheet"></canvas>
+                <svg class="question" viewBox="0 0 552 288">
+                  <path d="M266 170C265 144 270 133 287 112C298 98 303 90 303 77C303 57 292 46 274 46C259 46 247 52 241 62C252 62 259 69 259 79C259 89 251 97 241 97C228 97 221 88 221 76C221 53 245 33 278 33C313 33 335 50 335 77C335 98 321 111 303 124C287 136 280 146 279 170ZM291 207A18 18 0 1 1 255 207A18 18 0 1 1 291 207Z"/>
+                </svg>
+              </div>
               <textarea data-en-label="Type in Chinese or English. Enter starts a line. Backspace corrects a character." id="draft" aria-describedby="inputHelp" rows="5" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="试打纸，可输入中英文。按回车换行，退格修正" enterkeyhint="enter"></textarea>
   {% if issue %}
               <button data-en-label="Pick a day and type its diary entry" id="drawDay" aria-label="抽一天，打出一张批注日签"><span data-en="Pick a day">抽一天</span></button>
   {% endif %}
               <span data-en="Your draft stays on this page. Take the sheet out to see the full text." id="inputHelp" class="sr">只保存在当前页面，可取下纸页查看全文。</span>
               <div id="composition" hidden></div>
-              <button id="peel" aria-label="捏住纸角向上抽，或点一下取纸" data-en-label="Pull the corner up or tap to take the sheet" aria-haspopup="dialog"></button>
+              <button id="peel" aria-label="捏住纸角向上抽，或点一下取纸" data-en-label="Pull the corner up or tap to take the sheet" aria-haspopup="dialog">
+                <svg aria-hidden="true"><use href="#right"/></svg>
+              </button>
             </div></div>
             <svg class="parts" viewBox="0 0 1000 900" aria-hidden="true">
               <g fill="currentColor">
@@ -676,7 +679,7 @@ nav: false
     <p data-en="Choose “Type the year” to hear the story one keystroke at a time. To read it right away, tap the top right corner of the sheet.">点“敲出这一年”，打字机会把全年的回顾逐字打在一张纸上。想直接读，点封面上那张纸的右上角。</p>
     {% endif %}
     <h3 data-en="Pull out the sheet">把纸抽出来</h3>
-    <p data-en="Pull the top right corner up. Let go early and the sheet slides back into the roller. You can also tap the corner or the button. Choose “Put back” or press Esc when you’re done.">捏住右上角，往上抽。轻轻拉一点就松手，纸会滑回滚筒。也可以点纸角或取纸按钮。看完点“放回去”，按 Esc 也行。</p>
+    <p data-en="Tap the corner or pull it up. Let go early and the sheet slips back into the roller. To return the sheet, drag it down, choose “Put back” or press Esc.">点一下纸角，或捏住它往上抽。轻轻拉一点就松手，纸会滑回滚筒。读完往下拖，或点“放回去”，按 Esc 也行。</p>
     {% if issue %}
     <p data-en="Pulling out the sheet pauses the typewriter. Put it back and choose “Resume” to carry on. You can save each sheet as an image.">打到一半取纸，机器会停下来。放回去后，点“接着打”就能继续。想留个纪念，可以把手里这页存成图片。</p>
     {% endif %}
@@ -693,11 +696,11 @@ nav: false
 
     <div id="printPreview"><canvas data-en-label="Typed sheet" id="snapshot" role="img" aria-label="已打出的纸页"></canvas></div>
     <div class="printNav">
-      <button class="close" data-en="Put back" autofocus><svg aria-hidden="true"><use href="#right"/></svg>放回去</button>
+      <button class="close" data-en="Put back" aria-keyshortcuts="Escape" autofocus><svg aria-hidden="true"><use href="#right"/></svg>放回去</button>
       <button data-en-label="Previous sheet" class="icon back" id="sheetPrev" aria-label="上一张"><svg aria-hidden="true"><use href="#right"/></svg></button>
       <output id="sheetNo"></output>
       <button data-en-label="Next sheet" class="icon" id="sheetNext" aria-label="下一张"><svg aria-hidden="true"><use href="#right"/></svg></button>
-      <button data-en="Save PNG" id="save" class="primary">保存这页</button>
+      <button data-en="Save PNG" id="save">保存这页<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </dialog>
   <dialog class="textDialog" id="confirmPaper" aria-labelledby="newTitle">

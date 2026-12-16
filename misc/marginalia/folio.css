@@ -401,9 +401,7 @@ body.fixed-top-nav { padding-top: var(--site-top); }
 .press .cap:is(:hover,.downKey,.enter,[aria-pressed=true]) { --key-edge: #9e281a; }
 .press .cap.downKey,.press .cap:active { box-shadow: 0 .08cqw var(--key-edge); }
 .press .cap span { font-weight: 600; }
-#type .paperSlot { filter: drop-shadow(0 3px 9px #38290210); }
-
-#type .stock:has(#draft:focus-visible)::after { border: 2px solid var(--verm); }
+#type .stock:has(#draft:focus-visible) .paperFace::after { border: 2px solid var(--verm); }
 #type:not(.inUse) #pitchScale { opacity: .78; }
 #type:not(.inUse) .groove { opacity: .6; }
 #folio #draft:focus-visible { outline: none; }
@@ -807,38 +805,93 @@ dialog .close{position:absolute;right:15px;top:15px;border-radius:50%;z-index:1}
 .textDialog h3{font:500 17px var(--ui);color:var(--brick);margin:24px 0 10px}
 .textDialog p{font-size:15px;color:var(--soft)}
 .textDialog .actions{margin-top:22px;justify-content:end}
-#printed{
-  --shape:.6756;width:min(590px,92vw,max(270px,calc((100dvh - 106px)*var(--shape))));
-  max-width:94vw;max-height:none;padding:0;border:0;border-radius:0;overflow:visible;
-  background:none;box-shadow:none;animation:none;
+
+/* The unfolded letter. Keep the actions on the desk and out of the print. */
+#printed {
+  --shape: .67564;
+  --veil: 1;
+  width: min(580px, 93vw, (100dvh - 110px) * var(--shape));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  animation: none;
 }
-#printed.slip{--shape:.75}
-#printed:focus{outline:0}
-#printed::backdrop{background:rgb(33 32 27 / var(--veil,.68));backdrop-filter:blur(3px);transition:backdrop-filter .22s}
-#printed.moving::backdrop{backdrop-filter:none}
-#printPreview{max-height:calc(100dvh - 94px);overflow:auto;box-shadow:0 2px 3px #2319012b,0 12px 40px #16140040,0 40px 85px #16140028}
-#snapshot{width:100%;height:auto;display:block}
-.printNav{display:flex;align-items:center;gap:8px;justify-content:center;margin:15px auto 0;color:#fffefb;font-size:14px}
-.printNav .close{position:static;display:flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap;font-size:inherit;border-radius:3px}
-#folio .printNav .close:hover{color:#ffdbcf}
-.printNav .close svg{width:16px;rotate:-90deg}
-.printNav .icon{width:44px}
-.printNav :focus-visible{outline-color:#fffefb;outline-offset:2px}
-#save{margin-left:auto;background:#fffefb;color:#1c1d1e;min-height:44px;font-size:14px;padding-inline:18px;letter-spacing:0}
-#sheetNo{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-#printed.moving #printPreview,#printed.moving .printNav{visibility:hidden}
-#paperFlight{position:fixed;inset:0;width:100vw;height:100dvh;z-index:1040;pointer-events:none}
-@media(max-width:550px){.textDialog{padding:32px 23px}.printNav{gap:1px;font-size:13px}.printNav .close{gap:3px}#save{padding-inline:13px;font-size:13px}}
-@media(max-width:355px),(max-height:505px){.printNav .close svg{display:none}.printNav .icon{width:37px}#save{padding-inline:11px}}
-@media(min-width:500px) and (max-height:505px){
- #printed[open]{display:flex;align-items:center;gap:24px;width:fit-content}
- #printPreview{width:calc((100dvh - 24px)*var(--shape));max-height:none}
- .printNav{display:grid;grid-template-columns:auto auto auto;gap:8px;margin:0;text-align:center}
- .printNav .close,#save{grid-column:1/-1;justify-content:center;margin:0}
+#printed.slip { --shape: .75; }
+#printed:focus { outline: 0; }
+#printed::backdrop {
+  background: rgb(23 23 22 / calc(var(--veil) * .68));
+  backdrop-filter: blur(calc(var(--veil) * 6px));
 }
-#save:hover,#save:focus-visible{background:#ffdbcf}
-#printed .printNav .icon{color:#fffefb}
-#printed #sheetNo{color:inherit;text-align:center}
+#snapshot { display: block; width: 100%; aspect-ratio: var(--shape); }
+#printPreview {
+  position: relative;
+  box-shadow: 0 1px 2px #100d0961, 0 6px 14px #150e0433, 0 24px 64px #140d053d;
+  touch-action: pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#printPreview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #fff7;
+  border-bottom-color: #402e161c;
+}
+.printNav {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  color: #fffefb;
+  opacity: var(--actions, 1);
+  font-size: .875rem;
+}
+#printed .printNav :is(.close,#save) {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 0;
+  min-height: 44px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+#printed .close { justify-self: start; }
+#save { grid-column: 5; justify-self: end; }
+.printNav :is(.close,#save) svg { width: 18px; height: 18px; transition: translate .25s var(--ease); }
+.printNav .close svg { rotate: 90deg; }
+#printed .printNav button:enabled:hover { color: #ffb7a8; }
+.printNav :is(.close,#save):hover svg { translate: 0 2px; }
+#printed .printNav :focus-visible { outline-color: #fffefa; outline-offset: 2px; }
+#sheetNo { color: inherit; text-align: center; white-space: nowrap; font: 14px var(--ui); font-variant-numeric: tabular-nums; }
+#printed.moving #printPreview { opacity: 0; cursor: grabbing; }
+#printed.moving .printNav { pointer-events: none; }
+#paperFlight { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 1040; pointer-events: none; }
+@media (max-width:550px) {
+  .textDialog { padding: 32px 23px; }
+  .printNav { gap: 0; font-size: .81rem; margin-top: 9px; }
+  #printed .printNav :is(.close,#save) { gap: 4px; }
+  #sheetNo { font-size: .75rem; }
+  .printNav .icon { width: 38px; }
+}
+@media (max-width:365px), (max-width:499px) and (max-height:540px) {
+  .printNav:has(#sheetNo:not([hidden])) :is(.close,#save) svg { display: none; }
+}
+@media (min-width:500px) and (max-height:505px) {
+  #printed[open] { display: flex; align-items: center; gap: 24px; width: fit-content; }
+  #printPreview { width: min(100vw - 196px, (100dvh - 40px) * var(--shape)); }
+  .printNav { grid-template-columns: auto auto auto; gap: 4px; margin: 0; }
+  #printed .printNav :is(.close,#save) { grid-column: 1/-1; justify-self: center; }
+}
 
 /* Anonymised typescript */
 .proofLayout{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
@@ -895,43 +948,80 @@ dialog .close{position:absolute;right:15px;top:15px;border-radius:50%;z-index:1}
 #switchInk[aria-pressed=true] i{background:var(--verm)}
 .carriage,.parts,#keys,.stock canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .carriage{transform:translateX(0)}
-.paperSlot{position:absolute;left:22.4%;width:55.2%;top:1.2%;height:32%;overflow:clip;filter:drop-shadow(1px 2px 2px #40351a1c) drop-shadow(0 7px 10px #40351a0b)}
-.stock{
-  --flap:clamp(23px,7.7cqw,56px);position:absolute;inset:0;overflow:hidden;background:var(--leaf);
-  pointer-events:auto;clip-path:polygon(0 0,calc(100% - var(--flap)) 0,100% var(--flap),100% 100%,0 100%);
-  transition:clip-path .24s var(--ease);
+
+.paperSlot { position: absolute; left: 22.4%; width: 55.2%; top: 1.2%; height: 32%; clip-path: inset(-18% -12% 0); }
+.stock {
+  --curl: clamp(26px, 8cqw, 44px);
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  filter: drop-shadow(0 1px 1px #3624082b) drop-shadow(1px 5px 8px #3929171a);
+  transition: translate .28s var(--ease), filter .28s var(--ease);
 }
-.stock::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#44341e0c,transparent 1%,transparent 99%,#44341e0c),
-    linear-gradient(0deg,#493a2329,transparent 14%,transparent 99%,#fff9);
+.paperFace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--leaf);
+  border-radius: 1px 5% 0 0 / 1px 2% 0 0;
 }
-.inUse .stock{--flap:clamp(13px,3.8cqw,28px)}
-.emptySlot .stock{opacity:0}
-#peel{
-  position:absolute;top:0;right:0;width:max(46px,calc(var(--flap) + 18px));height:max(44px,calc(var(--flap) + 14px));
-  z-index:2;cursor:grab;touch-action:none;transition:none;
+.paperFace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 1px #fff9, inset 0 0 0 1px #6d55321c;
+  background: linear-gradient(0deg,#4e391e38,transparent 16%), linear-gradient(100deg,#ba925408,transparent 32%,#ffffff16 65%,#a8874308);
 }
-#peel::before{
-  content:"";position:absolute;top:0;right:0;width:var(--flap);height:var(--flap);border-bottom-left-radius:7%;
-  background:linear-gradient(138deg,#e1daca 43%,#c3baa8 52%,#e8e2d1 70%,#f6f3e7);
-  box-shadow:-1px 1px 1px #37250835,-4px 6px 7px #382b1018;
-  transition:width .24s var(--ease),height .24s var(--ease),box-shadow .24s;
+.inUse .stock { --curl: clamp(20px, 5cqw, 29px); }
+.emptySlot .stock { opacity: 0; }
+#peel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: max(44px, calc(var(--curl) + 12px));
+  height: max(44px, calc(var(--curl) + 12px));
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
 }
-#peel:focus-visible{outline-offset:-3px}
-#peel:active,.emptySlot,.emptySlot #peel{cursor:grabbing}
-#type:not(.inUse) #peel:is(:hover,:focus-visible)::after{
-  content:"取下这页";position:absolute;top:10%;right:100%;font-size:clamp(11px,2cqw,14px);
-  color:var(--brick);white-space:nowrap;pointer-events:none;
+#peel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 125%;
+  height: 105%;
+  border-top-right-radius: 22% 6%;
+  background: radial-gradient(ellipse at top right,#fffef6 5%,#e9dfca88 41%,#fbf7e900 70%);
+  opacity: .68;
 }
-@media(hover:hover) and (pointer:fine){
- .stock:has(#peel:hover){--flap:clamp(24px,9cqw,62px)}
- .inUse .stock:has(#peel:hover){--flap:clamp(19px,6cqw,45px)}
- #peel:hover::before{box-shadow:-1px 2px 1px #37250829,-6px 7px 11px #382b1038}
+#peel svg {
+  position: absolute;
+  width: calc(.52 * var(--curl));
+  height: calc(.52 * var(--curl));
+  top: calc(.34 * var(--curl));
+  right: calc(.34 * var(--curl));
+  rotate: -90deg;
+  color: var(--brick);
+  opacity: .68;
+  transition: opacity .18s, translate .24s var(--ease);
 }
-#type:not(.typing) .stock,#type:not(.typing) #draft,#drawDay{touch-action:none}
-#type:not(.typing) #draft{cursor:grab}
-#type:not(.inUse) #peel:lang(en):is(:hover,:focus-visible)::after{content:"Take sheet"}
+.inUse #peel:not(:hover,:focus-visible) svg { opacity: .3; }
+#folio #peel:focus-visible { outline-offset: -2px; }
+#peel:active,.emptySlot,.emptySlot #peel { cursor: grabbing; }
+@media (hover:hover) and (pointer:fine) {
+  #peel:hover svg { opacity: 1; translate: 0 -3px; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .press:not(.emptySlot) .stock:has(#peel:hover) {
+    translate: 0 -3px;
+    filter: drop-shadow(0 1px 1px #36240829) drop-shadow(2px 7px 9px #39291729);
+  }
+}
+#peel:focus-visible svg { opacity: 1; }
+#type:not(.typing) .stock,#type:not(.typing) #draft,#drawDay { touch-action: none; }
+#type:not(.typing) #draft { cursor: grab; }
 
 #draft{position:absolute;inset:0;padding:0;margin:0;width:100%;height:100%;opacity:.01;border:0;resize:none;cursor:text;font-size:16px;overflow:hidden;background:transparent;color:transparent;caret-color:transparent}
 #draft::selection{background:transparent}
@@ -958,17 +1048,14 @@ dialog .close{position:absolute;right:15px;top:15px;border-radius:50%;z-index:1}
 .sheets:before{inset:12px -12px -12px 12px}
 .sheets:after{inset:6px -6px -6px 6px}
 .textDialog h3{color:var(--brick)}
-#save{min-height:45px}
 @media(max-width:700px){  .textDialog,#info{padding:32px 24px}
   #info h2,.textDialog h2{font-size:25px}
   dialog .close{right:6px;top:7px}
 }
 @media(hover:hover){#keys:hover .cap span{opacity:1}.cap:not(:active):not(.downKey):hover{scale:1.09}}
-.question{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;fill:var(--verm)}
+.question{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;fill:#ce3722}
 .question path{transition:opacity .18s,translate .26s var(--ease)}
-.question circle{transition:translate .37s var(--ease),opacity .24s}
 .inUse .question path{opacity:0;translate:0 -6cqw}
-.inUse .question circle{opacity:0;translate:0 9cqw}
 #drawDay{position:absolute;inset:8% 36% 15%;display:grid;align-items:center}
 #drawDay span{position:absolute;left:100%;white-space:nowrap;color:var(--brick);font-size:clamp(11px,2.1cqw,16px);letter-spacing:.08em;opacity:0;transform:translateX(-.5em);transition:opacity .22s,transform .33s var(--ease)}
 /* Keep the date label clear of the folded corner's touch target. */
@@ -979,7 +1066,7 @@ dialog .close{position:absolute;right:15px;top:15px;border-radius:50%;z-index:1}
 #drawDay:is(:hover,:focus-visible) span{opacity:1;transform:none}
 .stock:has(#drawDay:is(:hover,:focus-visible)) .question path{translate:0 -.65cqw}
 .inUse #drawDay{display:none}
-@media(hover:none){#drawDay span{opacity:1;transform:none}#type:not(.inUse) #peel:hover::after{display:none}}
+@media(hover:none){#drawDay span{opacity:1;transform:none}}
 #type .paperline:has(#switchInk[hidden]) #pull{color:var(--brick)}
 
 #auto span{min-width:0}
@@ -1716,7 +1803,6 @@ dialog .close{position:absolute;right:15px;top:15px;border-radius:50%;z-index:1}
 }
 
 .solo:not(.inUse) #peel{display:none}
-.solo:not(.inUse) .stock{clip-path:none}
 .solo #write svg{rotate:-45deg}
 @media(prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
