@@ -1,0 +1,86 @@
+---
+layout: default
+title: Marginalia
+description: A year of paper revisions, told through the notes in the margins.
+permalink: /misc/marginalia/
+nav: false
+chapters:
+  - [type, 打字机, Typewriter]
+  - [paper, 页痕, Page traces]
+  - [retrace, 折返, Back to page one]
+  - [hundred, 百米, A hundred meters]
+  - [months, 月历, Calendar]
+  - [night, 昼夜, Around the clock]
+  - [emphasis, 标点, Punctuation]
+  - [proof, 纸本, The typescript]
+  - [voice, 原话, In my words]
+  - [redpen, 红笔, Red pen]
+  - [end, 末行, The last line]
+---
+{% assign issue = site.data.marginalia_2026 %}
+<link rel="stylesheet" href="cover.css">
+<article class="mg-index" lang="zh-CN">
+  <div class="mg-tools">
+    <a href="{{ '/misc/' | relative_url }}"><span aria-hidden="true">←</span> Misc</a>
+    <button type="button" lang="en" class="mg-lang">English</button>
+  </div>
+  <div class="mg-spread">
+    <a class="mg-cover" href="folio.html#type" aria-label="打开打字机">
+      <span class="mg-cover-title" lang="en">Marginalia</span>
+      {% if issue %}
+      <span data-en="A Year in Annotations">论文批注回顾</span>
+      {% else %}
+      <span data-en="Typewriter">纸上打字机</span>
+      {% endif %}
+      <canvas aria-hidden="true"></canvas>
+      <span class="mg-imprint"><i></i>2026<i></i></span>
+    </a>
+    <div class="mg-contents">
+      <h1 data-en="A Year of Revisions">改稿这一年</h1>
+      {% if issue %}
+        <p data-en="{{ issue.view.intro[1] | escape }}">{{ issue.view.intro[0] | escape }}</p>
+      {% else %}
+        <p data-en="A letter to next year, in black and red.">用红黑两色，写一封给明年的信。</p>
+      {% endif %}
+      <nav aria-label="目录">
+        {% for chapter in page.chapters %}
+          {% unless issue or forloop.first %}{% break %}{% endunless %}
+          <a href="folio.html#{{ chapter[0] }}">
+            {% if issue %}
+              <span class="mg-number" aria-hidden="true">{% if forloop.first %}¶{% elsif forloop.last %}§{% else %}0{{ forloop.index0 }}{% endif %}</span>
+            {% endif %}
+            <span data-en="{{ chapter[2] }}">{{ chapter[1] }}</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
+</article>
+<script src="ink.js"></script>
+<script>
+  (() => {
+    const index = document.querySelector('.mg-index');
+    const button = index.querySelector('.mg-lang');
+    const labels = index.querySelectorAll('[data-en]');
+    labels.forEach(node => node.dataset.zh = node.textContent);
+    const url = new URL(location.href);
+    function show(english) {
+      index.lang = english ? 'en' : 'zh-CN';
+      button.lang = english ? 'zh-CN' : 'en';
+      button.textContent = english ? '中文' : 'English';
+      labels.forEach(node => node.textContent = english ? node.dataset.en : node.dataset.zh);
+      index.querySelector('nav').ariaLabel = english ? 'Contents' : '目录';
+      index.querySelector('.mg-cover').ariaLabel = english ? 'Open the typewriter' : '打开打字机';
+      for (const link of index.querySelectorAll('.mg-spread a')) link.search = english ? '?lang=en' : '';
+    }
+    button.onclick = () => {
+      const english = index.lang !== 'en';
+      if (english) url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      if (location.protocol !== 'file:') history.replaceState(null, '', url);
+      show(english);
+    };
+    show(url.searchParams.get('lang') === 'en');
+  })();
+</script>

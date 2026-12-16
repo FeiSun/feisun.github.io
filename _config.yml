@@ -285,7 +285,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["misc/citations_vis/**", "misc/annotated-drafts/**"]
+  exclude: ["misc/citations_vis/**", "misc/annotated-drafts/**", "misc/marginalia/*.css"]
 
 # -----------------------------------------------------------------------------
 # Terser

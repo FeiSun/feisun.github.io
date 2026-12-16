@@ -2,7 +2,8 @@
 layout: page
 title: Misc
 permalink: /misc/
-description: Interactive explorations, side toys, and occasional notes outside formal papers.
+description: Interactive explorations and side toys outside formal papers.
+show_notes: false
 nav: true
 nav_order: 7
 _styles: |
@@ -286,7 +287,7 @@ _styles: |
 {% assign extra_items = site.data.misc.extra_items %}
 {% assign has_notes = false %}
 {% if misc_notes.size > 0 or extra_items.size > 0 %}
-  {% assign has_notes = true %}
+  {% assign has_notes = page.show_notes %}
 {% endif %}
 
 {::nomarkdown}
@@ -296,6 +297,8 @@ _styles: |
   {% endif %}
 
   {% include annotated_drafts_entry.liquid %}
+
+  {% include marginalia_entry.liquid %}
 
   <section class="misc-showcase" aria-label="{{ cv.title }}">
     <div class="misc-showcase-top">

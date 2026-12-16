@@ -1,0 +1,734 @@
+---
+layout: null
+permalink: /misc/marginalia/folio.html
+sitemap: false
+nav: false
+---
+{% assign issue = site.data.marginalia_2026 -%}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="有两回，页边只写了“太长了”。把一年的批注排在一起，正好 103 页。">
+  <title>改稿这一年 · Marginalia 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23e74328' d='M9 9h24l6 27H3z'/%3E%3Cpath d='M5 6h32' stroke='%23191815' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ site.third_party_libraries.google_fonts.url.fonts | escape }}" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+  <link rel="stylesheet" href="folio.css">
+  <script src="edition.js"></script>
+</head>
+<body class="fixed-top-nav sticky-bottom-footer">
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+    <symbol id="mk" viewBox="0 0 40 40">
+      <path fill="currentColor" d="M4 9H36V13H4ZM7 16H33L38 34H2Z"/>
+      <path class="markDots" stroke-width="4" stroke-linecap="round" stroke-dasharray=".01 7" d="M13 22h16M10 28h22"/>
+      <path d="M11 3H29V7H11Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.15">
+        <ellipse cx="20" cy="20" rx="5.6" ry="18"/>
+        <ellipse cx="20" cy="20" rx="5.6" ry="18" transform="rotate(30 20 20)"/>
+        <ellipse cx="20" cy="20" rx="5.6" ry="18" transform="rotate(60 20 20)"/>
+        <ellipse cx="20" cy="20" rx="5.6" ry="18" transform="rotate(90 20 20)"/>
+        <ellipse cx="20" cy="20" rx="5.6" ry="18" transform="rotate(120 20 20)"/>
+        <ellipse cx="20" cy="20" rx="5.6" ry="18" transform="rotate(150 20 20)"/>
+      </g><circle cx="20" cy="20" r="2.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="right" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 20 20"><path d="M5 3.8q0-1.5 1.32-.75l10.2 6.1q1.3.85 0 1.7l-10.2 6.1Q5 17.7 5 16.2Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 20 20"><path d="M6.5 4v12m7-12v12" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  </svg>
+  {% if issue %}
+  <a data-en="Start on page one" class="skip" href="#paper">从第一页读起</a>
+  {% else %}
+  <a data-en="Skip to the typewriter" class="skip" href="#draft">跳到打字机</a>
+  {% endif %}
+  {% capture site_nav %}{% include header.liquid %}{% endcapture %}
+  {{ site_nav | replace: 'navbar-expand-sm', 'navbar-expand-lg' }}
+  <div id="folio">
+  <div class="folio-head">
+    <div class="mast">
+      <a class="brand" href="./" lang="en">
+        <svg aria-hidden="true"><use href="#right"/></svg>Marginalia
+      </a>
+      <div class="edition">
+        <time datetime="2026">2026</time>
+        {% if issue %}<span data-en="A Year in Annotations">论文批注回顾</span>{% else %}<span data-en="Typewriter">打字机</span>{% endif %}
+      </div>
+    </div>
+    <div class="tools">
+      <button id="language" lang="en">English</button>
+      <button data-en-label="Typewriter sound" id="sound" aria-label="机械声" aria-pressed="true">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span data-en="Sound on" id="soundText" aria-hidden="true">键音 · 开</span>
+      </button>
+  {% if issue %}
+      <button data-en-label="About this yearbook and its methods" class="icon" id="about" aria-label="关于打字机与统计口径" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="7.8" r="1.1"/><path d="M12 11v5.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button data-en-label="Chapters" id="menu" aria-label="章节目录" aria-controls="chapters" aria-expanded="false" class="icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h14M8 12h14M8 19h14M2 5h2M2 12h2M2 19h2" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+  {% endif %}
+    </div>
+  </div>
+  <noscript>请启用 JavaScript 使用打字机。 <span lang="en">The typewriter needs JavaScript.</span></noscript>
+  <main>
+    <section id="type"{% unless issue %} class="solo"{% endunless %} aria-labelledby="title">
+      <div class="desk">
+        <div class="intro">
+          <h1 data-en="A Year of Revisions" id="title">改稿这一年<span aria-hidden="true"></span></h1>
+  {% if issue %}
+          <p id="coverCopy" data-en="Twice, all I wrote in the margin was “Too long.”| My notes for the year fill exactly | pages.">有两回，页边只写了“太长了”。<br>把一年的批注排在一起，正好 <b>{{ issue.view.pages | escape }}</b> 页。</p>
+  {% else %}
+          <p id="coverCopy" data-en="If you could leave just one question| for yourself next year, what would it be?">如果只留下一个问题，<br>你想问明年的自己什么？</p>
+  {% endif %}
+        </div>
+        <div data-en-label="Typewriter for Chinese and English" id="machine" class="press" role="group" aria-label="可输入中英文的打字机">
+          <svg class="parts runner" viewBox="0 0 1000 900" aria-hidden="true"><path d="M146 344H854" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+          <div class="carriage">
+            <div class="paperSlot"><div class="stock">
+              <canvas id="sheet" aria-hidden="true"></canvas>
+              <svg class="question" aria-hidden="true" viewBox="0 0 552 288">
+                <path d="M216 99 C216 60 244 37 277 37 C313 37 336 58 336 89 C336 117 318 131 302 144 Q288 155 288 172 H260 C260 146 268 136 287 120 C300 109 305 102 305 90 C305 74 294 64 277 64 C259 64 246 77 246 99Z"/>
+                <circle cx="274" cy="208" r="18"/>
+              </svg>
+              <textarea data-en-label="Type in Chinese or English. Enter starts a line. Backspace corrects a character." id="draft" aria-describedby="inputHelp" rows="5" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="试打纸，可输入中英文。按回车换行，退格修正" enterkeyhint="enter"></textarea>
+  {% if issue %}
+              <button data-en-label="Pick a day and type its diary entry" id="drawDay" aria-label="抽一天，打出一张批注日签"><span data-en="Pick a day">抽一天</span></button>
+  {% endif %}
+              <span data-en="Your draft stays on this page. Take the sheet out to see the full text." id="inputHelp" class="sr">只保存在当前页面，可取下纸页查看全文。</span>
+              <div id="composition" hidden></div>
+              <button id="peel" aria-label="捏住纸角向上抽，或点一下取纸" data-en-label="Pull the corner up or tap to take the sheet" aria-haspopup="dialog"></button>
+            </div></div>
+            <svg class="parts" viewBox="0 0 1000 900" aria-hidden="true">
+              <g fill="currentColor">
+                <g class="leftWheel">
+                  <path d="M104 304h91v12h-91z"/>
+                  <rect x="83" y="271" width="43" height="80" rx="14"/>
+                  <path class="groove" d="M96 311h17" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <g class="rightWheel">
+                  <path d="M805 304h91v12h-91z"/>
+                  <rect x="874" y="271" width="43" height="80" rx="14"/>
+                  <path class="groove" d="M887 311h17" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <rect id="platen" x="146" y="288" width="708" height="46" rx="10"/>
+              </g>
+              <g id="pitchScale" fill="none" stroke-linecap="round" stroke-width="2.4"></g>
+              <g id="handle" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M181 305V220" stroke-width="14"/>
+                <g class="longGrip">
+                  <path d="M181 220L89 163" stroke-width="14"/>
+                  <path d="M89 163L148 199" stroke-width="31"/>
+                </g>
+                <g class="shortGrip">
+                  <path d="M181 220L141 155" stroke-width="14"/>
+                  <path d="M141 155L168 199" stroke-width="28"/>
+                </g>
+              </g>
+            </svg>
+            <button data-en-label="Carriage return" data-en-title="Tap for a new line or push right while typing" id="lever" aria-label="拨杆回车换行" title="轻点回车，试打时可向右推" tabindex="-1"></button>
+          </div>
+          <svg class="parts" viewBox="0 0 1000 900" aria-hidden="true">
+            <defs>
+              <linearGradient id="enamel" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--shell-top)"/>
+                <stop offset="1" stop-color="var(--shell-bottom)"/>
+              </linearGradient>
+            </defs>
+            <path class="chassis" transform="translate(0 13)" d="M219 355H781Q818 355 827 391L932 792Q946 859 883 859H117Q54 859 68 792L173 391Q182 355 219 355Z"/>
+            <path class="form" d="M219 355H781Q818 355 827 391L932 792Q946 859 883 859H117Q54 859 68 792L173 391Q182 355 219 355Z"/>
+            <g class="basket">
+              <path class="cut" d="M360 353H640A140 130 0 0 1 360 353Z"/>
+              <g id="fan"></g>
+              <path class="dot" d="M458 354H542A42 39 0 0 1 458 354Z"/>
+            </g>
+            <path class="pointer" d="M476 288 500 257 524 288Z"/>
+            <path id="indexMark" d="M494 253h12" fill="none" stroke-width="2.2"/>
+            <g id="ribbonGuide" visibility="hidden">
+              <path d="M467 274h8v27h-8zm58 0h8v27h-8z" fill="currentColor"/>
+              <path id="tape" d="M468 273h64v22h-64z"/>
+            </g>
+            <g class="typebar" visibility="hidden" fill="var(--verm)">
+              <path id="typeArm" fill="none" stroke="var(--verm)" stroke-width="8" stroke-linecap="round"/>
+              <rect id="slug" x="-14" y="-11" width="28" height="22" rx="3"/>
+            </g>
+          </svg>
+          <div data-en-label="On-screen keyboard" id="keys" role="group" aria-label="屏幕键盘"></div>
+          <button data-en-label="Switch between black and red ink" data-en-title="Switch between black and red ink" id="ribbon" aria-label="切换红黑色带" aria-pressed="false" title="切换红黑色带"></button>
+        </div>
+        <div id="controls">
+          <div class="actions">
+            <button class="primary" id="auto"{% unless issue %} hidden{% endunless %}><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Type the year">敲出这一年</span></button>
+            <button id="write" class="{% if issue %}secondary{% else %}primary{% endif %}"><span data-en="Try typing">试打几行</span><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button id="guide" data-en-label="Typewriter help" data-en-title="Typewriter help" title="使用说明" aria-label="打字机操作说明" aria-haspopup="dialog">
+              <svg viewBox="0 0 22 22" aria-hidden="true" stroke="currentColor" stroke-width="1.45" fill="none"><circle cx="11" cy="11" r="8.7"/><path d="M8.4 8.8a2.65 2.65 0 1 1 4 2.3Q11 12 11 13" stroke-linecap="round"/><circle cx="11" cy="15.6" r=".9" stroke="none" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="paperline">
+            <button id="pull" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7h16v-7M12 16V3M7 8l5-5 5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Take the sheet">取下纸页</span></button>
+            <button id="switchInk" aria-pressed="false"><i></i><span data-en="Black ink">黑色带</span></button>
+            <button data-en="New sheet" id="resetPaper" hidden>换新纸</button>
+            <a id="resume" href="#paper" hidden><svg aria-hidden="true"><use href="#right"/></svg><span></span></a>
+            <button data-en="Pick another" id="againDay" hidden>再抽一天</button>
+          </div>
+          <p id="typedState" role="status" hidden></p>
+          <div class="read-on">
+            {% if issue %}
+              <a id="openBook" href="#paper" data-en="Start with the first mark">从第一笔看起<svg aria-hidden="true"><use href="#right"/></svg></a>
+            {% endif %}
+            <button id="backLetter" hidden data-en="Back to the cover">回到封面</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% if issue %}
+    <div class="chapter-index">
+      <nav id="chapters" aria-label="回顾章节" data-en-label="Chapters">
+        <a href="#type" aria-current="location">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <g class="roller">
+              <path d="M22 20V2h28l5 5v13" fill="var(--stock)" stroke="var(--pencil)"/>
+              <path d="M50 2v5h5" fill="var(--crease)"/>
+              <path class="ink" d="M35 9a3.2 3.2 0 1 1 5 2.6q-2 1-2 2.4m0 2v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 20h53m-46 0v-5l-7-4" stroke="currentColor" stroke-width="2" fill="none"/>
+              <rect x="16" y="18" width="44" height="4" rx="1"/>
+              <path d="M11 17h3v6h-3zm51 0h3v6h-3z"/>
+            </g>
+            <path d="M21 24h34q2 0 2.6 2L64 46q.7 3-3 3H15q-3.7 0-3-3l6.4-20Q19 24 21 24Z"/>
+            <path d="M30 24a8 7 0 0 0 16 0" fill="var(--bg)"/>
+            <path d="M35 24a3 2.8 0 0 0 6 0" class="ink"/>
+            <path d="M20 33h36M22 37h33M20 41h36" fill="none" stroke="var(--bg)" stroke-width="2.45" stroke-dasharray=".01 4" stroke-linecap="round"/>
+            <path d="M29 45h18" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="56" cy="41" r="1.5" class="ink"/>
+          </svg>
+          <span data-en="Typewriter">打字机</span>
+        </a>
+        <a href="#paper" data-en-title="The first three marks" title="看开年三笔">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <g stroke="var(--pencil)" stroke-width=".9" fill="var(--stock)">
+              <path d="M31 8l30 5-6 36-30-5Z"/><path d="M26 6l30 2-3 39-30-2Z"/>
+              <g class="leaf"><path d="M17 7l32-4 5 40-32 4Z"/>
+                <g transform="rotate(-7 35 25)" stroke="none">
+                  <path d="M24 13h22m-22 3h19m-19 5h10m2 0h10m-22 3h10m2 0h10m-22 3h10m2 0h10m-22 3h8m4 0h10m-22 3h10m2 0h10m-22 3h10" stroke="var(--pencil)" stroke-width="1.2"/>
+                  <path d="M24 20h9v5h-9zm13 9h10v5H37zm-13 6h7v3h-7z" class="ink" opacity=".66"/>
+                  <path d="M42 5h5v10l-2.5-2-2.5 2z" class="ink"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <span data-en="Pages">页痕</span>
+        </a>
+        <a href="#retrace">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <g stroke="var(--pencil)" fill="var(--stock)" stroke-width=".85">
+              <path d="M10 12l21-6 9 33-21 6z"/><path d="M23 7l22-3 4 35-22 3z"/>
+              <path d="M32 6h23v35H32z"/><path d="M45 6l22 6-9 34-22-6z"/>
+            </g>
+            <path d="M15 16l3-1 2 7m27-1 14 4m-15 0 14 4m-15 0 10 3" stroke="var(--pencil)" fill="none"/>
+            <path d="M50 13a2.5 2.5 0 1 1 4.9.9l-2.1 4.6-3.4-.8M55 14l-4.5-1" stroke="currentColor" fill="none"/>
+            <path class="ink return-thread" d="M51 32C74 32 65 54 41 42S12 44 24 45 26 29 8 32m6-5-7 5 7 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-en="Returns">折返</span>
+        </a>
+        <a href="#hundred">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <path d="M7 39h62M7 44v-9m62 9v-9m-31 4v-5" fill="none" stroke="var(--pencil)"/>
+            <path d="M7 36h40l-3 6H5Z" class="ink" opacity=".54"/>
+            <g class="marker" transform="rotate(-26 35 30)">
+              <path d="M27 28l5-4h8v6H27z" class="ink"/>
+              <path d="M33 23h6v-2h30v12H39v-2h-6z"/>
+              <path d="M42 21h3v12h-3zm21 0h2v12h-2z" class="ink"/>
+              <path d="M48 27h11" stroke="var(--bg)" stroke-width="1.7"/>
+            </g>
+          </svg>
+          <span data-en="100 m">百米</span>
+        </a>
+        <a href="#months">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <path d="M16 9h44v37H16z" fill="var(--stock)" stroke="var(--pencil)"/>
+            <path d="M15 7h46v10H15z"/>
+            <path d="M23 4v7m10-7v7m10-7v7m10-7v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 22h33m-33 6h33m-33 6h33m-33 6h33" stroke="var(--pencil)" stroke-width="2.3" stroke-linecap="round" stroke-dasharray=".1 6.3"/>
+            <g class="ink">
+              <circle cx="28.4" cy="22" r="2.4"/><circle cx="41.2" cy="28" r="2.4"/><circle cx="47.6" cy="28" r="1.8"/><circle cx="34.8" cy="34" r="2"/><circle cx="22" cy="40" r="1.8"/>
+            </g>
+            <circle class="ink ring" cx="48" cy="28" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <span data-en="Calendar">月历</span>
+        </a>
+        <a href="#night">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <g fill="none" stroke="currentColor">
+              <circle cx="38" cy="26" r="21" stroke-width="1.1"/>
+              <circle cx="38" cy="26" r="18" pathLength="60" stroke-dasharray=".33 .67" stroke-width="2"/>
+              <path d="M38 26 28 21" stroke-width="2.6" stroke-linecap="round"/>
+              <path class="ink hand" d="m38 26 7-14" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+            <path class="ink" d="M38 6a20 20 0 0 0-17.3 10L26 19A14 14 0 0 1 38 12Z"/>
+            <circle cx="38" cy="26" r="2.4"/>
+          </svg>
+          <span data-en="Clock">昼夜</span>
+        </a>
+        <a href="#emphasis">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <circle cx="24" cy="26" r="15"/>
+            <circle cx="51" cy="26" r="15" class="ink burst" stroke="var(--bg)" stroke-width="2"/>
+            <path d="M17.5 23a3 3 0 1 1 5 2.2q-2 1-2 3.6m0 3.4v.15M26.5 23a3 3 0 1 1 5 2.2q-2 1-2 3.6m0 3.4v.15M51 19v9m0 5v.2" stroke="var(--bg)" fill="none" stroke-width="2.25" stroke-linecap="round"/>
+          </svg>
+          <span data-en="Punctuation">标点</span>
+        </a>
+        <a href="#proof">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <path d="M7 12q16-6 31 0 15-6 31 0v33q-17-5-31 1-14-6-31-1Z"/>
+            <path d="M10 9q14-6 28 1 14-7 28-1v33q-14-5-28 1-14-6-28-1Z" fill="var(--stock)" stroke="var(--pencil)"/>
+            <path d="M38 11v31" stroke="var(--crease)"/>
+            <path d="M14 14q9-3 19 0m-19 4q9-3 19 0m-19 4q9-3 15-1m-15 6q9-3 19 0m-19 4q9-3 19 0m-19 4q8-2 13-1M43 14q10-3 19 0m-19 4q8-2 15-1m-15 6q10-3 19 0m-19 4q10-3 19 0m-19 4q8-2 15-1" fill="none" stroke="var(--pencil)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray=".1 2.2"/>
+            <path class="ink bookmark" d="M45 8l5-1v19l-2.5-2-2.5 2Z"/>
+          </svg>
+          <span data-en="Typescript">纸本</span>
+        </a>
+        <a href="#voice">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <path d="M32 5Q16 12 16 28a9 9 0 1 0 10-9q1-6 8-11ZM53 5Q37 12 37 28a9 9 0 1 0 10-9q1-6 8-11Z"/>
+            <rect class="ink cursor" x="57" y="20" width="2.8" height="19"/>
+            <path d="M17 44h43" stroke="var(--pencil)" stroke-width=".75"/>
+          </svg>
+          <span data-en="Phrases">原话</span>
+        </a>
+        <a href="#redpen">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <path class="ink" d="M10 45q24-5 55-1-28-.7-55 3Z"/>
+            <g class="nib" transform="rotate(43 38 26)">
+              <path d="M31-1h14l-1 15H32Z"/><path d="M30 15h16v4H30Z"/>
+              <path class="ink" d="M32 20h12l2 12-8 19-8-19Z"/>
+              <circle cx="38" cy="30" r="2" fill="var(--bg)"/>
+              <path d="M38 30v18" stroke="var(--bg)" stroke-width="1.2"/>
+            </g>
+          </svg>
+          <span data-en="Red pen">红笔</span>
+        </a>
+        <a href="#end">
+          <svg viewBox="0 0 76 52" aria-hidden="true">
+            <defs><path id="tuft" d="M34 22V7m-3.5-2L34 7l3.5-2M32 3l2 4 2-4m-2-1v5" fill="none" stroke="currentColor" stroke-width=".65"/></defs>
+            <path d="M34 22q4 11-6 29 12-14 6-29"/>
+            {% for i in (1..22) %}<use href="#tuft" transform="rotate({{ i | times: 16.36 }} 34 22)"/>{% endfor %}
+            <circle cx="34" cy="22" r="2.6" class="ink"/>
+            <g class="ink drift" stroke="currentColor" stroke-width="1" fill="none">
+              <path d="m54 23 5-8m-4-1 4 1v-4m1.5 4.5 3-2m-4 1 3-4m-5 1 1.5 3M59 36l4-7m-3-2 3 2 4-1m-4 1 2-4m-2 4-1-4"/>
+            </g>
+          </svg>
+          <span data-en="Last line">末行</span>
+        </a>
+
+      </nav>
+    </div>
+    <section class="chapter" id="paper" aria-labelledby="paperTitle" data-next="有一回，已经改到第九页了" data-next-en="One evening, already on page nine">
+      <div class="wrap spread">
+        <div class="paperText">
+          <h2 id="paperTitle">第一个问号，<br>落在第一页。</h2>
+          <p class="lede" id="pageStory"></p>
+          <div data-en-label="First three marks" id="startLine" class="threeStrokes" role="group" aria-label="开年三笔"></div>
+          <a class="secondary" id="stackBack" href="#night" hidden><svg aria-hidden="true"><use href="#right"/></svg><span></span></a>
+          <div data-en-label="Filter by document length" class="segments" id="cohorts" role="group" aria-label="按文件总页数筛选">
+            <button data-en="All files" aria-pressed="true">全部文件</button>
+            <button data-en="10+ pages" aria-pressed="false">至少 10 页</button>
+          </div>
+          <div data-en-label="Marks by PDF page number" id="bars" class="plot" role="slider" tabindex="0" aria-label="按 PDF 页码查看批注量" aria-valuemin="1" aria-valuemax="16" aria-controls="pageReadout"></div>
+        </div>
+        <div class="pageArt">
+          <figure>
+            <canvas data-en-label="Marks overlaid by page number. Darker areas contain more marks." id="stack" role="img" aria-label="同页码的批注叠印，颜色越深的位置重叠越多"></canvas>
+            <div data-en="Sparse|Dense" class="scale" aria-hidden="true">稀疏<i></i>密集</div>
+          </figure>
+          <div class="stepper">
+            <button data-en-label="Previous page" class="icon back" id="prevPage" aria-label="上一页"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <span id="pageReadout" aria-live="polite"></span>
+            <button data-en-label="Next page" class="icon" id="nextPage" aria-label="下一页"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="retrace" aria-labelledby="retraceTitle" data-next="顺着荧光笔的痕迹往下看" data-next-en="Follow the highlighter">
+      <div class="wrap threadLayout">
+        <div class="storyText">
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="retraceTitle">改到第 <em>9</em> 页，<br>下一笔在哪儿？</h2>
+            <p class="lede" id="retraceCopy"></p>
+          </div>
+          <button id="retraceDetail" class="textJump" aria-haspopup="dialog"></button>
+        </div>
+        <button class="storyArt" id="turnPages" aria-label="翻到下一笔" data-en-label="Go to the next mark"><canvas aria-hidden="true"></canvas></button>
+        <div class="storyActions">
+          <button class="primary" id="turnAction"><span>翻过去看</span><svg aria-hidden="true"><use href="#right"/></svg></button>
+          <a class="primary" id="toHundred" href="#hundred" hidden data-en="Next, highlights">接着看高亮<svg aria-hidden="true"><use href="#right"/></svg></a>
+          <button class="secondary" id="turnOther">看全年折返</button>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="hundred" aria-labelledby="hundredTitle" data-next="再翻翻十一月的日历" data-next-en="Turn to November">
+      <div class="wrap lengthLayout">
+        <div class="storyText">
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="hundredTitle">一支荧光笔，<br>能画多远？</h2>
+            <p class="lede" id="hundredCopy"></p>
+          </div>
+          <button class="textJump" id="lengthDay" aria-haspopup="dialog" hidden></button>
+        </div>
+        <button class="storyArt" id="runPen" aria-label="把高亮接成一笔" data-en-label="Join the highlights into a single stroke"><canvas aria-hidden="true"></canvas></button>
+        <div class="storyActions">
+          <button class="primary" id="penAction"><span>接成一笔</span><svg aria-hidden="true"><use href="#right"/></svg></button>
+          <a class="primary" id="toMonths" href="#months" hidden data-en="Turn to November">翻到十一月<svg aria-hidden="true"><use href="#right"/></svg></a>
+          <button class="secondary" id="penOther">看总长</button>
+        </div>
+      </div>
+    </section>
+    <section class="chapter editorial" id="months" aria-labelledby="monthsTitle" data-next="11 月 13 日，晚上九点" data-next-en="November 13 at 9 pm">
+      <div class="wrap">
+        <div class="editHead">
+          <div>
+            <h2 id="monthsTitle" data-en="Just four dots in November.">十一月，只有四个点。</h2>
+            <p class="lede" data-en="November looks quiet. Yet one of those four days was the busiest of the year.">乍一看，十一月很清静。偏偏这一年批注最多的一天，就在这四天里。</p>
+          </div>
+          <div data-en-label="Compare months" class="switches" id="metricPick" role="group" aria-label="按月比较指标">
+            <button data-en="Marks">批注量</button><button data-en="Daily avg.">日均</button><button data-en="Text">文字量</button><button data-en="Questions">问号</button><button data-en="Highlights">高亮</button><button data-en="Replies">回复</button>
+          </div>
+        </div>
+        <div class="yearLayout">
+          <div class="monthText" aria-live="polite" aria-atomic="true">
+            <div id="monthCaption"></div>
+            <h3 id="monthAmount"></h3>
+            <p id="monthStory"></p>
+            <div class="monthMeta" id="monthMeta"></div>
+          </div>
+          <div class="monthGraphic">
+            <div id="rulerHead">
+              <span data-en="Month">月份</span>
+              <span class="daysLegend" aria-hidden="true"><i>1</i><i>5</i><i>10</i><i>15</i><i>20</i><i>25</i><i>31</i></span>
+              <span id="rulerMetric"></span>
+            </div>
+            <div data-en-label="View a month" id="monthList" role="group" aria-label="选择月份查看详情"></div>
+            <div class="dateStrip">
+              <button data-en-label="Previous active day this month" class="icon back" id="dayBefore" aria-label="本月上一个批注日"><svg aria-hidden="true"><use href="#right"/></svg></button>
+              <button id="daily" aria-live="polite" aria-haspopup="dialog"></button>
+              <button data-en-label="Next active day this month" class="icon" id="dayAfter" aria-label="本月下一个批注日"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            </div>
+            <p data-en="{{ issue.view.monthKey[1] | escape }}" class="chartKey">{{ issue.view.monthKey[0] | escape }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="night" aria-labelledby="nightTitle" data-next="越到深夜，语气越急吗？" data-next-en="Did I get impatient late at night?">
+      <div class="wrap spread">
+        <div class="nightText">
+          <div id="nightStory" aria-live="polite" aria-atomic="true">
+            <h2 id="nightTitle">
+              <span data-en="At nine in the evening,| the marks crowd together.">到了晚上九点，<br>批注就密起来了。</span>
+              <span hidden data-en="Halfway through,| it was already |.">数到一半，<br>已是 <em data-en="July">7</em> 月。</span>
+              <span hidden data-en="After | pm,| half the marks still to come.">过了晚上 <em>8</em> 点，<br>还有一半。</span>
+            </h2>
+            <p class="lede" id="nightCopy"></p>
+            <div class="balance">
+              <div data-en=" marks"><button class="seam" hidden></button><span></span><strong></strong> 条<small></small></div>
+              <div data-en=" marks"><button class="seam" hidden></button><span></span><strong></strong> 条<small></small></div>
+            </div>
+          </div>
+          <button id="hourFact" class="textJump"></button>
+          <div class="nightActions">
+            <button id="foldYear" class="primary" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 4V19Q7 18 12 21Q17 18 22 19V4Q17 3 12 6V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span data-en="Fold the year">对折这一年</span>
+            </button>
+            <div class="peaks">
+              <button data-en="Most marks " data-hour="{{ issue.view.peaks[0] | escape }}" aria-pressed="true">批注高峰 <b data-en="{{ issue.view.peaks[0] | escape }}:00">{{ issue.view.peaks[0] | escape }} 时</b></button>
+              <button data-en="Most text " data-hour="{{ issue.view.peaks[1] | escape }}" aria-pressed="false">文字高峰 <b data-en="{{ issue.view.peaks[1] | escape }}:00">{{ issue.view.peaks[1] | escape }} 时</b></button>
+            </div>
+            <div data-en-label="Order the marks" class="switches" id="foldBy" role="group" aria-label="决定这本书里每一笔的顺序" hidden>
+              <button data-en="By date" aria-pressed="true">按日期</button>
+              <button data-en="By time" aria-pressed="false">按钟点</button>
+            </div>
+          </div>
+        </div>
+        <div class="clock">
+          <div data-en-label="Each dot is a mark. Select an hour." id="dial" class="plot" role="slider" tabindex="0" aria-label="每个点代表一笔批注，选择小时" aria-valuemin="0" aria-valuemax="23">
+            <canvas id="hours" aria-hidden="true"></canvas>
+            <i id="bead" aria-hidden="true"></i>
+          </div>
+          <div data-en-label="Halfway dates for three measures" id="halfDates" role="group" aria-label="全年三次过半的日期" hidden>
+            <button><span data-en="Questions">问号过半</span><b>{{ issue.view.halfQuestions | escape }}</b></button>
+            <button><span data-en="Marks">批注过半</span><b>{{ issue.view.halfMarks | escape }}</b></button>
+            <button><span data-en="Characters">字符过半</span><b>{{ issue.view.halfText | escape }}</b></button>
+          </div>
+          <div class="readout">
+            <time></time>
+            <span id="hourCount"></span>
+            <span id="hourWords"></span>
+            <span id="hourQuestions"></span>
+          </div>
+          <button data-en-label="Previous hour" class="icon back" id="earlier" aria-label="前一小时"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          <button data-en-label="Next hour" class="icon" id="later" aria-label="后一小时"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="chapter editorial" id="emphasis" aria-labelledby="toneTitle" data-next="再看一条，七个问号" data-next-en="Seven questions in one note">
+      <div class="wrap">
+        <div class="editHead">
+          <div>
+            <h2 id="toneTitle" data-en="Was I getting impatient?">改到这儿，有点急了？</h2>
+            <p data-en="{{ issue.view.toneLede[1] | escape }}" class="lede">{{ issue.view.toneLede[0] | escape }}</p>
+          </div>
+          <div data-en-label="Punctuation patterns" class="switches" id="tonePick" role="group" aria-label="查看标点分布">
+            <button data-en="First two days">开年两天</button><button data-en="Day &amp; night">早晚对比</button><button data-en="By hour">几点钟</button><button data-en="Topics">在急什么</button>
+          </div>
+        </div>
+        <div class="toneLayout">
+          <div class="toneProse" aria-live="polite">
+            <button id="toneSample" aria-haspopup="dialog"></button>
+            <h3 id="toneLine"></h3>
+            <p id="toneStory"></p>
+            <p id="toneAside"></p>
+            <div id="toneLinks"></div>
+          </div>
+          <div class="emphChart">
+            <div id="emphMarks" role="group"></div>
+            <div id="emphLegend"></div>
+          </div>
+        </div>
+        <p data-en="{{ issue.view.tone[1] | escape }}" class="toneFoot">{{ issue.view.tone[0] | escape }}</p>
+      </div>
+    </section>
+    <section class="chapter" id="proof" aria-labelledby="proofTitle" data-next="哪些话，换了稿子还在说？" data-next-en="Which phrases follow me from draft to draft?">
+      <div class="wrap proofLayout">
+        <div class="proofIntro">
+          <h2 id="proofTitle" data-en="The words in the margins| filled | pages.">页边的字，<br>排了 <em>{{ issue.view.pages | escape }}</em> 页。</h2>
+          <p data-en="{{ issue.view.proof[1] | escape }}" class="lede">{{ issue.view.proof[0] | escape }}</p>
+          <button data-en="{{ issue.view.pairsLink[1] | escape }}" id="pairsLink" class="textJump" aria-haspopup="dialog"><i aria-hidden="true"></i>{{ issue.view.pairsLink[0] | escape }}</button>
+          <div data-en-label="Jump to a written note" class="bookmarks" role="group" aria-label="跳到有代表性的文字批注">
+            <button data-en="First" data-place="first">第一条</button>
+            <button data-en="Longest" data-place="longest">最长一条</button>
+            <button data-en="Seven questions" data-place="questions">七个问号</button>
+            <button data-en="Last" data-place="last">最后一条</button>
+          </div>
+          <div id="annotation" aria-live="polite"></div>
+          <div class="paperTools">
+            <button data-en="Type this note" id="sendToPress" class="primary"><svg aria-hidden="true"><use href="#play"/></svg>打出这条批注</button>
+            <a class="secondary" id="traceBack" href="#night" hidden><svg aria-hidden="true"><use href="#right"/></svg><span></span></a>
+          </div>
+        </div>
+        <div class="codex">
+          <div class="sheets">
+            <canvas data-en-label="Select a line on this page" id="manuscript" role="slider" tabindex="0" aria-label="选择本页批注所在的行" aria-valuemin="1" aria-valuemax="28"></canvas>
+          </div>
+          <div class="bookStepper">
+            <button data-en-label="Previous typescript page" id="paperBack" class="icon back" aria-label="纸本上一页"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <span id="folioNum"></span>
+            <input data-en-label="Typescript page number" type="range" id="pageKnob" aria-label="选择纸本页码" min="1" max="{{ issue.view.pages | escape }}" value="1">
+            <button data-en-label="Next typescript page" id="paperForward" class="icon" aria-label="纸本下一页"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter editorial" id="voice" aria-labelledby="voiceTitle" data-next="换成审稿回复，批注有什么不同？" data-next-en="What changes when I’m answering reviewers?">
+      <div class="wrap">
+        <div class="editHead">
+          <div>
+            <h2 id="voiceTitle" data-en="I rarely wrote “I suggest”.">“建议”两个字，倒是少见。</h2>
+            <p data-en="{{ issue.view.voice[1] | escape }}" class="lede">{{ issue.view.voice[0] | escape }}</p>
+          </div>
+          <div data-en-label="Phrases by category" class="switches" id="genres" role="group" aria-label="原话类别">
+            <button data-en="Habits">口头禅</button><button data-en="Questions">追着问</button><button data-en="Edits">怎么改</button><button data-en="Blunt remarks">直说</button>
+          </div>
+        </div>
+        <div class="voices">
+          <div class="saying">
+            <div class="quoteBody" aria-live="polite" aria-atomic="true">
+              <div id="quoteType"></div>
+              <blockquote id="quote" lang="zh-CN"></blockquote>
+              <div id="gloss" hidden></div>
+              <div id="quotedCounts"></div>
+              <div id="contextSplit"></div>
+              <p id="quoteNote"></p>
+            </div>
+            <div class="phraseActions">
+              <button data-en="Another phrase" id="another" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c5 0 8.5 12 14 12h2m-3-3 3 3-3 3M3 18h2q2.1-.1 4-3.4M15 8q1.8-2 4-2h2m-3-3 3 3-3 3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>再抽一句</button>
+              <button data-en="Type original" id="sayIt" class="secondary">打出这句<svg aria-hidden="true"><use href="#right"/></svg></button>
+            </div>
+          </div>
+          <div class="phraseMenu">
+            <div class="phraseLabels"><span data-en="Translations">原句与片段</span><span data-en="One dot per note">每点一条批注</span></div>
+            <div data-en-label="Choose a phrase" id="sayings" role="group" aria-label="挑一句批注"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter editorial" id="redpen" aria-labelledby="penTitle" data-next="翻到最后一条批注" data-next-en="Turn to the last note">
+      <div class="wrap">
+        <div class="editHead">
+          <div>
+            <h2 id="penTitle"><span data-en="For the reviewer,">回到评审的问题，</span><span data-en=" is the evidence enough?">证据够吗？</span></h2>
+            <p class="lede" id="penLead"></p>
+          </div>
+          <div data-en-label="Compare by notes or files" class="switches" id="denominator" role="group" aria-label="关键词占比分母">
+            <button data-en="By note">按批注</button><button data-en="By file">按文件</button>
+          </div>
+        </div>
+        <div class="penLayout">
+          <div class="compTable">
+            <div class="colNames"><b data-en="Papers">论文稿</b><span id="scaleName"></span><b data-en="Rebuttals">审稿回复</b></div>
+            <div data-en-label="Compare topics across papers and rebuttals" id="topicRows" role="group" aria-label="按关键词比较两类材料"></div>
+          </div>
+          <div class="penMemo">
+            <div id="penSummary" aria-live="polite">
+              <h3 id="topicName"></h3>
+              <div id="topicRaw"></div>
+              <p id="penFact"></p>
+              <p id="penQuestion"></p>
+            </div>
+            <button data-en="Related terms" id="termsBtn" class="under" aria-haspopup="dialog">相关用词<svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </div>
+        <p class="penFoot" id="coverage"></p>
+      </div>
+    </section>
+    <section class="chapter" id="end" aria-labelledby="endTitle">
+      <div class="wrap spread">
+        <div class="ending">
+          <div aria-live="polite" id="lastPage">
+            <h2 id="endTitle" data-en="The last question mark| was on page one, too.">最后一个问号，<br>还在第一页。</h2>
+            <p data-en="{{ issue.view.ending[1] | escape }}" class="lede">{{ issue.view.ending[0] | escape }}</p>
+          </div>
+          <div id="bookendLines">
+            <div data-en-label="First three marks" id="firstLine" class="threeStrokes" role="group" aria-label="开年三笔"></div>
+            <button class="typeSample" id="firstTypes" aria-haspopup="dialog" aria-label="开年第一条文字批注，7 个字符。查看第一个问号" data-en-label="Seven characters in the first note. Open the first question mark."></button>
+            <div data-en-label="Last three marks" id="lastLine" class="threeStrokes" role="group" aria-label="收尾三笔"></div>
+            <button class="typeSample" id="lastTypes" aria-haspopup="dialog" aria-label="最后一条文字批注，第 17 格与第 31 格是问号。查看第 610 个问号" data-en-label="Question marks in cells 17 and 31 of the final note. Open question mark 610."></button>
+          </div>
+          <div class="endActions">
+            <button class="primary" id="typeLast" data-en="Type the last line"><svg aria-hidden="true"><use href="#play"/></svg>敲出最后一行</button>
+            <button class="primary" id="nextLetter" data-en="Write to next year" hidden>留一句给明年<svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button class="secondary" id="scatter" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#flower"/></svg><span data-en="Let them bloom">让问号开花</span>
+            </button>
+          </div>
+        </div>
+        <div class="wind">
+          <i id="pickedSeed" aria-hidden="true"></i>
+          <canvas data-en-label="Explore question marks in chronological order" id="seeds" role="slider" tabindex="0" aria-label="按全年先后顺序查看问号" aria-valuemin="1" aria-valuemax="{{ issue.view.questions | escape }}" aria-valuenow="{{ issue.view.questions | escape }}"></canvas>
+        </div>
+      </div>
+      <div class="colophon">
+        <button data-en="Methods" id="aboutBottom">统计说明</button>
+        <span>{{ issue.view.period | escape }}</span>
+        <button id="fullLetter" data-en="Read it again">重读这一年<svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+    </section>
+  {% endif %}
+  </main>
+  {% if issue %}
+  <div id="pointTip" role="tooltip" hidden></div>
+  <dialog id="markCard" aria-labelledby="markHeading">
+    <button data-en-label="Close mark" class="icon close" aria-label="关闭这一笔" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div id="markBody" aria-live="polite" aria-atomic="true">
+      <div id="markIndex"></div>
+      <h2 id="markHeading"></h2>
+      <div id="markFacts"></div>
+      <p id="markStory"></p>
+    </div>
+    <div data-en-label="Nearby marks in chronological order" id="neighbours" role="group" aria-label="按原先后顺序查看相邻批注"></div>
+    <p data-en="{{ issue.view.pairs[1] | escape }}" id="pairText" hidden>{{ issue.view.pairs[0] | escape }}</p>
+    <div class="markActions">
+      <button data-en-label="Previous mark" class="icon back" id="prevMark" aria-label="上一笔"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <span id="markPosition"></span>
+      <button data-en-label="Next mark" class="icon" id="nextMark" aria-label="下一笔"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <button data-en="See day" class="secondary" id="markDay">看这天</button>
+      <button class="primary" id="markPage"></button>
+    </div>
+  </dialog>
+  <div id="dayTip" role="tooltip" hidden></div>
+  <dialog id="dayCard" aria-labelledby="cardDate">
+    <button data-en-label="Close day" class="icon close" aria-label="关闭日签" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div id="cardContent" aria-live="polite" aria-atomic="true"><h2 id="cardDate"></h2></div>
+    <div class="cardActions">
+      <button data-en-label="Previous active day" class="icon back" id="prevDate" aria-label="上一个批注日"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <span id="cardIndex"></span>
+      <button data-en-label="Next active day" class="icon" id="nextDate" aria-label="下一个批注日"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <button data-en="Type this day" class="primary" id="typeDate"><svg aria-hidden="true"><use href="#mk"/></svg>打成日签</button>
+    </div>
+  </dialog>
+  {% endif %}
+  <dialog id="manual" class="textDialog" aria-labelledby="manualTitle">
+    <button data-en-label="Close help" class="icon close" aria-label="关闭说明" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <h2 data-en="How to use the typewriter" id="manualTitle">这台打字机怎么用？</h2>
+    {% if issue %}
+    <h3 data-en="Listen to the year">先听听这一年</h3>
+    <p data-en="Choose “Type the year” to hear the story one keystroke at a time. To read it right away, tap the top right corner of the sheet.">点“敲出这一年”，打字机会把全年的回顾逐字打在一张纸上。想直接读，点封面上那张纸的右上角。</p>
+    {% endif %}
+    <h3 data-en="Pull out the sheet">把纸抽出来</h3>
+    <p data-en="Pull the top right corner up. Let go early and the sheet slides back into the roller. You can also tap the corner or the button. Choose “Put back” or press Esc when you’re done.">捏住右上角，往上抽。轻轻拉一点就松手，纸会滑回滚筒。也可以点纸角或取纸按钮。看完点“放回去”，按 Esc 也行。</p>
+    {% if issue %}
+    <p data-en="Pulling out the sheet pauses the typewriter. Put it back and choose “Resume” to carry on. You can save each sheet as an image.">打到一半取纸，机器会停下来。放回去后，点“接着打”就能继续。想留个纪念，可以把手里这页存成图片。</p>
+    {% endif %}
+    <h3 data-en="Try typing">试打几行</h3>
+    <p data-en="Choose “Try typing” to write with your keyboard. Press Enter or push the lever to the right to start a new line. Tap the ribbon to change ink. Drafts stay on this page and disappear on reload.">点“试打几行”就能用输入法。按回车，或者把左边的拨杆往右推。点色带可以换红黑两色。临时草稿只留在这页，刷新就没了。</p>
+    {% if issue %}
+    <h3 data-en="Pick a day">随手翻一天</h3>
+    <p data-en="{{ issue.view.dayHelp[1] | escape }}">{{ issue.view.dayHelp[0] | escape }}</p>
+    {% endif %}
+
+  </dialog>
+  <dialog id="printed" aria-labelledby="fullTitle">
+    <h2 class="sr" id="fullTitle" data-en="Loose sheet">取下的纸页</h2>
+
+    <div id="printPreview"><canvas data-en-label="Typed sheet" id="snapshot" role="img" aria-label="已打出的纸页"></canvas></div>
+    <div class="printNav">
+      <button class="close" data-en="Put back" autofocus><svg aria-hidden="true"><use href="#right"/></svg>放回去</button>
+      <button data-en-label="Previous sheet" class="icon back" id="sheetPrev" aria-label="上一张"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <output id="sheetNo"></output>
+      <button data-en-label="Next sheet" class="icon" id="sheetNext" aria-label="下一张"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <button data-en="Save PNG" id="save" class="primary">保存这页</button>
+    </div>
+  </dialog>
+  <dialog class="textDialog" id="confirmPaper" aria-labelledby="newTitle">
+    <h2 data-en="Start a fresh sheet?" id="newTitle">换一张新纸？</h2>
+    <p data-en="A fresh sheet clears this draft. To keep it, cancel and take the sheet out to save it.">换纸会清掉现在写的字。要留一份，先取下这页，存成图片。</p>
+    <div class="actions"><button data-en="Cancel" id="keep" class="secondary" autofocus>先不换</button><button data-en="New sheet" id="replace" class="primary">换新纸</button></div>
+  </dialog>
+  {% if issue %}
+  <dialog id="dictionary" class="textDialog" aria-labelledby="dictName">
+    <button data-en-label="Close keywords" class="icon close" aria-label="关闭关键词" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <h2 id="dictName"></h2>
+    <p data-en="A keyword counts once per note, even if repeated three times. A note with several keywords in one topic still counts just once in that topic.">一个词写了三遍，也只算一条。加总时，同一条批注里提到好几个词，也只算一次。</p>
+    <table><thead><tr><th data-en="Keyword">关键词</th><th data-en="Papers">论文稿</th><th data-en="Rebuttals">审稿回复</th></tr></thead><tbody id="dictTable"></tbody></table>
+    <div id="dictTotal"></div>
+  </dialog>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <button data-en-label="Close methods" class="icon close" aria-label="关闭说明" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <h2 data-en="How I counted the year" id="infoTitle">这一年是怎么算的？</h2>
+    {% for line in issue.view.methods %}
+      {% if line.heading %}
+        <h3 data-en="{{ line.en | escape }}">{{ line.zh | escape }}</h3>
+      {% else %}
+        <p data-en="{{ line.en | escape }}">{{ line.zh | escape }}</p>
+      {% endif %}
+    {% endfor %}
+
+  </dialog>
+  <script id="records" type="application/json">{{ issue.data | jsonify | replace: '<', '\u003c' }}</script>
+  {% endif %}
+  </div>
+  {% include footer.liquid %}
+  <script src="folio.js"></script>
+</body>
+</html>
