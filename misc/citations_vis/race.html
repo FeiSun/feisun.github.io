@@ -70,10 +70,6 @@ h1 { margin: 0; font: 500 34px/1 var(--font-display); letter-spacing: -0.01em; }
 .fig.wide .v { font-size: 20px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 h2 { margin: 0 0 8px; font: 500 18px/1.2 var(--font-display); }
 h3 { margin: 14px 0 6px; font: 600 12px/1.2 var(--font-ui); color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.sec-head h2 { margin: 0; }
-.readout { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); min-height: 1.45em; }
-.readout b { color: var(--ink); font-weight: 600; }
 
 /* a ranked list whose rows are buttons */
 .rows { list-style: none; margin: 0; padding: 0; }
@@ -83,7 +79,6 @@ h3 { margin: 14px 0 6px; font: 600 12px/1.2 var(--font-ui); color: var(--ink-3);
 .row-btn .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-btn .sub { grid-column: 1; color: var(--ink-3); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-btn .ct { grid-row: 1; grid-column: 2; font-weight: 600; text-align: right; }
-.row-btn .when-s { grid-column: 2; color: var(--ink-3); font-size: 12px; text-align: right; }
 
 .detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .detail-head h2 { font-size: 22px; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
@@ -157,7 +152,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   var V = window.CITATION_VIEWS, root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");     // read live: the setting can change while a page is open
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function svg(inner) { return '<svg viewBox="0 0 16 16" aria-hidden="true">' + inner + "</svg>"; }
   var ICON = {
@@ -189,7 +184,11 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
 
   // ---------- time ----------
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var snap = new Date(V.snapshot), sy = snap.getUTCFullYear();
+  /* the snapshot is Python's isoformat ("2026-11-26T12:14:19.250349+00:00"): six fractional digits are outside the
+     ECMAScript date format, so keep three; a date that still does not parse counts from the start of its day */
+  var snap = new Date(String(V.snapshot).replace(/(\.\d{3})\d+/, "$1"));
+  if (isNaN(snap)) snap = new Date(String(V.snapshot).slice(0, 10) + "T00:00:00Z");
+  var sy = snap.getUTCFullYear();
   var tEnd = sy + (snap - Date.UTC(sy, 0, 1)) / (Date.UTC(sy + 1, 0, 1) - Date.UTC(sy, 0, 1));
   /* stored times are rounded to three decimals: never let the end of time fall before the last dated work */
   V.works.forEach(function (w) { if (w[0] != null && w[0] > tEnd) tEnd = w[0]; });
@@ -215,7 +214,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   /* Play button + range slider (+ optional yearly sparkline and readout).
      o: {button, slider, when, spark, t0, t1, start, seconds, clock, bars:[{t, n}], label(t) -> [main, small], onTime(t, playing)} */
   function player(o) {
-    var time = o.t1, playing = false, raf = 0, clk = o.clock || clock(o.t0, o.t1);
+    var time = o.t1, playing = false, raf = 0, timer = 0, clk = o.clock || clock(o.t0, o.t1);
     function setRange(t0, t1, c) { o.t0 = t0; o.t1 = t1; clk = c || clock(t0, t1); o.slider.min = t0.toFixed(2); o.slider.max = t1.toFixed(2); o.slider.step = "0.01"; }
     function paint() {
       o.slider.value = time;
@@ -237,12 +236,20 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       g.globalAlpha = 1;
     }
     function set(t, silent) { time = Math.min(o.t1, Math.max(o.t0, t)); if (!silent) o.onTime(time, playing); paint(); }
-    function stop() { if (!playing) return; playing = false; cancelAnimationFrame(raf); button(); o.onTime(time, false); }
+    function stop() { if (!playing) return; playing = false; cancelAnimationFrame(raf); clearTimeout(timer); button(); o.onTime(time, false); }
     function button() { o.button.innerHTML = playing ? ICON.pause : ICON.play; o.button.setAttribute("aria-label", playing ? "Pause" : "Play"); }
     function play() {
-      if (reduce) { set(o.t1); return; }
       playing = true; button();
       if (time >= o.t1 - 0.01) time = o.start != null ? Math.max(o.t0, o.start) : o.t0;   // o.start: where a replay begins (default t0)
+      if (reduceMQ.matches) {     // reduced motion: no tween, the clock moves a whole year every 0.7 s
+        o.onTime(time, true); paint();
+        timer = setTimeout(function next() {
+          if (!playing) return;
+          time = Math.min(o.t1, Math.floor(time) + 1); o.onTime(time, true); paint();
+          if (time >= o.t1) stop(); else timer = setTimeout(next, 700);
+        }, 700);
+        return;
+      }
       var p = clk.inverse(time), last = performance.now();
       (function step(now) {
         if (!playing) return;
@@ -258,7 +265,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     themeFns.push(drawSpark);
     if (o.spark) new ResizeObserver(drawSpark).observe(o.spark);
     setRange(o.t0, o.t1, o.clock); button(); paint();
-    return { set: set, stop: stop, play: play, setRange: setRange, get time() { return time; }, get playing() { return playing; } };
+    return { set: set, stop: stop, play: play, setRange: setRange, setStart: function (t) { o.start = t; }, get time() { return time; }, get playing() { return playing; } };
   }
 
   // ---------- canvas, tooltip, details, picker, dialog ----------
@@ -270,6 +277,18 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     var ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx: ctx, width: w, height: h, dpr: dpr };
   }
+  /* text cut to at most max pixels (measured with ctx's current font), with an ellipsis when cut */
+  function fitText(ctx, text, max) {
+    if (ctx.measureText(text).width <= max) return text;
+    var lo = 0, hi = text.length;
+    while (lo < hi) { var m = (lo + hi + 1) >> 1; if (ctx.measureText(text.slice(0, m).trimEnd() + "…").width <= max) lo = m; else hi = m - 1; }
+    return lo ? text.slice(0, lo).trimEnd() + "…" : "";
+  }
+  /* calls f whenever the window moves to a screen of another pixel density, for a sharper backing store */
+  function onDensityChange(f) {
+    (function watch() { matchMedia("(resolution: " + devicePixelRatio + "dppx)").addEventListener("change", function () { f(); watch(); }, { once: true }); })();
+  }
+  function chip(value, key) { var c = el("div", "chip"); c.append(el("b", null, value), el("span", null, key)); return c; }
   function tip(container) {
     var t = el("div", "tip"); t.hidden = true; container.appendChild(t);
     return {
@@ -282,14 +301,15 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       hide: function () { t.hidden = true; }
     };
   }
-  var detailsPromise = null;
-  /* titles, bylines and links of the citing works, aligned with V.works; loaded on first use */
+  var detailsPromise = null, detailsFailed = false;
+  /* titles, bylines and links of the citing works, aligned with V.works; loaded on first use. A failed load stays
+     failed (the promise stays rejected), so callers asking on every pointer move do not insert the script again. */
   function details() {
     if (!detailsPromise) detailsPromise = new Promise(function (ok, fail) {
       if (window.CITATION_VIEW_DETAILS) return ok(window.CITATION_VIEW_DETAILS);
       var s = document.createElement("script"); s.src = "views-details.js"; s.async = true;
-      s.onload = function () { ok(window.CITATION_VIEW_DETAILS); };
-      s.onerror = function () { detailsPromise = null; fail(new Error("views-details.js failed to load")); };
+      s.onload = function () { if (window.CITATION_VIEW_DETAILS) ok(window.CITATION_VIEW_DETAILS); else s.onerror(); };
+      s.onerror = function () { detailsFailed = true; fail(new Error("views-details.js failed to load")); };
       document.head.appendChild(s);
     });
     return detailsPromise;
@@ -303,12 +323,15 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     var cut = title.slice(0, max), sp = cut.lastIndexOf(" ");
     return (sp > max * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s,;:\-]+$/, "") + "…";
   }
-  function picker(button, onSelect) {
-    var cited = V.papers.map(function (p, i) { return { key: String(i), title: p.t, year: p.y, n: p.n, yearly: p.yr }; })
+  /* `here` names the view, so the choice is kept in ?paper= and linked to the other views; initial() gives
+     the paper ?paper= names (-1 for none) */
+  function picker(button, onSelect, here) {
+    var cited = V.papers.map(function (p, i) { return { key: String(i), pid: p.id, title: p.t, year: p.y, n: p.n, yearly: p.yr }; })
       .filter(function (p) { return p.n > 0; });     // same list as the map pages: papers with at least one citing paper
-    return window.PaperPicker({ button: button, total: V.stats.works, allLabel: "All " + cited.length + " cited papers",
-      papers: cited,
+    var pk = window.PaperPicker({ button: button, total: V.stats.works, allLabel: "All " + cited.length + " cited papers",
+      papers: cited, here: here,
       onSelect: function (k) { onSelect(k === "" ? -1 : +k); } });
+    return { set: pk.set, open: pk.open, initial: function () { var k = pk.initial(); return k === "" ? -1 : +k; } };
   }
   function about(button, dialog) {
     button.addEventListener("click", function () { dialog.showModal(); });
@@ -321,8 +344,8 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); onPick(b.dataset[attr]); }); });
   }
   /* run fn (which rebuilds lists inside root) and put focus back on the same row of the same list */
-  function keepFocus(root, fn) {
-    var a = document.activeElement, list = a && root.contains(a) && a.closest ? a.closest("ol, ul") : null, i = list && list.id ? [].indexOf.call(list.querySelectorAll("button, a"), a) : -1, id = list && list.id;
+  function keepFocus(scope, fn) {
+    var a = document.activeElement, list = a && scope.contains(a) && a.closest ? a.closest("ol, ul") : null, i = list && list.id ? [].indexOf.call(list.querySelectorAll("button, a"), a) : -1, id = list && list.id;
     fn();
     if (i < 0) return;
     var again = document.getElementById(id), items = again && !again.closest("[hidden]") ? again.querySelectorAll("button, a") : [];
@@ -340,9 +363,33 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { themeFns.forEach(function (f) { f(C); }); });
 
-  window.Shell = { V: V, C: C, $: $, fmt: fmt, el: el, reduce: reduce, ICON: ICON, tEnd: tEnd, monthLabel: monthLabel, monthOf: monthOf, safeLink: safeLink, keepFocus: keepFocus, workDate: workDate, upTo: upTo,
-    clock: clock, linear: linear, player: player, size: size, tip: tip, details: details, paperLink: paperLink, shortName: shortName,
+  window.Shell = { V: V, C: C, $: $, fmt: fmt, el: el, get reduce() { return reduceMQ.matches; }, get detailsFailed() { return detailsFailed; }, tEnd: tEnd, monthLabel: monthLabel, monthOf: monthOf, safeLink: safeLink, keepFocus: keepFocus, workDate: workDate, upTo: upTo,
+    clock: clock, linear: linear, player: player, size: size, fitText: fitText, onDensityChange: onDensityChange, chip: chip, tip: tip, details: details, paperLink: paperLink, shortName: shortName,
     picker: picker, about: about, onEscape: onEscape, seg: seg, announce: announce, onTheme: function (f) { themeFns.push(f); } };
+})();
+</script>
+
+<style>
+/* the "Open in" row of links that carries one paper to the other views (?paper=) */
+.pk-views{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:8px;font-size:12.5px;line-height:1.4;color:var(--pk-muted)}
+.pk-views[hidden],html[data-embed] .pk-views{display:none}
+.pk-views a{padding:3px 0;color:var(--pk-ink);text-decoration:none;border-bottom:1px solid var(--pk-line)}
+.pk-views a:hover{border-bottom-color:currentColor}
+</style>
+<script>
+/* PaperViews: one paper followed across the views. ?paper=<id> names it (the build's paper_id);
+   get() reads it, set(id) writes it without a reload, row(here) is the "Open in" line of links to the other views. */
+window.PaperViews=(function(){
+ const VIEWS=[['atlas','Atlas'],['reach','Reach'],['story','Story'],['flow','Flow'],['constellation','Constellation'],['race','Race'],['record','Record']];
+ const valid=id=>typeof id==='string'&&/^[0-9a-f]{8}$/.test(id);
+ function get(){try{const id=new URLSearchParams(location.search).get('paper');return valid(id)?id:'';}catch(e){return '';}}
+ function set(id){try{const u=new URL(location.href);if(valid(id))u.searchParams.set('paper',id);else u.searchParams.delete('paper');
+  if(u.href!==location.href)history.replaceState(history.state,'',u.href);}catch(e){}}   // file:// pages may refuse; the links still carry the paper
+ function row(here){const nav=document.createElement('nav');nav.className='pk-views';nav.hidden=true;nav.setAttribute('aria-label','This paper in other views');
+  nav.append(document.createTextNode('Open in'));
+  const links=VIEWS.filter(v=>v[0]!==here).map(v=>{const a=document.createElement('a');a.textContent=v[1];a.dataset.view=v[0];nav.append(a);return a;});
+  return {el:nav,show(id){nav.hidden=!valid(id);if(valid(id))for(const a of links)a.href=a.dataset.view+'.html?paper='+id;}};}
+ return {get,set,row};
 })();
 </script>
 
@@ -382,21 +429,24 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
 }
 </style>
 <script>
-/* PaperPicker({button, papers:[{key,title,year,n,yearly}], total, allLabel, value, onSelect(key)}) -> {set(key)}
-   papers come ranked; key '' means all papers. */
+/* PaperPicker({button, papers:[{key,pid,title,year,n,yearly}], total, allLabel, onSelect(key), here}) -> {set(key), open(), initial()}
+   papers come ranked; key '' means all papers. With `here` (this view's name) the choice is kept in ?paper=
+   and an "Open in" row under the button links to the other views; initial() is the key ?paper= names, or ''. */
 window.PaperPicker=function(o){
  const btn=o.button,papers=o.papers,fmt=n=>new Intl.NumberFormat('en-US').format(n),SVG='http://www.w3.org/2000/svg';
  const fold=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const MAC=/Mac|iPhone|iPad/.test(navigator.platform),TOUCH=matchMedia('(pointer:coarse)').matches;
- let value=o.value||'',back=null,dlg=null,input=null,list=null,live=null,items=[],at=0,lastFocus=null,gen=0;
+ let value='',back=null,dlg=null,input=null,list=null,live=null,items=[],at=0,lastFocus=null,gen=0;
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
  const rank=new Map(papers.map((p,i)=>[p.key,i+1]));
  for(const p of papers)p._hay=fold(p.title+' '+(p.year||''));
  btn.classList.add('pk-trigger');btn.setAttribute('aria-haspopup','dialog');btn.replaceChildren();
  const now=mk('span','pk-now'),kbd=mk('kbd',null,MAC?'⌘K':'Ctrl K');kbd.setAttribute('aria-hidden','true');
  btn.append(now,kbd);
- function label(){const p=papers.find(p=>p.key===value);now.textContent=p?p.title:o.allLabel;btn.title=p?p.title:'';btn.setAttribute('aria-label','Paper: '+(p?p.title:o.allLabel));}
- label();
+ const views=o.here?PaperViews.row(o.here):null;if(views)btn.after(views.el);
+ function label(write){const p=papers.find(p=>p.key===value);now.textContent=p?p.title:o.allLabel;btn.title=p?p.title:'';btn.setAttribute('aria-label','Paper: '+(p?p.title:o.allLabel));
+  if(views){const id=p&&p.pid||'';views.show(id);if(write)PaperViews.set(id);}}
+ label(false);   // ?paper= stays until the page has read it
  function spark(p){const s=document.createElementNS(SVG,'svg');s.setAttribute('viewBox','0 0 74 20');s.setAttribute('class','pk-spark');s.setAttribute('aria-hidden','true');
   const v=p.yearly||[],mx=Math.max(1,...v),bw=74/Math.max(1,v.length);
   v.forEach((x,i)=>{if(!x)return;const h=Math.max(1.5,Math.sqrt(x/mx)*18),r=document.createElementNS(SVG,'rect');
@@ -423,7 +473,7 @@ window.PaperPicker=function(o){
   [...list.children].forEach((r,i)=>r.setAttribute('aria-selected',String(i===at)));
   input.setAttribute('aria-activedescendant','pk-o'+gen+'-'+at);if(!mouse)list.children[at]?.scrollIntoView({block:'nearest'});}
  // the page reacts first (it may rebuild the element that had focus), then focus returns
- function pick(i){const p=items[i];if(!p)return;const changed=p.key!==value;shut();if(changed){value=p.key;label();o.onSelect(value);}refocus();}
+ function pick(i){const p=items[i];if(!p)return;const changed=p.key!==value;shut();if(changed){value=p.key;label(true);o.onSelect(value);}refocus();}
  function refocus(){(lastFocus&&lastFocus!==document.body&&document.contains(lastFocus)?lastFocus:btn).focus({preventScroll:true});}
  function close(){if(!back)return;shut();refocus();}
  function shut(){if(!back)return;back.remove();back=null;document.documentElement.style.overflow='';document.removeEventListener('keydown',keys,true);visualViewport?.removeEventListener('resize',fit);}
@@ -451,15 +501,15 @@ window.PaperPicker=function(o){
   document.addEventListener('keydown',keys,true);visualViewport?.addEventListener('resize',fit);fit();
   render();input.focus();}
  btn.addEventListener('click',open);
- if(o.shortcut!==false)document.addEventListener('keydown',e=>{if(e.repeat||e.isComposing||e.altKey||e.key.toLowerCase()!=='k'||!(MAC?e.metaKey:e.ctrlKey))return;e.preventDefault();back?close():open();});
- return {set(k){value=k||'';label();},open};
+ document.addEventListener('keydown',e=>{if(e.repeat||e.isComposing||e.altKey||e.key.toLowerCase()!=='k'||!(MAC?e.metaKey:e.ctrlKey))return;e.preventDefault();back?close():open();});
+ function initial(){const id=PaperViews.get(),p=id&&papers.find(p=>p.pid===id);return p?p.key:'';}
+ return {set(k){value=k||'';label(true);},open,initial};
 };
 </script>
 
 <style>
 .clockbar { display: flex; align-items: center; gap: 12px; margin: 2px 0 6px; }
 .clockbar .when { text-align: left; font-size: 20px; min-width: 0; }
-.clockbar .when small { display: inline; margin-left: 10px; font-size: 12.5px; }
 .lanes { position: relative; }
 #lanes { width: 100%; cursor: crosshair; touch-action: pan-y; }
 #lanes.pointing { cursor: pointer; }
@@ -538,6 +588,7 @@ window.PaperPicker=function(o){
   var S = window.Shell, V = S.V, P = V.papers, W = V.works, N = P.length, C = S.C, $ = S.$, fmt = S.fmt, el = S.el;
   var canvas = $("lanes"), wrap = $("lanesWrap"), slider = $("time"), tip = S.tip(wrap), tEnd = S.tEnd;
   var STEP = 1 / 24, HOLD = 12, SMOOTH = 6;   // half-month samples; an overtake must hold six months
+  var LANES = 12, LANES_NARROW = 8, UNRANKED = 999;     // lanes shown; the rank of a paper below MIN citations
   var HUES = { light: ["#2f6fb0", "#c2562e", "#16906a", "#8a5cb8", "#a8800f", "#b54a6a", "#1d7f8c", "#6f7f2a", "#8a5a3c", "#5d6b7a"],
                dark: ["#5b9ae0", "#e0774a", "#35b08a", "#a98ae0", "#c79d2a", "#dc7396", "#3fa9b8", "#9aab45", "#b98564", "#8b9aab"] };
 
@@ -566,14 +617,15 @@ window.PaperPicker=function(o){
   });
   var cal = raw.map(function (a, j) { return a.map(function (t) { return Math.max(t, born[j]); }).sort(function (x, y) { return x - y; }); });
   var age = cal.map(function (a, j) { return a.map(function (t) { return t - born[j]; }); });
-  var vmax = Math.max.apply(null, P.map(function (p) { return p.n; }));
+  var vmax = Math.max(1, Math.max.apply(null, P.map(function (p) { return p.n; })));
   var MIN = Math.min(10, Math.max(1, Math.ceil(vmax / 10)));     // a paper is ranked from its tenth citation (fewer for a small record)
+  var ORDINAL = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
 
   // ---------- one model per clock: sampled values, ranks, smoothed lanes, overtakes ----------
   function model(mode, K) {
     var t0 = mode === "calendar" ? Math.floor(Math.min.apply(null, cal.map(function (a) { return a.length ? a[0] : tEnd; }))) : 0;
     var t1 = mode === "calendar" ? tEnd : Math.max.apply(null, P.map(function (p, j) { return p.n >= MIN ? tEnd - born[j] : 0; }).concat([1]));   // every paper that can be ranked, not only today's top K
-    var n = Math.ceil((t1 - t0) / STEP) + 1, ts = new Float32Array(n), s, j;
+    var n = Math.ceil((t1 - t0) / STEP) + 1, ts = new Float64Array(n), s, j;     // doubles: compared with tEnd, a double
     for (s = 0; s < n; s++) ts[s] = Math.min(t1, t0 + s * STEP);
     var val = P.map(function () { return new Int32Array(n); }), rank = P.map(function () { return new Int16Array(n); });
     var order = [];
@@ -584,56 +636,67 @@ window.PaperPicker=function(o){
       }
       var o = []; for (j = 0; j < N; j++) if (val[j][s] >= MIN) o.push(j);
       o.sort(function (a, b) { return val[b][s] - val[a][s] || a - b; });
-      for (j = 0; j < N; j++) rank[j][s] = 999;
+      for (j = 0; j < N; j++) rank[j][s] = UNRANKED;
       o.forEach(function (q, r) { rank[q][s] = r; });
       order.push(o);
     }
-    // lanes are a moving average of the rank; prefix sums make any window cheap
+    // lanes are a moving average of the rank; prefix sums make any window cheap. A rank below the lanes counts
+    // as just past the last lane, so a ribbon leaving the board runs off the bottom instead of diving to 999.
     var off = K + 1.2, pre = P.map(function () { return new Float32Array(n + 1); });
     for (j = 0; j < N; j++) for (s = 0; s < n; s++) pre[j][s + 1] = pre[j][s] + Math.min(off, rank[j][s]);
     // a overtakes b at s when a is ahead from s on for at least HOLD samples (or to the end)
-    var events = [], ahead = new Map();
+    var events = [];
     for (s = 1; s < n; s++) {
       var top = order[s].slice(0, K);
       for (var x = 0; x < top.length; x++) for (var y = x + 1; y < top.length; y++) {
         var a = top[x], b = top[y];
-        if (rank[a][s - 1] < rank[b][s - 1] || rank[b][s - 1] === 999) continue;     // was already ahead, or b was unranked
+        if (rank[a][s - 1] < rank[b][s - 1] || rank[b][s - 1] === UNRANKED) continue;     // was already ahead, or b was unranked
         var holds = true;
         for (var h = s; h < Math.min(n, s + HOLD); h++) if (rank[a][h] > rank[b][h]) { holds = false; break; }
-        var key = a * N + b;
         var both = mode === "calendar" || (ts[s] <= tEnd - born[a] && ts[s] <= tEnd - born[b]);     // not against a paper that is younger than the clock
-        if (holds && both && ahead.get(key) !== s - 1) events.push({ s: s, t: ts[s], a: a, b: b, to: rank[a][s] });
-        if (holds) ahead.set(key, s);
+        if (mode === "calendar" && s === n - 1 && val[a][s] - P[a].u <= val[b][s] - P[b].u) both = false;   // the undated works joining at the end are no overtake
+        if (holds && both) events.push({ s: s, t: ts[s], a: a, b: b, to: rank[a][s] });
       }
     }
     var ever = []; for (j = 0; j < N; j++) { for (s = 0; s < n; s++) if (rank[j][s] < K) { ever.push(j); break; } }
-    var hue = new Map(); for (j = 0; j < Math.min(10, N); j++) hue.set(j, j);     // the ten most cited papers carry a colour, the rest are neutral
-    return { hue: hue, mode: mode, t0: t0, t1: t1, n: n, ts: ts, val: val, rank: rank, pre: pre, order: order, events: events, ever: ever, K: K };
+    return { mode: mode, t0: t0, t1: t1, n: n, ts: ts, val: val, rank: rank, pre: pre, order: order, events: events, ever: ever, K: K };
   }
 
   // ---------- state ----------
   var rowAt = new Map(), snap = true, lastDraw = 0;
-  var mode = "calendar", K = 12, M = null, time = tEnd, playing = false, selected = -1, hover = -1, dirty = true;
+  var mode = "calendar", K = LANES, M = null, time = tEnd, selected = -1, hover = -1, dirty = false, raf = 0;
   var width = 0, height = 0, ctx = null, laneH = 40, top = 46, x0 = 14, x1 = 0, labelW = 300, narrow = false;
-  var X = function (t) { return x0 + (x1 - x0) * (t - M.t0) / (M.t1 - M.t0); };
-  var sampleAt = function (t) { return t >= M.t1 - 0.006 ? M.n - 1 : Math.max(0, Math.min(M.n - 1, (t - M.t0) / STEP)); };
+  var X = function (t) { return x0 + (x1 - x0) * (t - M.t0) / (M.t1 - M.t0 || 1); };
+  /* sample position (fractional) of time t, and back; the last interval ends at t1 and is shorter than STEP */
+  function sampleAt(t) {
+    var n = M.n, s = (t - M.t0) / STEP;
+    if (n < 2 || t >= M.t1) return n - 1;
+    if (s < n - 2) return Math.max(0, s);
+    return Math.min(n - 1, n - 2 + (t - M.ts[n - 2]) / (M.ts[n - 1] - M.ts[n - 2]));
+  }
+  function timeAt(f) { var i = Math.floor(f); return i >= M.n - 1 ? M.ts[M.n - 1] : M.ts[i] + (M.ts[i + 1] - M.ts[i]) * (f - i); }
   function at(arr, f) { var i = Math.floor(f), g = f - i; return i >= arr.length - 1 ? arr[arr.length - 1] : arr[i] + (arr[i + 1] - arr[i]) * g; }
   var laneY = function (r) { return top + (r + 0.5) * laneH; }, headS = 0;
   /* lane of paper j at sample s: its rank averaged over a window that closes at both ends of the data and
      at the playhead (headS), so the head of a ribbon always sits on the paper's true rank */
   function LN(j, s) { var w = Math.max(0, Math.min(SMOOTH, s, M.n - 1 - s, headS - s)); return (M.pre[j][s + w + 1] - M.pre[j][s - w]) / (2 * w + 1); }
   var half = function (v) { return Math.max(0.8, 0.5 * laneH * 0.86 * Math.sqrt(v / vmax)); };
-  var color = function (j) { return M.hue.has(j) ? HUES[C.dark ? "dark" : "light"][M.hue.get(j)] : C["ink-2"]; };
+  var hued = function (j) { return j < 10; };     // the ten most cited papers carry a colour, the rest are neutral
+  var color = function (j) { return hued(j) ? HUES[C.dark ? "dark" : "light"][j] : C["ink-2"]; };
   var alive = function (j, t) { return mode === "calendar" || t <= tEnd - born[j] + 1e-6; };
 
+  var laidOut = "";
   function layout() {
-    narrow = wrap.clientWidth < 640; K = narrow ? 8 : 12; labelW = narrow ? 150 : Math.min(330, wrap.clientWidth * 0.36);
+    var key = wrap.clientWidth + "x" + innerHeight + "@" + devicePixelRatio;     // the observer and the window both report a resize
+    if (key === laidOut) return;
+    laidOut = key;
+    narrow = wrap.clientWidth < 640; K = narrow ? LANES_NARROW : LANES; labelW = narrow ? 150 : Math.min(330, wrap.clientWidth * 0.36);
     laneH = Math.max(34, Math.min(54, (innerHeight - 190) / K));
     var s = S.size(canvas, wrap.clientWidth, top + K * laneH + 10); canvas.style.height = s.height + "px";
     ctx = s.ctx; width = s.width; height = s.height; x1 = width - labelW;
-    if (!M || M.K !== K || M.mode !== mode) rebuild(M && M.mode === mode);
+    if (!M || M.K !== K) rebuild(!!M);
     slider.style.left = (x0 - 9) + "px"; slider.style.width = (x1 - x0 + 18) + "px";
-    dirty = true;
+    invalidate();
   }
   function rebuild(keepTime) {
     M = model(mode, K); snap = true;
@@ -645,9 +708,9 @@ window.PaperPicker=function(o){
   // ---------- drawing ----------
   function ribbon(g, j, f) {              // the path of paper j from its first ranked sample to sample position f
     var val = M.val[j], last = Math.floor(f), s = 0, pts = [];
-    while (s <= last && M.rank[j][Math.min(M.n - 1, s + SMOOTH)] === 999) s++;     // below the lanes until its first ranked month
+    while (s <= last && M.rank[j][Math.min(M.n - 1, s + SMOOTH)] === UNRANKED) s++;     // below the lanes until its first ranked month
     for (; s <= last; s++) pts.push([X(M.ts[s]), laneY(LN(j, s)), half(val[s])]);
-    if (f > last && last < M.n - 1) pts.push([X(M.ts[last] + (f - last) * STEP), laneY(LN(j, last)), half(at(val, f))]);
+    if (f > last && last < M.n - 1) pts.push([X(timeAt(f)), laneY(LN(j, last)), half(at(val, f))]);
     if (pts.length < 2) return null;
     g.beginPath(); g.moveTo(pts[0][0], pts[0][1] - pts[0][2]);
     var i; for (i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1] - pts[i][2]);
@@ -662,7 +725,7 @@ window.PaperPicker=function(o){
     g.clearRect(0, 0, width, height);
     // axis
     g.font = "11.5px " + C.ui; g.textBaseline = "alphabetic"; g.lineWidth = 1;
-    var gap = (x1 - x0) / (M.t1 - M.t0), every = gap < 26 ? 2 : 1, shortYear = gap < 44;
+    var gap = (x1 - x0) / (M.t1 - M.t0 || 1), every = gap < 26 ? 2 : 1, shortYear = gap < 44;
     for (var y = Math.ceil(M.t0); y <= Math.floor(M.t1); y++) {
       var x = Math.round(X(y)) + 0.5;
       g.strokeStyle = C.rule; g.beginPath(); g.moveTo(x, top - 4); g.lineTo(x, height - 6); g.stroke();
@@ -675,7 +738,7 @@ window.PaperPicker=function(o){
     M.ever.slice().sort(function (a, b) { return M.rank[b][headS] - M.rank[a][headS]; }).forEach(function (q) {
       var endF = mode === "age" ? Math.min(f, sampleAt(tEnd - born[q])) : f, head = ribbon(g, q, endF);
       if (!head) return;
-      g.globalAlpha = dimOthers && q !== focus ? 0.16 : M.hue.has(q) ? 0.86 : 0.5; g.fillStyle = color(q); g.fill();
+      g.globalAlpha = dimOthers && q !== focus ? 0.16 : hued(q) ? 0.86 : 0.5; g.fillStyle = color(q); g.fill();
       if (endF < f) {                                // younger than the clock: its count is frozen from here on
         g.globalAlpha = dimOthers && q !== focus ? 0.12 : 0.6; g.strokeStyle = color(q); g.lineWidth = 1.2; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(head[0], head[1]);
         for (i = Math.ceil(endF); i <= headS; i++) g.lineTo(X(M.ts[i]), laneY(LN(q, i)));
@@ -688,7 +751,7 @@ window.PaperPicker=function(o){
     var marks = M.events.filter(function (e) { return e.t <= time && (focus >= 0 ? e.a === focus : e.to === 0); });
     marks.forEach(function (e) {
       var mx = X(e.t), my = laneY(LN(e.a, e.s));
-      g.fillStyle = C.bg; g.strokeStyle = color(e.a); g.lineWidth = 1.6; g.beginPath(); g.arc(mx, my, 4, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = C.bg; g.strokeStyle = color(e.a); g.lineWidth = 1.6; g.beginPath(); g.arc(mx, my, 4, 0, 2 * Math.PI); g.fill(); g.stroke();
     });
     var flag = null;
     if (focus < 0) flag = marks[marks.length - 1];
@@ -707,30 +770,32 @@ window.PaperPicker=function(o){
     g.textBaseline = "middle";
     var nameX = x1 + (narrow ? 26 : 44), valX = width - 2;
     // rows sit on whole ranks and slide when two papers swap; a hairline ties each row to its ribbon
-    var board = M.order[headS].slice(0, K + 1).map(function (q, i) { return { q: q, r: i, ln: i }; }), seen = new Set();
+    var board = M.order[headS].slice(0, K + 1).map(function (q, i) { return { q: q, r: i }; }), seen = new Set();
     board.forEach(function (o) {
       var was = rowAt.get(o.q); seen.add(o.q);
-      if (was == null || S.reduce || snap) was = o.r; else if (Math.abs(o.r - was) > 0.01) { was += (o.r - was) * ease; dirty = true; } else was = o.r;
+      if (was == null || S.reduce || snap) was = o.r; else if (Math.abs(o.r - was) > 0.01) { was += (o.r - was) * ease; dirty = true; } else was = o.r;     // still sliding: draw again
       rowAt.set(o.q, was); o.row = was;
     });
     rowAt.forEach(function (_, q) { if (!seen.has(q)) rowAt.delete(q); });
     snap = false;
+    var FADE = K - 0.35;     // a row sliding off the board fades out over its last third of a lane
     board.forEach(function (o) {
-      var q = o.q, ln = o.ln; if (o.row > K - 0.35) return;
-      var yy = laneY(o.row), a = Math.max(0, Math.min(1, (K - 0.35 - o.row) * 3)), v = M.val[q][headS], dim = dimOthers && q !== focus;
+      var q = o.q; if (o.row > FADE) return;
+      var yy = laneY(o.row), a = Math.max(0, Math.min(1, (FADE - o.row) * 3)), v = M.val[q][headS], dim = dimOthers && q !== focus;
       g.globalAlpha = a * (dim ? 0.35 : 1);
-      g.strokeStyle = color(q); g.lineWidth = 1; g.beginPath(); g.moveTo(xp + 3, laneY(ln)); g.lineTo(x1 + (narrow ? 4 : 10), yy); g.globalAlpha *= 0.4; g.stroke(); g.globalAlpha = a * (dim ? 0.35 : 1);
-      g.fillStyle = color(q); g.beginPath(); g.arc(x1 + (narrow ? 12 : 22), yy, M.hue.has(q) ? 4 : 3, 0, 7); g.fill();
+      g.strokeStyle = color(q); g.lineWidth = 1; g.beginPath(); g.moveTo(xp + 3, laneY(o.r)); g.lineTo(x1 + (narrow ? 4 : 10), yy); g.globalAlpha *= 0.4; g.stroke(); g.globalAlpha = a * (dim ? 0.35 : 1);
+      g.fillStyle = color(q); g.beginPath(); g.arc(x1 + (narrow ? 12 : 22), yy, hued(q) ? 4 : 3, 0, 2 * Math.PI); g.fill();
       g.textAlign = "right"; g.font = "600 13px " + C.ui; g.fillStyle = C.ink; var vt = fmt(v); g.fillText(vt, valX, yy);
       var room = valX - g.measureText(vt).width - 10 - nameX;
       g.textAlign = "left"; g.font = (q === focus ? "600 " : "500 ") + (narrow ? "13px " : "15px ") + C.display;
-      g.fillStyle = alive(q, time) ? C.ink : C["ink-3"]; g.fillText(fit(g, S.shortName(P[q].t, narrow ? 18 : 40), room), nameX, yy);
+      g.fillStyle = alive(q, time) ? C.ink : C["ink-3"]; g.fillText(S.fitText(g, S.shortName(P[q].t, narrow ? 18 : 40), room), nameX, yy);
     });
     g.globalAlpha = 1;
   }
-  function fit(g, s, w) { if (g.measureText(s).width <= w) return s; var lo = 0, hi = s.length; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (g.measureText(s.slice(0, m) + "…").width <= w) lo = m; else hi = m - 1; } return s.slice(0, lo).replace(/\s+$/, "") + "…"; }
   function label(t) { if (mode === "calendar") return S.monthLabel(t); var m = Math.round(t * 12); return (m >= 12 ? Math.floor(m / 12) + " y " : "") + (m % 12 ? m % 12 + " mo" : m >= 12 ? "" : "0 mo"); }
-  (function frame() { if (dirty && M) draw(); requestAnimationFrame(frame); })();
+  /* draw on demand: a frame only while something changed (or rows are still sliding) */
+  function frame() { raf = 0; if (dirty && M) draw(); if (dirty) raf = requestAnimationFrame(frame); }
+  function invalidate() { dirty = true; if (!raf) raf = requestAnimationFrame(frame); }
 
   /* pointer position inside the canvas */
   function ex(e) { return e.clientX - canvas.getBoundingClientRect().left; }
@@ -748,7 +813,8 @@ window.PaperPicker=function(o){
     var fs = sampleAt(t), hit = -1, hd = Infinity;
     M.ever.forEach(function (q) {
       var ln = LN(q, Math.round(fs)); if (ln > K) return;
-      var d = Math.abs(laneY(ln) - my), lim = Math.max(7, half(at(M.val[q], fs)) + 2);
+      var dotted = mode === "age" && t > tEnd - born[q];        // past its present age: a thin dotted line
+      var d = Math.abs(laneY(ln) - my), lim = dotted ? 7 : Math.max(7, half(at(M.val[q], fs)) + 2);
       if (d < lim && d < hd) { hd = d; hit = q; }
     });
     return { j: hit, f: fs, t: t };
@@ -756,13 +822,14 @@ window.PaperPicker=function(o){
   canvas.addEventListener("pointermove", function (e) {
     if (e.pointerType === "touch") return;
     var hit = pick(ex(e), ey(e));
-    if (hit.j !== hover) { hover = hit.j; dirty = true; }
+    if (hit.j !== hover) { hover = hit.j; invalidate(); }
     canvas.classList.toggle("pointing", hit.j >= 0);
     if (hit.j < 0 || ex(e) > x1) { tip.hide(); return; }
-    var r = M.rank[hit.j][Math.round(hit.f)];
-    tip.show(ex(e), ey(e), [el("div", "t-name", P[hit.j].t), el("div", "t-meta", label(hit.t) + " · " + fmt(at(M.val[hit.j], hit.f)) + " citing papers" + (r < 999 ? " · #" + (r + 1) : ""))]);
+    var hs = Math.floor(hit.f), r = M.rank[hit.j][hs];     // the sampled count, as on the board
+    var when = mode === "age" && hit.t > tEnd - born[hit.j] ? "now (" + label(tEnd - born[hit.j]) + ")" : label(hit.t);
+    tip.show(ex(e), ey(e), [el("div", "t-name", P[hit.j].t), el("div", "t-meta", when + " · " + fmt(M.val[hit.j][hs]) + " citing papers" + (r < UNRANKED ? " · #" + (r + 1) : ""))]);
   });
-  canvas.addEventListener("pointerleave", function () { if (hover >= 0) { hover = -1; dirty = true; } tip.hide(); });
+  canvas.addEventListener("pointerleave", function () { if (hover >= 0) { hover = -1; invalidate(); } tip.hide(); });
   canvas.addEventListener("click", function (e) {
     var hit = pick(ex(e), ey(e));
     if (hit.j >= 0) choose(hit.j === selected ? -1 : hit.j);
@@ -771,8 +838,8 @@ window.PaperPicker=function(o){
   });
 
   // ---------- side panel ----------
-  var paperPicker = S.picker($("paperBtn"), function (j) { choose(j); });
-  function choose(j) { selected = j; paperPicker.set(j < 0 ? "" : String(j)); dirty = true; panel(); if (j >= 0) S.announce(P[j].t + " selected"); }
+  var paperPicker = S.picker($("paperBtn"), function (j) { choose(j); }, "race");
+  function choose(j) { selected = j; paperPicker.set(j < 0 ? "" : String(j)); invalidate(); panel(); if (j >= 0) S.announce(P[j].t + " selected"); }
   $("dClose").addEventListener("click", function () { choose(-1); });
   function eventRow(e, text, sub) {
     var li = el("li"), b = el("button", "row-btn"); b.type = "button";
@@ -781,6 +848,7 @@ window.PaperPicker=function(o){
     li.append(b); return li;
   }
   function panel() { S.keepFocus(document.querySelector(".side"), fill); }
+  var listed = null;     // the model and paper the event lists were built for: they do not change with time
   function fill() {
     if (!M) return;
     var f = Math.floor(sampleAt(time)), lead = M.order[f][0];
@@ -788,21 +856,24 @@ window.PaperPicker=function(o){
     $("fLead").textContent = lead != null ? P[lead].t : "No citations yet";
     $("fLeadS").textContent = lead != null ? fmt(M.val[lead][f]) + " citing papers" : "";
     var open = selected >= 0; $("detail").hidden = !open; $("eventsSec").hidden = open;
+    var same = listed && listed.M === M && listed.j === selected;
+    listed = { M: M, j: selected };
     if (!open) {
+      if (same) { $("eventsSec").hidden = !$("events").childElementCount; return; }
       var ev = M.events.filter(function (e) { return e.to <= 2; });
       $("events").replaceChildren.apply($("events"), ev.map(function (e) { return eventRow(e, S.shortName(P[e.a].t, 40), "passes " + S.shortName(P[e.b].t, 34) + " for #" + (e.to + 1)); }));
       $("eventsSec").hidden = !ev.length;
       return;
     }
-    var p = P[selected], r = M.rank[selected][f], best = 999, bestS = 0, firstIn = -1, s;
+    var p = P[selected], r = M.rank[selected][f], best = UNRANKED, bestS = 0, firstIn = -1, s;
     for (s = 0; s < M.n; s++) { var q = M.rank[selected][s]; if (q < best) { best = q; bestS = s; } if (firstIn < 0 && q < K) firstIn = s; }
     $("dName").replaceChildren(S.paperLink(selected));
     $("dSub").textContent = (p.y ? "Published " + p.y + " · " : "") + fmt(p.n) + " citing papers";
-    function chip(v, k) { var c = el("div", "chip"); c.append(el("b", null, v), el("span", null, k)); return c; }
-    var chips = [chip(r < 999 ? "#" + (r + 1) : "–", mode === "calendar" ? "in " + label(time) : "at " + label(time).trim())];
-    if (best < 999) chips.push(chip("#" + (best + 1), "best, from " + label(M.ts[bestS]).trim()));
-    if (firstIn >= 0) chips.push(chip(label(M.ts[firstIn]).trim(), "entered the top " + K));
+    var chips = [S.chip(r < UNRANKED ? "#" + (r + 1) : "–", mode === "calendar" ? "in " + label(time) : "at " + label(time).trim())];
+    if (best < UNRANKED) chips.push(S.chip("#" + (best + 1), "best, from " + label(M.ts[bestS]).trim()));
+    if (firstIn >= 0) chips.push(S.chip(label(M.ts[firstIn]).trim(), "entered the top " + K));
     $("dChips").replaceChildren.apply($("dChips"), chips);
+    if (same) return;
     var mine = M.events.filter(function (e) { return e.a === selected; });
     $("dPassH").hidden = !mine.length;
     $("dPass").replaceChildren.apply($("dPass"), mine.map(function (e) { return eventRow(e, "Passes " + S.shortName(P[e.b].t, 36), "for #" + (e.to + 1) + " with " + fmt(M.val[e.a][e.s])); }));
@@ -813,25 +884,27 @@ window.PaperPicker=function(o){
   player = S.player({ button: $("playBtn"), slider: slider, when: $("when"), t0: 0, t1: 1, seconds: 26,
     label: function (t) { return M ? [mode === "calendar" ? label(t) : label(t).trim() + " after publication", ""] : ["", ""]; },
     onTime: function (t, isPlaying) {
-      time = t; playing = isPlaying; dirty = true;
+      time = t; invalidate();
       if (!isPlaying) { panel(); return; }
       if (!panelTimer) panelTimer = setTimeout(function () { panelTimer = 0; panel(); }, 250);
     } });
-  S.seg($("modeSeg"), "mode", function (m) { player.stop(); mode = m; selected = -1; paperPicker.set(""); rebuild(); dirty = true; S.announce(m === "calendar" ? "Calendar clock" : "Every paper starts at its publication"); });
+  S.seg($("modeSeg"), "mode", function (m) { player.stop(); mode = m; rebuild(); invalidate(); S.announce(m === "calendar" ? "Calendar clock" : "Every paper starts at its publication"); });
 
   $("lede").append("Rank by cumulative citations, month by month, for the papers of " + V.owner);
   $("aboutBody").append(
-    el("p", null, "Each ribbon is one paper. Its lane is its rank among " + V.owner + "’s " + N + " papers by the number of papers citing it so far; its thickness grows with the square root of that number. Where two ribbons cross, one paper overtakes the other. The top " + 12 + " lanes are shown (8 on a narrow screen); a ribbon that leaves them runs off the bottom."),
+    el("p", null, "Each ribbon is one paper. Its lane is its rank among " + V.owner + "’s " + N + " papers by the number of papers citing it so far; its thickness grows with the square root of that number. Where two ribbons cross, one paper overtakes the other. The top " + LANES + " lanes are shown (" + LANES_NARROW + " on a narrow screen); a ribbon that leaves them runs off the bottom."),
     el("p", null, "“Calendar” lines the papers up by date. “Since publication” starts every paper at its own publication, so papers are compared at the same age; a paper younger than the clock keeps its present count, drawn as a dotted line."),
     el("p", null, "Counts are sampled twice a month and lanes are smoothed over about six months, so a crossing is drawn as a gentle curve. An overtake is listed when the new order holds for at least six months."),
-    el("p", null, "A paper is ranked from its tenth citation, which keeps the early years from being a tangle of ones and twos. A paper’s clock starts in its publication year, or up to two years earlier when a preprint was already cited. A citation dated before that (a metadata error upstream) is counted from the start of the clock. " + V.stats.undated + " undated citing papers join at the end. The citations of papers known only by year are spread evenly over that year. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
+    el("p", null, "A paper is ranked from its " + ORDINAL[MIN - 1] + " citation, which keeps the early years from being a tangle of ones and twos. A paper’s clock starts in its publication year, or up to two years earlier when a preprint was already cited. A citation dated before that (a metadata error upstream) is counted from the start of the clock. " + V.stats.undated + " undated citing papers join at the end. The citations of papers known only by year are spread evenly over that year. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
   S.about($("aboutBtn"), $("about"));
 
   S.onEscape(function () { if (selected >= 0) choose(-1); });
-  S.onTheme(function () { dirty = true; });
+  S.onTheme(invalidate);
   new ResizeObserver(layout).observe(wrap);
-  addEventListener("resize", layout);
+  addEventListener("resize", layout);     // the lane height follows the window height
+  S.onDensityChange(layout);
   layout();
+  if (paperPicker.initial() >= 0) choose(paperPicker.initial());
 })();
 </script>
 </body>

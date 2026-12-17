@@ -70,10 +70,6 @@ h1 { margin: 0; font: 500 34px/1 var(--font-display); letter-spacing: -0.01em; }
 .fig.wide .v { font-size: 20px; line-height: 1.25; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 h2 { margin: 0 0 8px; font: 500 18px/1.2 var(--font-display); }
 h3 { margin: 14px 0 6px; font: 600 12px/1.2 var(--font-ui); color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase; }
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.sec-head h2 { margin: 0; }
-.readout { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); min-height: 1.45em; }
-.readout b { color: var(--ink); font-weight: 600; }
 
 /* a ranked list whose rows are buttons */
 .rows { list-style: none; margin: 0; padding: 0; }
@@ -83,7 +79,6 @@ h3 { margin: 14px 0 6px; font: 600 12px/1.2 var(--font-ui); color: var(--ink-3);
 .row-btn .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-btn .sub { grid-column: 1; color: var(--ink-3); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-btn .ct { grid-row: 1; grid-column: 2; font-weight: 600; text-align: right; }
-.row-btn .when-s { grid-column: 2; color: var(--ink-3); font-size: 12px; text-align: right; }
 
 .detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .detail-head h2 { font-size: 22px; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
@@ -157,7 +152,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   var V = window.CITATION_VIEWS, root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");     // read live: the setting can change while a page is open
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function svg(inner) { return '<svg viewBox="0 0 16 16" aria-hidden="true">' + inner + "</svg>"; }
   var ICON = {
@@ -189,7 +184,11 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
 
   // ---------- time ----------
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var snap = new Date(V.snapshot), sy = snap.getUTCFullYear();
+  /* the snapshot is Python's isoformat ("2026-11-26T12:14:19.250349+00:00"): six fractional digits are outside the
+     ECMAScript date format, so keep three; a date that still does not parse counts from the start of its day */
+  var snap = new Date(String(V.snapshot).replace(/(\.\d{3})\d+/, "$1"));
+  if (isNaN(snap)) snap = new Date(String(V.snapshot).slice(0, 10) + "T00:00:00Z");
+  var sy = snap.getUTCFullYear();
   var tEnd = sy + (snap - Date.UTC(sy, 0, 1)) / (Date.UTC(sy + 1, 0, 1) - Date.UTC(sy, 0, 1));
   /* stored times are rounded to three decimals: never let the end of time fall before the last dated work */
   V.works.forEach(function (w) { if (w[0] != null && w[0] > tEnd) tEnd = w[0]; });
@@ -215,7 +214,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   /* Play button + range slider (+ optional yearly sparkline and readout).
      o: {button, slider, when, spark, t0, t1, start, seconds, clock, bars:[{t, n}], label(t) -> [main, small], onTime(t, playing)} */
   function player(o) {
-    var time = o.t1, playing = false, raf = 0, clk = o.clock || clock(o.t0, o.t1);
+    var time = o.t1, playing = false, raf = 0, timer = 0, clk = o.clock || clock(o.t0, o.t1);
     function setRange(t0, t1, c) { o.t0 = t0; o.t1 = t1; clk = c || clock(t0, t1); o.slider.min = t0.toFixed(2); o.slider.max = t1.toFixed(2); o.slider.step = "0.01"; }
     function paint() {
       o.slider.value = time;
@@ -237,12 +236,20 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       g.globalAlpha = 1;
     }
     function set(t, silent) { time = Math.min(o.t1, Math.max(o.t0, t)); if (!silent) o.onTime(time, playing); paint(); }
-    function stop() { if (!playing) return; playing = false; cancelAnimationFrame(raf); button(); o.onTime(time, false); }
+    function stop() { if (!playing) return; playing = false; cancelAnimationFrame(raf); clearTimeout(timer); button(); o.onTime(time, false); }
     function button() { o.button.innerHTML = playing ? ICON.pause : ICON.play; o.button.setAttribute("aria-label", playing ? "Pause" : "Play"); }
     function play() {
-      if (reduce) { set(o.t1); return; }
       playing = true; button();
       if (time >= o.t1 - 0.01) time = o.start != null ? Math.max(o.t0, o.start) : o.t0;   // o.start: where a replay begins (default t0)
+      if (reduceMQ.matches) {     // reduced motion: no tween, the clock moves a whole year every 0.7 s
+        o.onTime(time, true); paint();
+        timer = setTimeout(function next() {
+          if (!playing) return;
+          time = Math.min(o.t1, Math.floor(time) + 1); o.onTime(time, true); paint();
+          if (time >= o.t1) stop(); else timer = setTimeout(next, 700);
+        }, 700);
+        return;
+      }
       var p = clk.inverse(time), last = performance.now();
       (function step(now) {
         if (!playing) return;
@@ -258,7 +265,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     themeFns.push(drawSpark);
     if (o.spark) new ResizeObserver(drawSpark).observe(o.spark);
     setRange(o.t0, o.t1, o.clock); button(); paint();
-    return { set: set, stop: stop, play: play, setRange: setRange, get time() { return time; }, get playing() { return playing; } };
+    return { set: set, stop: stop, play: play, setRange: setRange, setStart: function (t) { o.start = t; }, get time() { return time; }, get playing() { return playing; } };
   }
 
   // ---------- canvas, tooltip, details, picker, dialog ----------
@@ -270,6 +277,18 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     var ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx: ctx, width: w, height: h, dpr: dpr };
   }
+  /* text cut to at most max pixels (measured with ctx's current font), with an ellipsis when cut */
+  function fitText(ctx, text, max) {
+    if (ctx.measureText(text).width <= max) return text;
+    var lo = 0, hi = text.length;
+    while (lo < hi) { var m = (lo + hi + 1) >> 1; if (ctx.measureText(text.slice(0, m).trimEnd() + "…").width <= max) lo = m; else hi = m - 1; }
+    return lo ? text.slice(0, lo).trimEnd() + "…" : "";
+  }
+  /* calls f whenever the window moves to a screen of another pixel density, for a sharper backing store */
+  function onDensityChange(f) {
+    (function watch() { matchMedia("(resolution: " + devicePixelRatio + "dppx)").addEventListener("change", function () { f(); watch(); }, { once: true }); })();
+  }
+  function chip(value, key) { var c = el("div", "chip"); c.append(el("b", null, value), el("span", null, key)); return c; }
   function tip(container) {
     var t = el("div", "tip"); t.hidden = true; container.appendChild(t);
     return {
@@ -282,14 +301,15 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       hide: function () { t.hidden = true; }
     };
   }
-  var detailsPromise = null;
-  /* titles, bylines and links of the citing works, aligned with V.works; loaded on first use */
+  var detailsPromise = null, detailsFailed = false;
+  /* titles, bylines and links of the citing works, aligned with V.works; loaded on first use. A failed load stays
+     failed (the promise stays rejected), so callers asking on every pointer move do not insert the script again. */
   function details() {
     if (!detailsPromise) detailsPromise = new Promise(function (ok, fail) {
       if (window.CITATION_VIEW_DETAILS) return ok(window.CITATION_VIEW_DETAILS);
       var s = document.createElement("script"); s.src = "views-details.js"; s.async = true;
-      s.onload = function () { ok(window.CITATION_VIEW_DETAILS); };
-      s.onerror = function () { detailsPromise = null; fail(new Error("views-details.js failed to load")); };
+      s.onload = function () { if (window.CITATION_VIEW_DETAILS) ok(window.CITATION_VIEW_DETAILS); else s.onerror(); };
+      s.onerror = function () { detailsFailed = true; fail(new Error("views-details.js failed to load")); };
       document.head.appendChild(s);
     });
     return detailsPromise;
@@ -303,12 +323,15 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     var cut = title.slice(0, max), sp = cut.lastIndexOf(" ");
     return (sp > max * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s,;:\-]+$/, "") + "…";
   }
-  function picker(button, onSelect) {
-    var cited = V.papers.map(function (p, i) { return { key: String(i), title: p.t, year: p.y, n: p.n, yearly: p.yr }; })
+  /* `here` names the view, so the choice is kept in ?paper= and linked to the other views; initial() gives
+     the paper ?paper= names (-1 for none) */
+  function picker(button, onSelect, here) {
+    var cited = V.papers.map(function (p, i) { return { key: String(i), pid: p.id, title: p.t, year: p.y, n: p.n, yearly: p.yr }; })
       .filter(function (p) { return p.n > 0; });     // same list as the map pages: papers with at least one citing paper
-    return window.PaperPicker({ button: button, total: V.stats.works, allLabel: "All " + cited.length + " cited papers",
-      papers: cited,
+    var pk = window.PaperPicker({ button: button, total: V.stats.works, allLabel: "All " + cited.length + " cited papers",
+      papers: cited, here: here,
       onSelect: function (k) { onSelect(k === "" ? -1 : +k); } });
+    return { set: pk.set, open: pk.open, initial: function () { var k = pk.initial(); return k === "" ? -1 : +k; } };
   }
   function about(button, dialog) {
     button.addEventListener("click", function () { dialog.showModal(); });
@@ -321,8 +344,8 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); onPick(b.dataset[attr]); }); });
   }
   /* run fn (which rebuilds lists inside root) and put focus back on the same row of the same list */
-  function keepFocus(root, fn) {
-    var a = document.activeElement, list = a && root.contains(a) && a.closest ? a.closest("ol, ul") : null, i = list && list.id ? [].indexOf.call(list.querySelectorAll("button, a"), a) : -1, id = list && list.id;
+  function keepFocus(scope, fn) {
+    var a = document.activeElement, list = a && scope.contains(a) && a.closest ? a.closest("ol, ul") : null, i = list && list.id ? [].indexOf.call(list.querySelectorAll("button, a"), a) : -1, id = list && list.id;
     fn();
     if (i < 0) return;
     var again = document.getElementById(id), items = again && !again.closest("[hidden]") ? again.querySelectorAll("button, a") : [];
@@ -340,8 +363,8 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { themeFns.forEach(function (f) { f(C); }); });
 
-  window.Shell = { V: V, C: C, $: $, fmt: fmt, el: el, reduce: reduce, ICON: ICON, tEnd: tEnd, monthLabel: monthLabel, monthOf: monthOf, safeLink: safeLink, keepFocus: keepFocus, workDate: workDate, upTo: upTo,
-    clock: clock, linear: linear, player: player, size: size, tip: tip, details: details, paperLink: paperLink, shortName: shortName,
+  window.Shell = { V: V, C: C, $: $, fmt: fmt, el: el, get reduce() { return reduceMQ.matches; }, get detailsFailed() { return detailsFailed; }, tEnd: tEnd, monthLabel: monthLabel, monthOf: monthOf, safeLink: safeLink, keepFocus: keepFocus, workDate: workDate, upTo: upTo,
+    clock: clock, linear: linear, player: player, size: size, fitText: fitText, onDensityChange: onDensityChange, chip: chip, tip: tip, details: details, paperLink: paperLink, shortName: shortName,
     picker: picker, about: about, onEscape: onEscape, seg: seg, announce: announce, onTheme: function (f) { themeFns.push(f); } };
 })();
 </script>
@@ -367,7 +390,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
 .key i { border-radius: 1.5px; }
 .stage .key { margin: 0 0 10px; }
 .more { margin-top: 12px; }
-.insts { list-style: none; margin: 0; padding: 0; }
+a.row-btn { text-decoration: none; }
 </style>
 </head>
 <body>
@@ -435,8 +458,17 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   "use strict";
   var S = window.Shell, V = S.V, P = V.papers, W = V.works, A = V.citers, $ = S.$, fmt = S.fmt, el = S.el;
   var chart = $("chart"), tip = S.tip(chart), NS = "http://www.w3.org/2000/svg", U = 7, tEnd = S.tEnd;
-  var sort = "n", own = false, selected = -1, expanded = false, inst = "", det = null, shownPapers = 12;
+  var sort = "n", own = false, selected = -1, expanded = false, inst = "", shownPapers = 12;
+  var det = null, detState = "", hot = null;     // titles of the citing works: "", "loading", "ok" or "failed"; hot: the square under the pointer
+  function wantDetails() {               // asked once; what waits on them is shown again when they arrive or fail
+    if (detState) return;
+    detState = "loading";
+    S.details().then(function (d) { det = d; detState = "ok"; }, function () { detState = "failed"; })
+      .then(function () { if (hot) unitTip(hot); if (selected >= 0) papers(); });
+  }
   A.forEach(function (a) { a.dated = a.w.filter(function (i) { return W[i][0] != null; }); a.first = a.dated.length ? W[a.dated[0]][0] : Infinity; a.last = a.dated.length ? W[a.dated[a.dated.length - 1]][0] : -Infinity; });
+  var meas = document.createElement("canvas").getContext("2d");
+  function fit(text, font, max) { meas.font = font; return S.fitText(meas, text, max); }
   function s(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
   function pool() { return A.map(function (_, i) { return i; }).filter(function (i) { return own || !A[i].own; }); }
   function rows() {
@@ -448,7 +480,9 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     return keep;
   }
 
+  var drawnFor = "";
   function render() {
+    drawnFor = layoutKey();
     var width = chart.clientWidth, narrow = width < 640, labelW = narrow ? 0 : Math.min(300, width * 0.36), list = rows();
     // the axis starts where the bulk of the squares start; the few earlier ones wait in a gutter on the left
     var all = []; list.forEach(function (i) { A[i].dated.forEach(function (w) { all.push(W[w][0]); }); }); all.sort(function (a, b) { return a - b; });
@@ -463,7 +497,7 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
       per.forEach(function (ws, q) { tallest = Math.max(tallest, Math.ceil(ws.length / (q < 0 ? 2 : cols))); });
       var h = Math.max(narrow ? 44 : 32, tallest * U + (narrow ? 30 : 14)), o = { i: i, y: y, h: h, per: per }; y += h; return o;
     });
-    var svg = s("svg", { viewBox: "0 0 " + width + " " + (y + 4), height: y + 4, role: "list", "aria-label": "Authors who cite these papers most often" });
+    var svg = s("svg", { viewBox: "0 0 " + width + " " + (y + 4), height: y + 4, role: "group", "aria-label": "Authors who cite these papers most often" });
     var grid = s("g", { "class": "grid" }), every = qw * 4 < 30 ? 2 : 1;
     for (var yr = tA; yr <= Math.floor(tEnd); yr++) {
       var gx = Math.round(x0 + (yr - tA) * 4 * qw) + 0.5;
@@ -478,12 +512,12 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
         "aria-label": a.name + ", " + a.w.length + " citing papers" + (a.inst ? ", " + a.inst : "") + (a.dated.length ? ", " + Math.floor(a.first) + " to " + Math.floor(a.last) : "") });
       g.appendChild(s("rect", { "class": "bg", x: 0, y: o.y + 1, width: width, height: o.h - 2, rx: 4 }));
       if (narrow) {
-        g.appendChild(s("text", { "class": "name", x: 4, y: o.y + 18 }, a.name));
+        g.appendChild(s("text", { "class": "name", x: 4, y: o.y + 18 }, fit(a.name, "500 15px " + S.C.display, width - 56)));
         g.appendChild(s("text", { "class": "n", x: width - 4, y: o.y + 18, "text-anchor": "end" }, String(a.w.length)));
       } else {
-        var name = s("text", { "class": "name", x: 6, y: base - 3 }, a.name); g.appendChild(name);
-        var room = Math.floor((labelW - 16 - a.name.length * 8.2) / 6.2);
-        if (a.inst && room > 8) name.appendChild(s("tspan", { "class": "inst", dx: 9 }, a.inst.length > room ? a.inst.slice(0, room - 1).trimEnd() + "…" : a.inst));
+        var label = fit(a.name, "500 15px " + S.C.display, labelW - 16), name = s("text", { "class": "name", x: 6, y: base - 3 }, label); g.appendChild(name);
+        var room = labelW - 16 - meas.measureText(label).width - 9;      // measured, so wide (e.g. CJK) names leave the right room
+        if (a.inst && room > 50) name.appendChild(s("tspan", { "class": "inst", dx: 9 }, fit(a.inst, "12px " + S.C.ui, room)));
         g.appendChild(s("text", { "class": "n", x: width - 4, y: base - 3, "text-anchor": "end" }, String(a.w.length)));
       }
       if (a.dated.length) g.appendChild(s("line", { "class": "base", x1: a.first < tA ? x0 - gutter : x0 + quarter(a.first) * qw, x2: Math.min(x1, x0 + (quarter(a.last) + 1) * qw), y1: base + 0.5, y2: base + 0.5 }));
@@ -505,13 +539,17 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
   chart.addEventListener("click", function (e) { var g = e.target.closest("g.row"); if (g) choose(+g.dataset.i === selected ? -1 : +g.dataset.i); });
   chart.addEventListener("keydown", function (e) { var g = e.target.closest("g.row"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(+g.dataset.i === selected ? -1 : +g.dataset.i); } });
   chart.addEventListener("pointermove", function (e) {
-    var u = e.target.closest ? e.target.closest("rect.u") : null; if (!u) { tip.hide(); return; }
-    var wi = +u.dataset.w, w = W[wi], r = chart.getBoundingClientRect();
-    if (!det) S.details().then(function (d) { det = d; }).catch(function () {});
-    tip.show(e.clientX - r.left, e.clientY - r.top, [el("div", "t-name", det ? det[wi][0] || "Untitled" : "Loading…"), el("div", "t-meta", S.workDate(w)),
-      el("div", "t-meta", "Cites " + w[1].slice(0, 3).map(function (q) { return S.shortName(P[q].t, 26); }).join(", ") + (w[1].length > 3 ? " +" + (w[1].length - 3) : ""))]);
+    var u = e.target.closest ? e.target.closest("rect.u") : null; if (!u) { hot = null; tip.hide(); return; }
+    var r = chart.getBoundingClientRect();
+    hot = { w: +u.dataset.w, x: e.clientX - r.left, y: e.clientY - r.top }; unitTip(hot);
   });
-  chart.addEventListener("pointerleave", function () { tip.hide(); });
+  function unitTip(h) {
+    var wi = h.w, w = W[wi];
+    if (!det) wantDetails();
+    tip.show(h.x, h.y, [el("div", "t-name", det ? det[wi][0] || "Untitled" : detState === "failed" ? "Title unavailable" : "Loading…"), el("div", "t-meta", S.workDate(w)),
+      el("div", "t-meta", "Cites " + w[1].slice(0, 3).map(function (q) { return S.shortName(P[q].t, 26); }).join(", ") + (w[1].length > 3 ? " +" + (w[1].length - 3) : ""))]);
+  }
+  chart.addEventListener("pointerleave", function () { hot = null; tip.hide(); });
 
   // ---------- side panel ----------
   function choose(i) { selected = i; shownPapers = 12; inst = ""; render(); panel(); if (i >= 0) S.announce(A[i].name + ", " + A[i].w.length + " citing papers"); }
@@ -536,24 +574,24 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     var a = A[selected];
     $("dName").textContent = a.name;
     $("dSub").textContent = [a.inst, a.own ? "co-author" : ""].filter(Boolean).join(" · ");
-    function chip(v, k) { var c = el("div", "chip"); c.append(el("b", null, v), el("span", null, k)); return c; }
     var several = a.w.filter(function (w) { return W[w][1].length > 1; }).length;
-    $("dChips").replaceChildren(chip(String(a.w.length), "citing papers"), chip(a.dated.length ? Math.floor(a.first) + "–" + Math.floor(a.last) : "–", "first to latest"), chip(String(several), "cite several"));
+    $("dChips").replaceChildren(S.chip(String(a.w.length), "citing papers"), S.chip(a.dated.length ? Math.floor(a.first) + "–" + Math.floor(a.last) : "–", "first to latest"), S.chip(String(several), "cite several"));
     var per = new Map(); a.w.forEach(function (w) { W[w][1].forEach(function (j) { per.set(j, (per.get(j) || 0) + 1); }); });
     $("dCites").replaceChildren.apply($("dCites"), Array.from(per).sort(function (x, y) { return y[1] - x[1] || x[0] - y[0]; }).slice(0, 8).map(function (x) {
-      var li = el("li"), b = el("button", "row-btn"); b.type = "button"; b.append(el("span", "nm", P[x[0]].t), el("span", "ct", x[1]));
-      b.title = P[x[0]].t;
+      var li = el("li"), b = el("a", "row-btn"); b.append(el("span", "nm", P[x[0]].t), el("span", "ct", x[1]));     // opens the paper
+      b.href = S.safeLink(P[x[0]].link); b.target = "_blank"; b.rel = "noopener noreferrer"; b.title = P[x[0]].t;
       b.addEventListener("pointerenter", function () { mark(x[0]); }); b.addEventListener("pointerleave", function () { mark(-1); });
       b.addEventListener("focus", function () { mark(x[0]); }); b.addEventListener("blur", function () { mark(-1); });
-      b.addEventListener("click", function () { window.open(S.safeLink(P[x[0]].link), "_blank", "noopener"); });
       li.append(b); return li;
     }));
     papers();
   }
   function papers() {
     var a = A[selected], ul = $("dPapers");
-    if (!det) { ul.replaceChildren(el("li", "m", "Loading papers…")); S.details().then(function (d) { det = d; if (selected >= 0) papers(); }).catch(function () { ul.replaceChildren(el("li", "m", "The paper titles could not be loaded.")); }); $("dMore").hidden = true; return; }
-    var list = a.w.slice().reverse();
+    if (!det) { ul.replaceChildren(el("li", "m", detState === "failed" ? "The paper titles could not be loaded." : "Loading papers…")); wantDetails(); $("dMore").hidden = true; return; }
+    // newest first; a year-only date lists after that year's dated papers, undated papers last
+    var key = function (w) { var t = W[w][0]; return t == null ? -Infinity : (W[w][3] & 2) ? Math.floor(t) - 1e-6 : t; };
+    var list = a.w.slice().sort(function (x, y) { return key(y) - key(x); });
     ul.replaceChildren.apply(ul, list.slice(0, shownPapers).map(function (w) {
       var li = el("li"), link = el("a", null, det[w][0] || "Untitled"); link.href = S.safeLink(det[w][2]); link.target = "_blank"; link.rel = "noopener noreferrer";
       li.append(link, el("div", "m", S.workDate(W[w]) + " · cites " + W[w][1].map(function (q) { return S.shortName(P[q].t, 24); }).join(", "))); return li;
@@ -572,7 +610,13 @@ dialog .close { position: absolute; top: 14px; right: 14px; }
     el("p", null, "The time axis starts where almost all of the squares start; the few older papers are stacked under “earlier”, and their dates are in the tooltip. A hollow square is a paper known only by its year; it is placed on a fixed day in that year. Undated papers are counted in an author’s total but have no square. Institution is the one an author most often signs with. The owner is never listed; an author with no OpenAlex id is also left out when the name matches the owner's, which can hide a namesake. Snapshot " + V.snapshot.slice(0, 10) + ", from OpenAlex."));
   S.about($("aboutBtn"), $("about"));
   S.onEscape(function () { if (selected >= 0) choose(-1); });
-  var raf = 0; new ResizeObserver(function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }).observe(chart);
+  /* names are truncated by measured width: draw again when the width, the display font or its loading changed
+     (the shell calls onTheme at load, on a theme switch and once the fonts are in; most of those change nothing) */
+  function layoutKey() { return chart.clientWidth + "|" + S.C.display + "|" + (document.fonts ? document.fonts.status : ""); }
+  var raf = 0;
+  function relayout() { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { if (layoutKey() !== drawnFor) render(); }); }
+  S.onTheme(relayout);
+  new ResizeObserver(relayout).observe(chart);
   render(); panel();
 })();
 </script>
