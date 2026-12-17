@@ -6,11 +6,11 @@ citation_vis:
   cta: "Open Full Index"
   description: "Exploring the papers that cite my research across geography, institutions, co-citations, and time — presented in eight distinct interactive views, from an unfolding 3D globe to a playable sonic vinyl record."
   stats:
-    citing_works: "11,423"
-    cities: "1,307"
-    countries: "98"
-    institutions: "3,083"
-    snapshot: "2026-11"
+    citing_works: "11,803"
+    cities: "1,358"
+    countries: "99"
+    institutions: "3,269"
+    snapshot: "2026-12"
   views:
     - name: "Atlas"
       file: "atlas.html"

@@ -11,6 +11,7 @@ volumes:
   - {id: text, lines: [Language, "& Text"], cloth: "#c4c684", foil: "#344839", mark: "#8f9148", mark_dark: "#c4c684", cover: d, height: 206, lean: true}
 papers:
   zhang2026abstention: [uncertainty]
+  zhao-etal-2027-userarena: [agents, human]
   tan2026membubble: [agents]
   huang-etal-2026-revisiting: [safety]
   tan-etal-2026-BaseCal: [uncertainty]
