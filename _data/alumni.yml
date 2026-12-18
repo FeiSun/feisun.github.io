@@ -37,10 +37,10 @@ Undergraduate:
 Intern:
   - name: "Yilin Guan"
     url: "https://guanyilin428.github.io/"
-    note: "UCAS Undergrad, 2024-2025 -> JHU Master, advisor: Daniel Khashabi"
+    note: "UCAS, 2024-2025 -> JHU Master"
     card:
-      was: "Intern 2024–2025, UCAS Undergraduate"
-      role: "Master student, with Daniel Khashabi"
+      was: "Intern 2024–2025, UCAS"
+      role: "Master student"
       place: "Johns Hopkins University"
       short: "JHU"
       logo: jhu
