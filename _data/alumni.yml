@@ -35,6 +35,16 @@ Undergraduate:
       logo: cas
 
 Intern:
+  - name: "Yilin Guan"
+    url: "https://guanyilin428.github.io/"
+    note: "UCAS Undergrad, 2024-2025 -> JHU Master, advisor: Daniel Khashabi"
+    card:
+      was: "Intern 2024–2025, UCAS Undergraduate"
+      role: "Master student, with Daniel Khashabi"
+      place: "Johns Hopkins University"
+      short: "JHU"
+      logo: jhu
+
   - name: "Chong Chen"
     url: "https://chenchongthu.github.io/"
     note: "THU PhD, 2021 -> Huawei (Genius Youth)"
