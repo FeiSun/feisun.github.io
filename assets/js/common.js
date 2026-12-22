@@ -7,12 +7,13 @@ function fetchBib() {
   return bibFile;
 }
 async function bringBib(entry) {
-  const all = new DOMParser().parseFromString(await fetchBib(), "text/html");
-  if (entry.find(".bibtex.hidden").length) return; // pressed twice while it was on its way
-  const block = all.querySelector(`[data-key="${entry.parent().attr("id")}"]`);
-  entry.append(block);
-  addCopyButton(block.querySelector("pre"));
-  block.offsetHeight; // laid out closed first, so that it opens with the same movement
+  const file = await fetchBib().catch(() => "");
+  if (entry.find(".bibtex.hidden").length) return false; // pressed twice while it was on its way
+  const found = new DOMParser().parseFromString(file, "text/html").querySelector(`[data-key="${entry.parent().attr("id")}"]`);
+  entry.append(found || '<div class="bibtex hidden missing"><p>The BibTeX did not load. Press Bib to try again.</p></div>');
+  if (found) addCopyButton(found.querySelector("pre"));
+  entry.find(".bibtex.hidden")[0].offsetHeight; // laid out closed first, so that it opens with the same movement
+  return true;
 }
 if (document.querySelector(".links .bibtex")) window.addEventListener("load", fetchBib);
 
@@ -35,7 +36,9 @@ $(document).ready(function () {
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
   });
   $(".links .bibtex").click(async function () {
-    if (!$(this).parent().parent().find(".bibtex.hidden").length) await bringBib($(this).parent().parent());
+    const entry = $(this).parent().parent();
+    entry.find(".bibtex.missing").remove();
+    if (!entry.find(".bibtex.hidden").length && !(await bringBib(entry))) return;
     $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");

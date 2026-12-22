@@ -118,7 +118,8 @@
     (event) => {
       if (event.key !== "Escape" || !current) return;
       if (document.querySelector(".dropdown-menu.show, .navbar-collapse.show")) return;
-      select("");
+      if (document.activeElement === clear) clear.click();
+      else select("");
     },
     true
   );
