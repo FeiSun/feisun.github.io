@@ -140,7 +140,7 @@
     if (!a || !b) return;
     const items = [...a.children],
       [L, R] = document.querySelectorAll(".pa-col");
-    const mq = matchMedia("(max-width: 760px)");
+    const mq = matchMedia("screen and (max-width: 760px)");
     // move an item only when it is in the wrong list, so focus and selection survive
     const place = (k) =>
       items.forEach((li, i) => {
@@ -167,6 +167,9 @@
     balance();
     if (document.fonts) document.fonts.ready.then(balance);
     addEventListener("load", balance);
+    // paper always has two columns: keep the left one short while pages are counted, then balance
+    addEventListener("beforeprint", () => place(1));
+    matchMedia("print").addEventListener("change", balance);
     let w = innerWidth;
     addEventListener("resize", () => {
       if (innerWidth === w) return; // phone URL bar showing or hiding

@@ -1,4 +1,9 @@
-{% if site.footer_fixed %}
+{% if page.home_style == 'paper' %}
+  <footer class="pa-foot" role="contentinfo">
+    &copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name -}}
+    <span class="pa-foot-date">, revised {{ site.time | date: '%-d %b %Y' }}</span>
+  </footer>
+{% elsif site.footer_fixed %}
   <footer class="fixed-bottom" role="contentinfo">
     <div class="container mt-0">
       &copy; Copyright {{ site.time | date: '%Y' }}

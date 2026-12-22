@@ -4,7 +4,8 @@
  * Libertinus Serif @font-face rules live in _home_preprint.scss.
  ******************************************************************************/
 
-.home-pa {
+.home-pa,
+.pa-foot {
   --pa-ink: var(--global-text-color);
   --pa-soft: #5d626c;
   --pa-meta: #6f737d;
@@ -12,7 +13,9 @@
   --pa-link: var(--global-theme-color);
   --pa-serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --pa-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+}
 
+.home-pa {
   max-width: 900px;
   margin: 0 auto;
   padding-bottom: 1rem;
@@ -74,7 +77,7 @@
   }
 }
 
-html[data-theme="dark"] .home-pa {
+html[data-theme="dark"] :is(.home-pa, .pa-foot) {
   --pa-soft: #b3b6bd;
   --pa-meta: #9c9fa7;
   --pa-faint: #6e7179;
@@ -413,17 +416,39 @@ ol.pa-refs {
   }
 }
 
+.pa-ref b {
+  white-space: nowrap;
+}
+
 .pa-key {
   color: var(--pa-meta) !important;
+}
+
+/* last line of the page; the date is on the stamp when there is one */
+.pa-foot {
+  padding: 2.25rem 15px 2rem;
+  text-align: center;
+  font-family: var(--pa-serif);
+  font-size: 0.86rem;
+  color: var(--pa-meta);
+}
+
+.pa-foot-date {
+  display: none;
+  color: inherit;
 }
 
 @media (max-width: 1060px) {
   .pa-stamp {
     display: none;
   }
+
+  .pa-foot-date {
+    display: inline;
+  }
 }
 
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   // the site container already adds ~56px above the content on phones
   .home-pa .pa-name {
     margin-top: -1rem;
@@ -498,6 +523,44 @@ ol.pa-refs {
   .pa-cn::after,
   .pa-icons a {
     transition: none;
+  }
+}
+
+/* Printed: one sheet, with the front of the photo. Bootstrap asks for A3 and a 992px
+   wide body; the size is given back to the reader's paper and the browser scales to fit. */
+@media print {
+  @page home-paper {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body:has(.home-pa) {
+    page: home-paper;
+    padding-top: 0;
+
+    #back-to-top {
+      display: none;
+    }
+  }
+
+  // black on white, also from the dark theme
+  html[data-theme]:has(.home-pa) {
+    --global-text-color: #{$black-color};
+    --global-theme-color: #{$blue-color};
+  }
+
+  html[data-theme] :is(.home-pa, .pa-foot) {
+    --pa-soft: #5d626c;
+    --pa-meta: #6f737d;
+    --pa-faint: #8b8f98;
+  }
+
+  .pa-me .pa-photo-print {
+    transform: none !important;
+  }
+
+  .pa-me .pa-photo-back {
+    display: none;
   }
 }
 
