@@ -76,13 +76,26 @@ html[data-theme="dark"] .ps-sheet { background: #dedacd; box-shadow: 0 0 0 1px #
 .ps-marks { position: absolute; right: 100%; margin-right: 8px; top: 1.25rem; display: flex; gap: 2px; }
 .ps-marks i { width: 4px; height: 17px; border-radius: 1px; background: var(--mark); }
 html[data-theme="dark"] .ps-marks i { background: var(--mark-dark); }
-.ps-status, .ps-topics { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.ps-topics, .ps-now:not(.is-on) .ps-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* what the shelf is showing now; the bar is the one beside each of its papers */
+.ps-now.is-on { position: relative; display: flex; align-items: center; gap: 0.5rem; margin-top: -0.75rem; }
+.ps-now.is-on::before { content: ""; position: absolute; right: 100%; margin-right: 8px; width: 4px; height: 17px; border-radius: 1px; background: var(--mark); }
+html[data-theme="dark"] .ps-now.is-on::before { background: var(--mark-dark); }
+.ps-status { margin: 0; line-height: 1.5; }
+.ps-status b { margin-right: 0.6rem; font-weight: 600; }
+.ps-clear { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.ps-clear[hidden] { display: none; }
+.ps-clear svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.ps-clear:focus-visible { outline: 2px solid var(--global-text-color); outline-offset: -2px; }
+@media (hover: hover) { .ps-clear:hover { background: color-mix(in srgb, currentColor 8%, transparent); } }
 .ps ~ article .publications [hidden] { display: none !important; }
 
 /* a 15px gutter holds three marks */
 @media (max-width: 980px) {
   .ps-marks { margin-right: 2px; gap: 1px; }
   .ps-marks i { width: 3px; }
+  .ps-now.is-on::before { margin-right: 2px; width: 3px; }
 }
 @media (max-width: 640px) {
   .ps { margin-inline: -15px; }
@@ -92,7 +105,7 @@ html[data-theme="dark"] .ps-marks i { background: var(--mark-dark); }
   .ps-vol, .ps-vol.is-settling, .ps-vol:has([aria-pressed="true"]), .ps-book { transition: none !important; }
 }
 @media print {
-  .ps, .ps-marks { display: none !important; }
+  .ps, .ps-now, .ps-marks { display: none !important; }
   .ps ~ article .publications li[data-topics][hidden] { display: list-item !important; }
   .ps ~ article .publications ol.bibliography[hidden] { display: block !important; }
   .ps ~ article .publications h2.bibliography[hidden] { display: flex !important; }

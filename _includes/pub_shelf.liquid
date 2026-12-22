@@ -22,11 +22,11 @@
     <svg class="ps-pen" aria-hidden="true"><use href="#ps-redpen"/></svg><span class="ps-clip"></span></button></div>
 {% endif %}
 {% for v in include.shelf.volumes %}
-  <div class="ps-vol{% if v.lean %} is-lean{% endif %}" style="--cloth:{{ v.cloth }};--foil:{{ v.foil }};--h:{{ v.height }}px;--w:{{ v.count | plus: 4 }}"><button type="button" class="ps-book ps-{{ v.cover }}" data-topic="{{ v.id }}" aria-pressed="false" aria-label="{{ v.name | escape }}, {{ v.count }} paper{% if v.count != 1 %}s{% endif %}"><span class="ps-face"></span><span class="ps-title">
+  <div class="ps-vol{% if v.lean %} is-lean{% endif %}" style="--cloth:{{ v.cloth }};--foil:{{ v.foil }};--mark:{{ v.mark | default: v.cloth }};--mark-dark:{{ v.mark_dark | default: v.cloth }};--h:{{ v.height }}px;--w:{{ v.count | plus: 4 }}"><button type="button" class="ps-book ps-{{ v.cover }}" data-topic="{{ v.id }}" aria-pressed="false" aria-label="{{ v.name | escape }}, {{ v.count }} paper{% if v.count != 1 %}s{% endif %}"><span class="ps-face"></span><span class="ps-title">
     {%- for line in v.lines -%}<span>{{ line | escape }}</span>{%- endfor -%}
     </span><svg class="ps-orn" aria-hidden="true"><use href="#ps-{{ v.id }}"/></svg></button></div>
 {% endfor %}
 </div></div></div>
-<p class="ps-status" role="status"></p>
+<div class="ps-now"><p class="ps-status" role="status"></p><button type="button" class="ps-clear" aria-label="Show all papers" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
 <noscript><style>.ps,.ps-marks{display:none}</style></noscript>
 <script defer src="{{ '/assets/js/pubs-shelf.js' | relative_url | bust_file_cache }}"></script>
