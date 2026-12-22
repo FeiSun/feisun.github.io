@@ -13,7 +13,8 @@
   crossorigin="anonymous"
 ></script>
 
-{% if site.enable_masonry %}
+{%- comment -%} The next four are fetched only by the pages whose text uses them. {%- endcomment -%}
+{% if site.enable_masonry and content contains 'grid-item' %}
   <!-- Masonry & imagesLoaded -->
   <script
     defer
@@ -141,7 +142,7 @@
   <script src="{{ '/assets/js/tooltips-setup.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-{% if site.enable_medium_zoom %}
+{% if site.enable_medium_zoom and content contains 'data-zoomable' %}
   <!-- Medium Zoom JS -->
   <script
     defer
@@ -173,8 +174,10 @@
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 
-<!-- Jupyter Open External Links New Tab -->
-<script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>
+{% if content contains 'jupyter-notebook-iframe-container' %}
+  <!-- Jupyter Open External Links New Tab -->
+  <script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
 
 <!-- Badges -->
 {% if site.enable_publication_badges.altmetric %}
@@ -184,7 +187,9 @@
   <script async src="https://badge.dimensions.ai/badge.js"></script>
 {% endif %}
 
-{% if site.enable_math %}
+{% assign has_math = false %}
+{% if page.pseudocode or content contains '\(' or content contains '\[' or content contains '$$' %}{% assign has_math = true %}{% endif %}
+{% if site.enable_math and has_math %}
   <!-- MathJax -->
   <script
     defer
