@@ -32,16 +32,47 @@
     {% if page.title == null or page.title == '' %}
       {{ page.date | date: '%Y' }} | {{ title }}
     {% else %}
-      {{ page.title }} | {{ title }}
+      {{ page.seo_title | default: page.title }} | {{ title }}
     {% endif %}
   {% else %}
-    {{ title }}
+    {{ page.seo_title | default: title }}
   {% endif %}
 </title>
 <meta name="author" content="{{ author_name }}">
-<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+{% comment %} seo_description: for search results only, where the layout would print `description` under the heading {% endcomment %}
+<meta name="description" content="{{ page.seo_description | default: page.description | default: site.description | strip | escape }}">
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
+{% endif %}
+
+{% if page.url == '/' %}
+  {% assign home = site.data.home %}
+  {% assign socials = site.data.socials %}
+  <!-- Who this page is about, for search engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": {{ author_name | jsonify }},
+        "alternateName": "孙飞",
+        "url": {{ '/' | absolute_url | jsonify }},
+        "image": {{ home.photo | prepend: '/assets/img/' | absolute_url | jsonify }},
+        "jobTitle": {{ home.role | jsonify }},
+        "affiliation": {
+          "@type": "Organization",
+          "name": {{ home.affiliation | jsonify }},
+          "url": "http://english.ict.cas.cn/"
+        },
+        "sameAs": [
+          "https://scholar.google.com/citations?user={{ socials.scholar_userid }}",
+          "https://github.com/{{ socials.github_username }}",
+          "https://x.com/{{ socials.x_username }}"
+        ]
+      }
+    }
+  </script>
 {% endif %}
 
 {% assign is_blog_post = false %}

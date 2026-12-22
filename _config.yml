@@ -9,7 +9,7 @@ last_name: Sun
 contact_note: >
   Feel free to tweet me or drop a line via email.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Associate professor @ Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS).
+  Fei Sun (孙飞), associate professor at the Institute of Computing Technology, Chinese Academy of Sciences. Knowledge mechanisms in LLMs and safety in AI applications.
 footer_text: >
   
 keywords: Fei Sun, Recommendation, Recommender System (RecSys), AI safety, Natural Language Processing (NLP), ICT, Computer Science (CS) # add your own keywords or leave empty
@@ -271,6 +271,22 @@ defaults:
       sitemap: false
   - scope:
       path: "misc/annotated-drafts"
+    values:
+      sitemap: false
+  # One-line announcements, redirects to the workshops' own sites and old notes: nothing to find on their own pages.
+  - scope:
+      path: ""
+      type: "news"
+    values:
+      sitemap: false
+  - scope:
+      path: ""
+      type: "workshop"
+    values:
+      sitemap: false
+  - scope:
+      path: ""
+      type: "mem"
     values:
       sitemap: false
 

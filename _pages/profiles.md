@@ -2,7 +2,7 @@
 layout: profiles
 permalink: /people/
 title: People
-description: members of the lab or group
+description: Students, interns and alumni of the STAR Group, led by Fei Sun (孙飞) at the State Key Laboratory of AI Safety, Institute of Computing Technology, CAS.
 nav: true
 nav_order: 3
 people_style: cards # classic | cards; each one is also previewed at /people/<style>/

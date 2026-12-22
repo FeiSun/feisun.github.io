@@ -2,6 +2,7 @@
 layout: default
 title: Mem
 permalink: /mem/
+sitemap: false
 description: 
 nav: false
 nav_order: 6
