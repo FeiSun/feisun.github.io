@@ -10,7 +10,7 @@
   --wm-line: var(--global-divider-color);
   --wm-paper: #fbf9f4;
   --wm-paper-edge: #e5dfd2;
-  --wm-surface: #fafafa;
+  --wm-surface: #faf9f4;
   --wm-red: #c4473d;
   --wm-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --wm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -22,9 +22,9 @@
 }
 
 html[data-theme="dark"] .wm-page {
-  --wm-paper: #222327;
-  --wm-paper-edge: #34363d;
-  --wm-surface: #202124;
+  --wm-paper: #242320;
+  --wm-paper-edge: #37352f;
+  --wm-surface: #22211e;
   --wm-red: #df685e;
 }
 

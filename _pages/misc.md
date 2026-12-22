@@ -13,14 +13,14 @@ _styles: |
     margin-bottom: 2.1rem;
   }
   .misc-page {
-    --misc-surface: #fafafa;
+    --misc-surface: #faf9f4;
     --misc-surface-hover: #f3f6fa;
     --misc-badge-bg: rgba(0, 118, 223, 0.08);
     --misc-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
     margin-bottom: 2.5rem;
   }
   html[data-theme="dark"] .misc-page {
-    --misc-surface: #222326;
+    --misc-surface: #242320;
     --misc-surface-hover: #292b30;
     --misc-badge-bg: rgba(38, 152, 186, 0.14);
     --misc-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -12px rgba(0, 0, 0, 0.45);

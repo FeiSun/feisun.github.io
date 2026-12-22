@@ -9,7 +9,7 @@
   function update() {
     root.dataset.themeSetting = mode;
     root.dataset.theme = mode === 'system' ? (dark.matches ? 'dark' : 'light') : mode;
-    document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#1c1c1d' : '#fff';
+    document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#1d1c1a' : '#fffef9';
   }
   root.lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh-CN';
   update();

@@ -12,7 +12,7 @@ _styles: |
     margin-bottom: 2.1rem;
   }
   .svc-page {
-    --svc-surface: #fafafa;
+    --svc-surface: #faf9f4;
     --svc-surface-hover: #f3f6fa;
     --svc-badge-bg: rgba(0, 118, 223, 0.08);
     --svc-track: rgba(0, 0, 0, 0.05);
@@ -21,7 +21,7 @@ _styles: |
     margin-bottom: 2.5rem;
   }
   html[data-theme="dark"] .svc-page {
-    --svc-surface: #222326;
+    --svc-surface: #242320;
     --svc-surface-hover: #292b30;
     --svc-badge-bg: rgba(38, 152, 186, 0.14);
     --svc-track: rgba(255, 255, 255, 0.06);

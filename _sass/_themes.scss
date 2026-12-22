@@ -5,7 +5,9 @@
 @use "sass:color";
 
 :root {
-  --global-bg-color: #{$white-color};
+  // Paper: the white the drafts, the preprint and Marginalia are printed on. One tone for every page,
+  // because they fade into each other. It has to stay six digits: theme.js and zoom.js add an alpha.
+  --global-bg-color: #fffef9;
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
   --global-text-color-light: #{$grey-color};
@@ -77,7 +79,7 @@
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #{$grey-color-dark};
+  --global-bg-color: #1d1c1a;
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
   --global-text-color-light: #{$grey-color};
@@ -119,6 +121,13 @@ html[data-theme="dark"] {
 
   .only-dark {
     display: block;
+  }
+}
+
+// The reader's own paper has a tone already.
+@media print {
+  html[data-theme="light"] {
+    --global-bg-color: #{$white-color};
   }
 }
 
