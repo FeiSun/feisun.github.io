@@ -11,7 +11,7 @@ description: Eight studies on when a language model knows the answer, and what t
   <div class="kb-path"><a href="{{ '/projects/' | relative_url }}">← Projects</a></div>
   <header class="kb-hero">
     <div class="kb-hero-text">
-      <h1>The edge of <em>knowing</em></h1>
+      <h1>The edge of <em>knowing{% include knowledge-boundaries/ring.liquid %}</em></h1>
       <p class="kb-deck"><span>Does a model know what it knows?</span> <span>Does it say all that it knows?</span> <span>Can it learn where its knowing ends?</span> <span>Will it answer only within that edge?</span></p>
       {% assign authors = kb.papers | map: 'authors' | join: ', ' %}
       {% assign students = site.people | sort: 'name' %}

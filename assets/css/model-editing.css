@@ -7,71 +7,34 @@
   --me-wash: color-mix(in srgb, var(--global-text-color) 2.6%, var(--global-bg-color));
   color: var(--me-ink);
 }
-/* The editorial cover occupies one entry in the Projects listing. */
+/* The project's entry in the Projects listing; its title and slip are in model-editing-cover.css. */
 .me-project-entry {
-  --entry-navy: #192f46;
-  --entry-cream: #fff3d8;
-  --entry-peach: #ffaf86;
-  --entry-ink: #243b49;
-  --entry-pencil: #9c402a;
-  --entry-serif: Baskerville, "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
   margin: 0 0 1.6rem;
-  padding: clamp(1.3rem, 3vw, 2rem) clamp(1.25rem, 3.5vw, 2.35rem);
-  background: var(--entry-navy);
-  border: 1px solid #40556a;
+  padding: clamp(1.3rem, 3vw, 2rem) clamp(1.1rem, 4%, 2.25rem);
+  background: #111e36;
   border-radius: 12px;
   container-type: inline-size;
 }
-.me-project-entry .me-showcase {
-  position: relative;
+.me-showcase {
   display: grid;
-  grid-template: "heading slip" auto "body slip" auto / minmax(0, 1.26fr) minmax(0, .84fr);
+  grid-template: "title slip" 1fr "body slip" 1.1fr / minmax(0, 1.2fr) minmax(0, 1fr);
   column-gap: 5%;
-  align-items: start;
 }
-.me-entry-heading { grid-area: heading; }
-.me-project-entry h2 {
-  margin: 0 0 .85rem;
-  color: var(--entry-peach);
-  font: 400 .86rem/1.2 ui-monospace, "SFMono-Regular", Consolas, monospace;
-}
-.me-entry-heading .me-entry-question {
-  margin: 0;
-  font: 400 clamp(2.2rem, 6.25cqi, 3.4rem)/1 var(--entry-serif);
-  letter-spacing: -.035em;
-  color: var(--entry-cream);
-}
-.me-entry-question span { display: block; margin: 0 0 .12em; color: inherit; font: 400 .77em/1.1 "Avenir Next", "Poppins", "Poppins Fallback", sans-serif; }
-.me-entry-question em { color: inherit; }
+.me-project-entry .me-title { grid-area: title; align-self: end; font-size: clamp(2.2rem, 6.25cqi, 3.4rem); }
+.me-project-entry .mf-slip { grid-area: slip; width: min(90%, 15rem); }
 .me-entry-body { grid-area: body; }
-.me-entry-body .me-entry-summary { max-width: 43ch; margin: .85rem 0 1rem; color: #d9e2e9; font-size: .9rem; line-height: 1.55; }
-.me-entry-action { display:inline-block; color:var(--entry-cream); font-size:.9rem; font-weight:500; text-decoration:none; }
-.me-entry-action::after { content:""; position:absolute; inset:0; }
-.me-entry-action span { color: var(--entry-peach); }
-.me-entry-action:is(:hover,:focus-visible) { color:var(--entry-cream); text-decoration:underline; text-underline-offset:.2em; }
-.me-project-entry a:focus-visible { outline:2px solid var(--entry-peach); outline-offset:4px; }
-.me-entry-meta { display:inline-block; margin-left:.85rem; color:#b8c8d5; font-size:.75rem; }
-.me-entry-slip {
-  grid-area:slip; align-self:center; justify-self:center; width:89%; max-width:17rem;
-  margin:.4rem 0; transform:rotate(-4deg); container-type:inline-size;
-  background:#f3eddf; color:var(--entry-ink); box-shadow:0 3px 8px #0d1e3038;
-}
-.me-slip-caption { margin:0 7%; padding:6.5% 0 3%; border-bottom:1px solid #9ca7a1; color:var(--entry-ink); font-size:clamp(.57rem,4.25cqi,.8rem); font-weight:500; line-height:1.2; }
-.me-slip-lines { padding:7% 7% 3%; background:repeating-linear-gradient(to bottom, transparent 0 calc(9cqi - 1px), #d2d1c3 calc(9cqi - 1px) 9cqi); }
-.me-slip-lines > p { margin:0; color:var(--entry-ink); font:400 9cqi/1.15 var(--entry-serif); }
-.me-slip-edit { display:flex; align-items:baseline; gap:2%; margin-top:3%; }
-.me-slip-edit del { position:relative; color:var(--entry-ink); text-decoration:none; font:400 19cqi/1.05 var(--entry-serif); }
-.me-slip-edit svg { position:absolute; inset:10% auto auto -2%; width:111%; height:72%; stroke:var(--entry-pencil); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; fill:none; }
-.me-slip-edit ins { transform:translateY(-.25em); color:var(--entry-pencil); text-decoration:none; font:italic 400 16cqi/1 var(--entry-serif); }
-.me-entry-slip .me-slip-question { margin:0; padding:5% 7% 7%; color:var(--entry-ink); font:400 5.2cqi/1.2 var(--entry-serif); }
-@media (max-width: 540px) {
-  .me-project-entry { padding:1.05rem 1rem; }
-  .me-project-entry .me-showcase { grid-template: "heading slip" auto "body body" auto / minmax(0,1.28fr) minmax(0,1fr); gap:.1rem .6rem; }
-  .me-project-entry h2 { margin-bottom:.65rem; font-size:.76rem; }
-  .me-entry-heading .me-entry-question { font-size:clamp(1.85rem,9cqi,2.5rem); }
-  .me-entry-question em { display:block; }
-  .me-entry-slip { width:94%; }
-  .me-entry-body .me-entry-summary { margin:.85rem 0 .65rem; }
+.me-entry-body .me-entry-summary { max-width: 43ch; margin: .85rem 0 1rem; color: #d3d9e1; font-size: .9rem; line-height: 1.55; }
+.me-entry-summary span { color: inherit; }
+.me-entry-action { color: #f1e8d7; font-size: .9rem; font-weight: 500; text-decoration: underline; text-decoration-color: #f1e8d766; text-underline-offset: .28em; }
+.me-entry-action::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.me-project-entry:hover .me-entry-action { color: #f1e8d7; text-decoration-color: currentColor; }
+.me-project-entry a:focus-visible { outline: 0; }
+.me-project-entry a:focus-visible::after { outline: 2px solid #f2936f; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .me-project-entry { padding: 1.05rem 1.1rem 1.2rem; }
+  .me-showcase { display: flex; flex-direction: column; }
+  .me-project-entry .me-title { align-self: start; font-size: clamp(2rem, 9.6cqi, 2.8rem); }
+  .me-project-entry .mf-slip { order: 1; align-self: center; width: min(82%, 15rem); margin: 1.9rem 0 .5rem; }
 }
 .me-project a:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 3px; }
 .me-path, .me-end { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; }

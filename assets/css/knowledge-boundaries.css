@@ -22,8 +22,9 @@ html[data-theme="dark"] .kb { --kb-dot: #8fbfd2; --kb-wrong: #ff6a4a; --kb-wrong
 .kb-path { font-size: .8rem; margin-top: .4rem; }
 .kb-path a { color: var(--kb-muted); }
 .kb-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding: 0 0 .6rem; }
-.kb-hero h1 { font: 400 clamp(3.2rem, 7vw, 5.4rem)/.9 var(--kb-serif); letter-spacing: -.035em; color: var(--kb-ink); }
-.kb-hero h1 em { display: block; color: var(--kb-wrong-text); }
+.kb-hero h1 { font: 400 clamp(3.2rem, 7vw, 5.4rem)/1.02 var(--kb-serif); letter-spacing: -.035em; color: var(--kb-ink); }
+.kb-hero h1 em { position: relative; display: block; width: fit-content; font-style: normal; color: inherit; }
+.kb-hero h1 .kb-ring { position: absolute; left: -7%; top: 4%; width: 115%; height: 104%; overflow: visible; fill: var(--kb-wrong-text); }
 .kb-deck { margin-top: 1.4rem !important; font-size: 1.05rem; line-height: 1.7; color: var(--kb-muted); }
 .kb-deck span { display: block; }
 .kb-credit { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.6rem; font-size: .82rem; color: var(--kb-muted); }

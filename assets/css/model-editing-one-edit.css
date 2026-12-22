@@ -143,7 +143,16 @@ html[data-theme="dark"] .me-project .one-edit {
   color: var(--one-annotation);
   background: transparent;
   text-decoration: none;
-  font: italic 400 clamp(3rem, 5.9vw, 4.2rem)/1 "Snell Roundhand", "Apple Chancery", "Brush Script MT", var(--one-serif);
+  font-size: clamp(3rem, 5.9vw, 4.2rem);
+  line-height: 1;
+}
+
+.one-edit__cities svg {
+  width: 1.777em;
+  height: 1em;
+  vertical-align: -.1935em;
+  overflow: visible;
+  fill: currentColor;
 }
 
 .one-edit .one-edit__followup {

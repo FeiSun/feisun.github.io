@@ -1,0 +1,45 @@
+/* What the card on Projects and the head of the project page share: a title and a slip, both gone
+   over with the same pen. Following the card, it opens into that page (_includes/page_morph.liquid). */
+.me-title { width: fit-content; margin: 0; color: #f1e8d7; font: 400 3.4rem/1.2 "Libertinus Serif", "Libertinus Fallback", Georgia, serif; letter-spacing: -.03em; }
+.me-title > span { display: block; color: inherit; }
+.me-title ins { position: relative; display: inline-block; width: 0; height: 0; margin-right: -.1em; }
+.me-title svg { position: absolute; left: -.17em; bottom: 0; width: 1em; height: 1em; overflow: visible; fill: #f2936f; stroke: #f2936f; }
+
+.mf-slip {
+  --slip-ink: #18263b;
+  --slip-serif: "Iowan Old Style", Palatino, Georgia, serif;
+  justify-self: center; width: min(90%, 16.5rem); margin: .65rem 0;
+  position: relative; isolation: isolate; transform: rotate(-3.5deg);
+  container-type: inline-size; background: #f2e6cc; color: var(--slip-ink);
+}
+.mf-slip::before { content: ""; position: absolute; z-index: -2; inset: 2% 2% -2% -2%; border: 1px solid #ab927480; transform: rotate(-2deg); }
+.mf-slip::after { content: ""; position: absolute; z-index: -1; inset: 0; background: inherit; }
+.mf-slip figcaption, .mf-slip-lines, .mf-slip-question { margin-inline: 8%; color: var(--slip-ink); }
+.mf-slip figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: 8% 0 3%; border-bottom: 2px solid currentColor; }
+.mf-slip b { color: inherit; font: 700 clamp(.64rem, 2.6cqi, .78rem)/1.3 "Courier New", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.mf-slip figcaption em { color: #51483c; font: italic 400 clamp(.71rem,3.3cqi,1rem)/1.3 var(--slip-serif); }
+.mf-slip-lines { padding: 9% 0 6%; background: repeating-linear-gradient(to bottom, transparent 0 calc(9cqi - 1px), #bfc1b5 calc(9cqi - 1px) 9cqi); }
+.mf-slip-lines p { margin: 0; color: inherit; font: 400 clamp(.9rem,4.4cqi,1.18rem)/1.45 "Courier New", monospace; }
+.mf-slip-edit { display: flex; align-items: baseline; gap: .09em; margin-top: 3%; color: var(--slip-ink); font-size: 15cqi; }
+.mf-slip-edit del { position:relative; color:inherit; font: 400 1em/1.22 var(--slip-serif); text-decoration:none; }
+.mf-slip-edit del::before, .mf-slip-edit del::after { content:""; position:absolute; top:55%; left:-3%; right:-4%; height:2px; background:#a64e35; transform:rotate(-4deg); }
+.mf-slip-edit del::after { top:61%; transform:rotate(-8deg); }
+.mf-slip-edit ins { margin-left:.16em; transform:rotate(-8deg); color:#945136; text-decoration:none; font-size:1.18em; line-height:1; }
+.mf-oslo { width:1.777em; height:1em; vertical-align:-.1935em; overflow:visible; fill:currentColor; }
+.mf-slip-question { margin-top: 4.5%; padding: 5.5% 0 8%; border-top:1px solid var(--slip-ink); }
+.mf-slip-question p { margin:.35em 0 0; color:var(--slip-ink); font:400 clamp(1.06rem,6.5cqi,1.87rem)/1.14 var(--slip-serif); }
+@media (max-width: 600px) {
+  .mf-slip { width:min(82%, 15rem); margin:.35rem 0 .5rem; }
+}
+
+/* From the card to the page: the ground stays solid while it moves and grows, the card's text makes
+   room for the page's, and the slip and the title, being the same on both, simply travel. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*.morph-cover) { animation-duration: .44s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  ::view-transition-group(morph-cover) { background: #111e36; border-radius: 12px; }
+  ::view-transition-image-pair(morph-cover) { overflow: clip; }
+  ::view-transition-old(morph-cover) { animation-duration: .12s; }
+  ::view-transition-new(morph-cover) { animation-duration: .22s; animation-delay: .1s; }
+  ::view-transition-old(morph-cover-title), ::view-transition-old(morph-cover-slip) { display: none; }
+  ::view-transition-new(morph-cover-title), ::view-transition-new(morph-cover-slip) { animation: none; }
+}
