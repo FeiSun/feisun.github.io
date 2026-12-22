@@ -1,0 +1,28 @@
+<svg class="fm-viz fm-erasure-viz" id="fm-rec-diagram" viewBox="0 0 420 320" role="img" aria-label="Schematic: circles are users and squares are items. Interactions are organized into balanced related groups. Withdrawing one interaction requires retraining its submodel and the aggregation component, while other submodels are retained.">
+  <defs><marker id="fm-rec-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="var(--fm-muted)"/></marker></defs>
+  <text x="210" y="20" text-anchor="middle" class="fm-viz-title">Balanced, related groups</text>
+  <g class="fm-viz-nodes"><circle class="fm-viz-users" cx="150" cy="37" r="4.5"/><rect x="217" y="32" width="10" height="10" rx="1"/></g>
+  <text x="161" y="42" font-size="11">users</text><text x="235" y="42" font-size="11">items</text>
+  {% for shard in (0..2) %}
+    {% assign x = shard | times: 140 | plus: 20 %}
+    <g transform="translate({{ x }} 38)">
+      <path class="fm-viz-line" d="M20 16L80 16M20 56L80 56{% unless forloop.first %}M20 16L80 56{% endunless %}"/>
+      {% if forloop.first %}<path class="fm-requested-edge" d="M20 16L80 56"/>{% endif %}
+      <g class="fm-viz-nodes"><circle class="fm-viz-users" cx="20" cy="16" r="6"/><circle class="fm-viz-users" cx="20" cy="56" r="6"/><rect x="74" y="10" width="12" height="12" rx="1"/><rect x="74" y="50" width="12" height="12" rx="1"/></g>
+      <text x="50" y="92" text-anchor="middle">Shard {% cycle 'A', 'B', 'C' %}</text>
+      <path class="fm-viz-line" d="M50 105V128" marker-end="url(#fm-rec-arrow)"/>
+    </g>
+  {% endfor %}
+  <rect class="fm-model fm-model-a" x="18" y="175" width="104" height="39" rx="3"/>
+  <rect class="fm-model" x="158" y="175" width="104" height="39" rx="3"/>
+  <rect class="fm-model" x="298" y="175" width="104" height="39" rx="3"/>
+  <g class="fm-before-label"><text x="70" y="199" text-anchor="middle">Model A</text><text x="210" y="199" text-anchor="middle">Model B</text><text x="350" y="199" text-anchor="middle">Model C</text></g>
+  <g class="fm-after-label"><text x="70" y="199" text-anchor="middle" class="fm-viz-accent">Retrain A</text><text x="210" y="199" text-anchor="middle">Retain B</text><text x="350" y="199" text-anchor="middle">Retain C</text></g>
+  <path class="fm-viz-line fm-route-a" d="M70 214L210 258" marker-end="url(#fm-rec-arrow)"/>
+  <path class="fm-viz-line" d="M210 214V258M350 214L210 258" marker-end="url(#fm-rec-arrow)"/>
+  <rect class="fm-model fm-aggregation" x="100" y="264" width="220" height="39" rx="3"/>
+  <text class="fm-before-label" x="210" y="288" text-anchor="middle">Learned aggregation</text>
+  <text class="fm-after-label fm-viz-accent" x="210" y="288" text-anchor="middle">Retrain aggregation</text>
+</svg>
+<div class="fm-state-switch" data-erasure-controls hidden role="group" aria-label="RecEraser withdrawal state"><button type="button" data-state="before" aria-pressed="false" aria-controls="fm-rec-diagram">Before request</button><button type="button" data-state="after" aria-pressed="true" aria-controls="fm-rec-diagram">Retraining needed</button></div>
+<figcaption>Illustration: one shard is affected here; requests can touch several. Aggregation is also retrained. <a href="{{ '/assets/img/blog/latex/unlearn.png' | relative_url }}">Original framework</a></figcaption>

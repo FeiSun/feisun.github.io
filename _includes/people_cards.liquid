@@ -119,7 +119,12 @@
   </div>
 
   <p class="pc-join">
-    {{ site.data.home.join }} <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ site.data.home.join_link }}</a>
+    {{ site.data.home.join }}
+    {% if site.data.home.join_url -%}
+      <a href="{{ site.data.home.join_url | relative_url }}">{{ site.data.home.join_link }}</a>
+    {%- else -%}
+      <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ site.data.home.join_link }}</a>
+    {%- endif %}
   </p>
   <section class="pc-sec">
     <h2>Acknowledgements</h2>

@@ -74,7 +74,11 @@
 
       <p class="pp-fn" id="pp-fn1">
         <sup>1</sup> {{ home.join }}
-        <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ home.join_link }}</a>
+        {% if home.join_url -%}
+          <a href="{{ home.join_url | relative_url }}">{{ home.join_link }}</a>
+        {%- else -%}
+          <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ home.join_link }}</a>
+        {%- endif %}
       </p>
     </div>
 

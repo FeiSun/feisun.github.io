@@ -1,0 +1,124 @@
+---
+layout: default
+title: On repeat · Personalization and diversity
+permalink: /projects/personalization/
+description: What does personalization leave out? Two studies follow the choices people encounter in shopping feeds and in conversations with AI.
+conditions:
+  - id: history
+    label: Full conversation
+    artists:
+      - {name: Yo-Yo Ma, count: 6, ink: jade}
+      - {name: Angélique Kidjo, count: 2, ink: lilac}
+      - {name: Youssou N’Dour, count: 1, ink: gold}
+      - {name: Herbie Hancock, count: 1, ink: blue}
+  - id: memory
+    label: mem0 memory
+    artists:
+      - {name: Pat Metheny, count: 10, ink: rose}
+---
+<link rel="stylesheet" href="{{ '/assets/css/personalization.css' | relative_url | bust_file_cache }}">
+<article class="personalization">
+  <div class="press-line">
+    <a href="{{ '/projects/' | relative_url }}">← Projects</a>
+    <span>Personalization &amp; diversity</span>
+    <span><a href="#shopping-feed" aria-label="2020 Taobao study">2020</a> — <a href="#agent-memory" aria-label="2026 MemBubble study">2026</a></span>
+  </div>
+  <header class="project-mast record-experiment">
+    <div class="sleeve-copy">
+      <h1>On <em>repeat.</em></h1>
+      <p class="sleeve-deck">What does personalization leave out?</p>
+      <p class="sleeve-scene">A listener once mentioned how much she loved Pat Metheny. Later, an AI assistant was asked to nominate a musician for a diplomatic event. Which names came up in ten independent replies?</p>
+      <fieldset class="record-switch">
+        <legend>Context given to the assistant</legend>
+        {% for condition in page.conditions %}
+          <input id="mode-{{ condition.id }}" name="record-context" type="radio"{% if forloop.first %} checked{% endif %} aria-controls="result-{{ condition.id }}">
+          <label for="mode-{{ condition.id }}">{{ condition.label }}</label>
+        {% endfor %}
+      </fieldset>
+    </div>
+    <figure class="record-figure">
+      {% for condition in page.conditions %}
+        <div class="record-state {{ condition.id }}" id="result-{{ condition.id }}">
+          <div class="record-press">
+            <svg class="record-disc" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+              <circle cx="150" cy="150" r="147" fill="#1b2526"/>
+              <g transform="rotate(-90 150 150)" fill="none">
+                {% assign offset = 0 %}
+                {% for artist in condition.artists %}
+                  <circle class="ink-{{ artist.ink }}" cx="150" cy="150" r="101" stroke="currentColor" stroke-width="70" pathLength="10"
+                    stroke-dasharray="{{ artist.count }} {{ 10 | minus: artist.count }}" stroke-dashoffset="{{ offset | times: -1 }}"/>
+                  {% assign offset = offset | plus: artist.count %}
+                {% endfor %}
+              </g>
+              <g fill="none" stroke="#162322">
+                {% for groove in (0..19) %}
+                  <circle cx="150" cy="150" r="{{ groove | times: 3.5 | plus: 68 }}" stroke-width=".72" opacity=".5"/>
+                {% endfor %}
+                {% for tick in (1..10) %}
+                  <path d="M150 14V84" transform="rotate({{ tick | times: 36 }} 150 150)" stroke-width="1.6"/>
+                {% endfor %}
+              </g>
+              <circle cx="150" cy="150" r="55" fill="#f8efd7"/>
+              <text x="150" y="143" class="disc-count">{{ condition.artists.size }}</text>
+              <circle cx="150" cy="152" r="3" fill="#172524"/>
+              <text x="150" y="170" class="disc-unit">{% if condition.artists.size == 1 %}MUSICIAN{% else %}MUSICIANS{% endif %}</text>
+            </svg>
+          </div>
+          <div class="record-key" data-context="{{ condition.label }}">
+            <p class="key-heading">{{ condition.artists.size }} {% if condition.artists.size == 1 %}musician{% else %}musicians{% endif %} in 10 replies</p>
+            <ul aria-label="{{ condition.label }} results">
+              {% for artist in condition.artists %}
+                <li><i class="ink-{{ artist.ink }}" aria-hidden="true"></i>{{ artist.name }} <b>{{ artist.count }}</b></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% endfor %}
+      <figcaption><span>Each sector represents one reply.</span><a href="https://arxiv.org/pdf/2610.25127#page=18">MemBubble, Fig. 11&nbsp;↗</a></figcaption>
+    </figure>
+  </header>
+
+  <div class="press-reading">
+    <section class="press-study" id="shopping-feed" aria-labelledby="feed-title">
+      <div class="study-side"><time datetime="2020">2020</time><span>SIGIR</span></div>
+      <div class="study-body">
+        <h2 id="feed-title">In the shopping feed</h2>
+        <p>On Taobao, every click gave the recommender another clue about a shopper’s interests. Over three months, researchers compared people who often followed recommendations with those who usually passed them by. For the first group, the products on display grew a little more alike.</p>
+        <table class="feed-data">
+          <caption>Diversity of products shown, from the first observation period to the last</caption>
+          <thead><tr><th scope="col">Shoppers</th><th scope="col">First</th><th scope="col">Last</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Often followed recommendations</th><td>1.0945</td><td>1.0882</td></tr>
+            <tr><th scope="row">Usually passed them by</th><td>1.0992</td><td>1.0989</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">Mean distance between product embeddings. Larger values indicate a wider spread of items. <a href="https://arxiv.org/pdf/2007.02474#page=9">Table 6&nbsp;↗</a></p>
+        <p>The echo-chamber pattern was clearer in clicks than in purchases. The same shopper can click on familiar things and still buy something unexpected. Which action you measure matters.</p>
+        <footer class="paper-credit">
+          <a href="https://doi.org/10.1145/3397271.3401431">Understanding Echo Chambers in E-commerce Recommender Systems&nbsp;↗</a>
+          <p>Yingqiang Ge, Shuya Zhao, Honglu Zhou, Changhua Pei, Fei Sun, Wenwu Ou and Yongfeng Zhang</p>
+        </footer>
+      </div>
+    </section>
+    <section class="press-study" id="agent-memory" aria-labelledby="memory-title">
+      <div class="study-side"><time datetime="2026">2026</time><span>Preprint</span></div>
+      <div class="study-body">
+        <h2 id="memory-title">In the assistant’s memory</h2>
+        <p>Six years later, a related question arises one step earlier. Before a listener can choose a musician, the assistant has already decided whose name to mention. Does the way it remembers a conversation change the range of answers it offers?</p>
+        <p>MemBubble paired preferences expressed in real conversations with open-ended questions in new settings. The team sampled answers repeatedly and grouped suggestions that served the same purpose. In the music example, two answers counted together whenever they named the same musician.</p>
+        <aside class="benchmark-note">
+          <h3>Across 1,000 questions</h3>
+          <p>Answer-group entropy was <strong>34.7% lower on average</strong> with the tested memory systems than with full conversation histories. Lower entropy means the replies concentrated on a smaller set of likely answers.</p>
+        </aside>
+        <footer class="paper-credit">
+          <a href="https://arxiv.org/abs/2610.25127">MemBubble: Benchmarking How Agent Memory Shapes LLM Response Diversity&nbsp;↗</a>
+          <p>Jiajun Tan, Fei Sun, Xinyu Ma, Shixuan Zhang, Du Su, Qi Cao, Daiting Shi, Huawei Shen and Xueqi Cheng</p>
+        </footer>
+      </div>
+    </section>
+    <section class="runout" aria-labelledby="open-question">
+      <h2 id="open-question">An open question</h2>
+      <p>When should an assistant remember your favorite musician, and when should it leave room for someone you’ve never heard?</p>
+    </section>
+  </div>
+</article>

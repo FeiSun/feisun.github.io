@@ -1,0 +1,530 @@
+/*******************************************************************************
+ * Reading page (/reading/, _pages/reading.md)
+ * A broken-axis booktabs Figure 1 (1954–1970 // 2012–2024) across four threads,
+ * paired with a catalogue of foundational papers and Libertinus margin notes.
+ ******************************************************************************/
+/*! purgecss start ignore */
+.rd-page {
+  --rd-ink: var(--global-text-color);
+  --rd-quiet: var(--global-text-color-light);
+  --rd-line: var(--global-divider-color);
+  --rd-note-bg: #faf8f3;
+  --rd-serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  margin-bottom: 3rem;
+
+  :where(span) {
+    color: inherit;
+  }
+}
+
+html[data-theme="dark"] .rd-page {
+  --rd-note-bg: #222327;
+}
+
+.rd-intro {
+  max-width: 44rem;
+  font-family: var(--rd-serif);
+  font-size: 1.11rem;
+  line-height: 1.58;
+  color: var(--rd-ink);
+  margin-bottom: 1.85rem;
+
+  p {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+    text-wrap: pretty;
+  }
+}
+
+/* ---------- Figure 1: 70-Year Broken-Axis Lineage ---------- */
+.rd-fig {
+  margin: 0 0 2.6rem;
+}
+
+.rd-plot {
+  padding-top: 0.55rem;
+  border-top: 1.5px solid var(--rd-ink);
+  border-bottom: 1.5px solid var(--rd-ink);
+}
+
+.rd-lane-row {
+  display: grid;
+  grid-template-columns: 11.2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  transition: opacity 0.2s ease;
+}
+
+.rd-plot.is-filtered .rd-lane-row.is-dim {
+  opacity: 0.34;
+}
+
+.rd-lane-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.36rem 0.45rem 0.36rem 0.2rem;
+  margin-left: -0.2rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--rd-ink);
+  font-size: 0.81rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.rd-lane-btn:hover {
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.rd-lane-btn[aria-pressed="true"] {
+  font-weight: 600;
+  background: rgba(127, 127, 127, 0.11);
+}
+
+.rd-lane-btn:focus {
+  outline: none;
+}
+
+.rd-lane-btn:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 1px;
+}
+
+.rd-swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--tc);
+}
+
+html[data-theme="dark"] .rd-swatch {
+  background: var(--tc-dark);
+}
+
+.rd-roman {
+  font-family: var(--rd-serif);
+  font-size: 0.86rem;
+  color: var(--rd-quiet);
+  min-width: 1.35rem;
+}
+
+.rd-track {
+  position: relative;
+  height: 2.35rem;
+}
+
+/* Broken horizontal lane rule: 0..22.5% (1950–1975) and 27.5%..100% (2012–2024) */
+.rd-track::before,
+.rd-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  border-top: 1px solid var(--rd-line);
+  pointer-events: none;
+}
+
+.rd-track::before {
+  left: 0;
+  width: 22.5%;
+}
+
+.rd-track::after {
+  left: 27.5%;
+  right: 0;
+}
+
+.rd-break {
+  position: absolute;
+  left: 25%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  color: var(--rd-quiet);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Paper pins along each lane */
+.rd-pin {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tc);
+  color: #fffef9 !important;
+  font-family: var(--rd-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 0 0 2.5px var(--global-bg-color);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease;
+}
+
+html[data-theme="dark"] .rd-pin {
+  background: var(--tc-dark);
+  color: #191a1d !important;
+}
+
+.rd-pin:hover,
+.rd-pin:focus-visible,
+.rd-pin.is-on {
+  transform: translate(-50%, -50%) scale(1.24);
+  z-index: 2;
+  text-decoration: none;
+}
+
+.rd-pin:focus {
+  outline: none;
+}
+
+.rd-pin:focus-visible {
+  outline: 2px solid var(--rd-ink);
+  outline-offset: 2px;
+}
+
+.rd-plot:has(.rd-pin.is-on) .rd-pin:not(.is-on) {
+  opacity: 0.28;
+}
+
+/* Shared broken time axis */
+.rd-axis {
+  display: grid;
+  grid-template-columns: 11.2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  position: relative;
+}
+
+.rd-axis > span:first-child {
+  border-top: 1px solid var(--rd-ink);
+  margin-right: -0.75rem;
+}
+.rd-ticks {
+  position: relative;
+  height: 1.65rem;
+}
+
+.rd-ticks::before,
+.rd-ticks::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  border-top: 1px solid var(--rd-ink);
+  pointer-events: none;
+}
+
+.rd-ticks::before {
+  left: 0;
+  width: 22.5%;
+}
+
+.rd-ticks::after {
+  left: 27.5%;
+  right: 0;
+}
+
+.rd-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding-top: 0.42rem;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--rd-quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rd-tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 4px;
+  border-left: 1px solid var(--rd-ink);
+}
+
+.rd-axis-break {
+  position: absolute;
+  left: 25%;
+  top: 0;
+  width: 11px;
+  height: 9px;
+  transform: translate(-50%, -45%);
+  color: var(--rd-ink);
+}
+
+.rd-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-top: 0.72rem;
+  font-family: var(--rd-serif);
+  font-size: 1rem;
+  line-height: 1.48;
+  color: var(--rd-quiet);
+
+  b {
+    font-weight: 600;
+    color: var(--rd-ink);
+  }
+}
+
+.rd-reset {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-family: var(--rd-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--global-theme-color);
+  cursor: pointer;
+}
+
+.rd-reset:hover {
+  text-decoration: underline;
+}
+
+.rd-reset[hidden] {
+  display: none !important;
+}
+
+/* ---------- Thread Sections & Paper Entries ---------- */
+.rd-sec {
+  margin-top: 2.35rem;
+}
+
+.rd-sec[hidden] {
+  display: none !important;
+}
+
+.rd-sec-head {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rd-line);
+  margin-bottom: 0.35rem;
+}
+
+.rd-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--rd-ink);
+}
+
+.rd-sec-roman {
+  font-family: var(--rd-serif);
+  font-weight: 600;
+  color: var(--rd-quiet);
+}
+
+.rd-sec-q {
+  margin: 0.2rem 0 0;
+  font-family: var(--rd-serif);
+  font-style: italic;
+  font-size: 1.01rem;
+  color: var(--rd-quiet);
+}
+
+.rd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rd-item {
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rd-line);
+  scroll-margin-top: 5.2rem;
+}
+
+.rd-item:last-child {
+  border-bottom: none;
+}
+
+.rd-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.rd-num {
+  font-family: var(--rd-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--rd-quiet);
+  transition: color 0.15s ease;
+}
+
+.rd-year {
+  font-family: var(--rd-serif);
+  font-size: 0.95rem;
+  color: var(--rd-ink);
+}
+
+.rd-item.is-on .rd-num,
+.rd-item:target .rd-num {
+  color: var(--global-theme-color);
+}
+
+.rd-title {
+  display: inline;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--rd-ink);
+  text-decoration: none;
+}
+
+.rd-title:hover {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+
+.rd-byline {
+  margin: 0.18rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--rd-quiet);
+
+  em {
+    font-family: var(--rd-serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--rd-ink);
+  }
+}
+
+/* Advisor's penciled margin note */
+.rd-note {
+  position: relative;
+  margin-top: 0.68rem;
+  padding: 0.55rem 0.85rem 0.58rem 0.95rem;
+  background: var(--rd-note-bg);
+  border-left: 2px solid var(--tc);
+  border-radius: 0 5px 5px 0;
+  font-family: var(--rd-serif);
+  font-size: 1.01rem;
+  line-height: 1.54;
+  color: var(--rd-ink);
+  max-width: 44rem;
+
+  p {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+  }
+}
+
+html[data-theme="dark"] .rd-note {
+  border-left-color: var(--tc-dark);
+}
+
+.rd-echo {
+  display: inline-block;
+  margin-top: 0.34rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.76rem;
+  color: var(--rd-quiet);
+  text-decoration: none;
+}
+
+.rd-echo a {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+.rd-echo a:hover {
+  text-decoration: underline;
+}
+
+.rd-colophon {
+  margin-top: 2.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rd-line);
+  font-family: var(--rd-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--rd-quiet);
+
+  p {
+    font-family: inherit;
+    font-size: inherit;
+    margin: 0;
+  }
+
+  a {
+    color: var(--global-theme-color);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 680px) {
+  .rd-lane-row,
+  .rd-axis {
+    grid-template-columns: 7.4rem minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .rd-lane-btn {
+    font-size: 0.74rem;
+    padding-inline: 0.15rem;
+  }
+
+  .rd-roman {
+    display: none;
+  }
+
+  /* Compact pins into clean 10px dots on narrow viewports so 2021–2023 never collide */
+  .rd-pin {
+    width: 10px;
+    height: 10px;
+    font-size: 0;
+    box-shadow: 0 0 0 1.5px var(--global-bg-color);
+  }
+
+  .rd-tick--minor {
+    display: none;
+  }
+
+  .rd-item {
+    grid-template-columns: 2.9rem minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-lane-row,
+  .rd-lane-btn,
+  .rd-pin,
+  .rd-num {
+    transition: none;
+  }
+}
+/*! purgecss end ignore */

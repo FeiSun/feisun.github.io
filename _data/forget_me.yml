@@ -1,0 +1,92 @@
+- id: disclosure
+  nav: Disclosure
+  title: Studying the Impact of Data Disclosure Mechanism in Recommender Systems via Simulation
+  venue: TOIS · 2023
+  authors: Ziqian Chen, Fei Sun, Yifan Tang, Haokun Chen, Jinyang Gao & Bolin Ding
+  leads:
+    - name: Ziqian Chen
+      initials: ZC
+  paper: https://arxiv.org/abs/2204.00279
+  doi: https://doi.org/10.1145/3569452
+  problem: An all-or-nothing sharing switch excludes people who would contribute a useful part of their history.
+  insight: Finer choices change who participates. People can share a useful subset instead of opting out, so collecting more history is not always the route to better recommendations.
+  takeaway: In this simulation, control need not cost recommendation quality. Meaningful control also requires honoring later withdrawals.
+
+- id: inference
+  nav: DL-MIA
+  title: Debiasing Learning for Membership Inference Attacks Against Recommender Systems
+  venue: KDD · 2022
+  authors: Zihan Wang, Na Huang, Fei Sun, Pengjie Ren, Zhumin Chen, Hengliang Luo, Maarten de Rijke & Zhaochun Ren
+  leads:
+    - name: Zihan Wang
+      initials: ZW
+      photo: https://avatars.githubusercontent.com/u/64742819?v=4
+      profile: https://github.com/WZH-NLP
+      role: Co-first author
+    - name: Na Huang
+      initials: NH
+      role: Co-first author
+  paper: https://arxiv.org/abs/2206.12401
+  doi: https://doi.org/10.1145/3534678.3539392
+  code: https://github.com/WZH-NLP/DL-MIA-KDD-2022
+  problem: An attack learns on a stand-in recommender. Its quirks and noisy estimates can look like signs that a user’s data was used in training.
+  insight: Represent shared and model-specific clues separately, keep both, and learn how much each estimated example should count when training the attack.
+  takeaway: Accounting for both biases makes user-level privacy attacks more dependable across general and sequential recommenders.
+
+- id: cmia
+  nav: CMIA
+  title: Interaction-level Membership Inference Attack for Recommender Systems via Cluster-based User Modeling
+  venue: WWW · 2026
+  authors: Danyang Zong, Kaike Zhang, Qi Cao, Du Su & Fei Sun
+  leads:
+    - name: Danyang Zong
+      initials: DZ
+      photo: https://avatars.githubusercontent.com/u/194346981?v=4
+      profile: https://github.com/zongAugust
+      role: Co-first author
+    - name: Kaike Zhang
+      initials: KZ
+      photo: https://kaike-zhang.github.io/images/kaikezhang-512x512.png
+      profile: https://kaike-zhang.github.io/
+      role: Co-first author
+  paper: https://dl.acm.org/doi/abs/10.1145/3774904.3792890
+  doi: https://doi.org/10.1145/3774904.3792890
+  code: https://github.com/zongAugust/CMIA
+  problem: A user may withdraw one rating without leaving the service. User-level inference cannot tell whether that particular interaction was used.
+  insight: Rank can masquerade as membership. CMIA treats recommendations as a mixture of interests, then compares the candidate interaction with each interest group.
+  takeaway: At the same low false-alarm rate, CMIA detects more true training interactions across three recommenders and three datasets.
+
+- id: receraser
+  nav: RecEraser
+  title: Recommendation Unlearning
+  venue: WWW · 2022
+  authors: Chong Chen, Fei Sun, Min Zhang & Bolin Ding
+  leads:
+    - name: Chong Chen
+      initials: CC
+      photo: /assets/img/people/cards/chong-chen.jpg
+      profile: https://chenchongthu.github.io/
+  paper: https://arxiv.org/abs/2201.06820
+  doi: https://doi.org/10.1145/3485447.3511997
+  code: https://github.com/chenchongthu/Recommendation-Unlearning
+  problem: The disclosure study’s promise needs forgetting inside the model. Database deletion does not undo learning; full retraining is costly.
+  insight: RecEraser groups related interactions before training, balancing group sizes. It preserves shared preferences within groups, then learns how to combine their submodels for each prediction.
+  takeaway: Retrain affected submodels and the aggregation component; retain the others. Efficient forgetting need not discard collaborative information.
+
+- id: unlink
+  nav: UtU
+  title: 'Unlink to Unlearn: Simplifying Edge Unlearning in GNNs'
+  venue: WWW Companion · Short paper · 2024
+  authors: Jiajun Tan, Fei Sun, Ruichen Qiu, Du Su & Huawei Shen
+  leads:
+    - name: Jiajun Tan
+      initials: JT
+      photo: /assets/img/people/cards/jiajun-tan.jpg
+      profile: https://sumsky21.github.io/
+      person: jiajun
+  paper: https://arxiv.org/abs/2402.10695
+  doi: https://doi.org/10.1145/3589335.3651578
+  code: https://github.com/Sumsky21/Unlink-to-Unlearn
+  problem: Forgetting one connection can disturb predictions for many relationships that should remain.
+  insight: An edge is also an information route at prediction time. Unlink the requested edge, keep the learned weights, and recompute on the remaining graph.
+  takeaway: On the tested citation and collaboration graphs, privacy and prediction quality stayed close to retraining—without updating model parameters.

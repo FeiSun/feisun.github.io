@@ -1,0 +1,425 @@
+/*******************************************************************************
+ * Working With Me page (/join/, _pages/join.md)
+ * Editorial sheet: Libertinus lead, numbered cadence with red-ink margin proof,
+ * booktabs paths table, and a ruled correspondence card.
+ ******************************************************************************/
+/*! purgecss start ignore */
+.wm-page {
+  --wm-ink: var(--global-text-color);
+  --wm-quiet: var(--global-text-color-light);
+  --wm-line: var(--global-divider-color);
+  --wm-paper: #fbf9f4;
+  --wm-paper-edge: #e5dfd2;
+  --wm-surface: #fafafa;
+  --wm-red: #c4473d;
+  --wm-serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --wm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  margin-bottom: 3rem;
+
+  :where(span) {
+    color: inherit;
+  }
+}
+
+html[data-theme="dark"] .wm-page {
+  --wm-paper: #222327;
+  --wm-paper-edge: #34363d;
+  --wm-surface: #202124;
+  --wm-red: #df685e;
+}
+
+/* ---------- Opening editorial lead ---------- */
+.wm-lead {
+  max-width: 44rem;
+  font-family: var(--wm-serif);
+  font-size: 1.15rem;
+  line-height: 1.62;
+  color: var(--wm-ink);
+
+  p {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0 0 0.95rem;
+    text-wrap: pretty;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    color: var(--global-theme-color);
+    text-underline-offset: 0.16em;
+  }
+}
+
+/* ---------- Shared section divider label ---------- */
+.wm-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--wm-quiet);
+  margin: 2.7rem 0 1.05rem;
+}
+
+.wm-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--wm-line);
+}
+
+/* ---------- 01 / 02 / 03 Cadence ---------- */
+.wm-cadence {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wm-step {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--wm-line);
+}
+
+.wm-step:first-child {
+  padding-top: 0.25rem;
+}
+
+.wm-step:last-child {
+  border-bottom: none;
+}
+
+.wm-no {
+  font-family: var(--wm-serif);
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--wm-quiet);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.wm-step-body {
+  max-width: 44rem;
+
+  h2 {
+    display: inline;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--wm-ink);
+    margin: 0 0.35rem 0 0;
+  }
+
+  p {
+    display: inline;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: var(--wm-quiet);
+    margin: 0;
+  }
+
+  p a {
+    color: var(--global-theme-color);
+  }
+}
+
+/* Tactile red-ink proofreader's slip under step 03 */
+.wm-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0.85rem;
+  padding: 0.62rem 0.95rem 0.62rem 0.8rem;
+  background: var(--wm-paper);
+  border: 1px solid var(--wm-paper-edge);
+  border-left: 2.5px solid var(--wm-red);
+  border-radius: 2px 6px 6px 2px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wm-proof:hover {
+  border-color: var(--wm-red);
+  text-decoration: none;
+  transform: translateX(2px);
+}
+
+.wm-proof-mark {
+  flex: none;
+  width: 26px;
+  height: 22px;
+  color: var(--wm-red);
+}
+
+.wm-proof-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  line-height: 1.35;
+}
+
+.wm-proof-title {
+  font-family: var(--wm-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--wm-ink);
+}
+
+.wm-proof:hover .wm-proof-title {
+  color: var(--wm-red);
+}
+
+.wm-proof-meta {
+  font-size: 0.82rem;
+  color: var(--wm-quiet);
+}
+
+.wm-proof-arrow {
+  font-family: var(--wm-serif);
+  font-size: 0.95rem;
+  color: var(--wm-red);
+  margin-left: 2px;
+}
+
+/* ---------- Booktabs Paths Table ---------- */
+.wm-paths {
+  border-top: 1.5px solid var(--wm-ink);
+  border-bottom: 1.5px solid var(--wm-ink);
+}
+
+.wm-path-head,
+.wm-path-row {
+  display: grid;
+  grid-template-columns: 9.5rem 10.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: baseline;
+}
+
+.wm-path-head {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--wm-ink);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wm-quiet);
+}
+
+.wm-path-row {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--wm-line);
+}
+
+.wm-path-row:last-child {
+  border-bottom: none;
+}
+
+.wm-path-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--wm-ink);
+}
+
+.wm-path-win {
+  font-family: var(--wm-serif);
+  font-size: 0.95rem;
+  color: var(--wm-quiet);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.wm-path-desc {
+  font-size: 0.91rem;
+  line-height: 1.56;
+  color: var(--wm-quiet);
+
+  p {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+  }
+
+  em {
+    font-style: normal;
+    color: var(--wm-ink);
+    font-size: 0.87rem;
+  }
+}
+
+/* ---------- Ruled Correspondence Card ("Writing to Me") ---------- */
+.wm-sheet {
+  position: relative;
+  background: var(--wm-paper);
+  border: 1px solid var(--wm-paper-edge);
+  border-radius: 8px;
+  padding: 1.45rem 1.7rem 1.55rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 26px -16px rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="dark"] .wm-sheet {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+}
+
+.wm-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px dashed var(--wm-paper-edge);
+}
+
+.wm-headers {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.22rem 0.75rem;
+  font-family: var(--wm-mono);
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.wm-hdr-k {
+  color: var(--wm-quiet);
+  user-select: none;
+}
+
+.wm-hdr-v {
+  color: var(--wm-ink);
+  overflow-wrap: anywhere;
+}
+
+.wm-compose {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--wm-paper-edge);
+  background: var(--global-bg-color);
+  color: var(--wm-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.wm-compose:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+.wm-sheet-intro {
+  font-family: var(--wm-serif);
+  font-size: 1.06rem;
+  line-height: 1.52;
+  color: var(--wm-ink);
+  margin: 0 0 0.95rem;
+}
+
+.wm-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wm-items li {
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.45rem 0;
+}
+
+.wm-item-n {
+  font-family: var(--wm-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--wm-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-item-p {
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--wm-quiet);
+
+  strong {
+    font-weight: 600;
+    color: var(--wm-ink);
+  }
+
+  a {
+    color: var(--global-theme-color);
+  }
+}
+
+.wm-ps {
+  margin: 1.25rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--wm-line);
+  font-family: var(--wm-serif);
+  font-style: italic;
+  font-size: 1.01rem;
+  line-height: 1.5;
+  color: var(--wm-quiet);
+
+  b {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--wm-ink);
+  }
+
+  a {
+    color: var(--global-theme-color);
+  }
+}
+
+@media (max-width: 767px) {
+  .wm-path-head {
+    display: none;
+  }
+
+  .wm-path-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+    padding: 0.9rem 0;
+  }
+
+  .wm-path-win {
+    font-size: 0.86rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .wm-sheet {
+    padding: 1.2rem 1.15rem 1.3rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .wm-lead {
+    font-size: 1.07rem;
+  }
+
+  .wm-step {
+    grid-template-columns: 2.3rem minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-proof,
+  .wm-compose {
+    transition: none;
+  }
+}
+/*! purgecss end ignore */

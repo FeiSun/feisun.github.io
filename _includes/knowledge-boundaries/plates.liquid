@@ -1,0 +1,74 @@
+{% comment %} One plate per paper, in the manner of the Model Editing covers. viewBox 192×130; each sits on its plate colour (CSS .kb-plate-<id>). {% endcomment %}
+<svg width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Too Consistent: every dart in the same spot, and it is not the bullseye -->
+    <symbol id="kb-art-consistent" viewBox="0 0 192 130">
+      <circle cx="84" cy="66" r="50" fill="#f6f0e0"/>
+      <circle cx="84" cy="66" r="50" fill="none" stroke="#1c2b44" stroke-width="3"/>
+      <circle cx="84" cy="66" r="34" fill="none" stroke="#1c2b44" stroke-width="3"/>
+      <circle cx="84" cy="66" r="18" fill="none" stroke="#1c2b44" stroke-width="3"/>
+      <circle cx="84" cy="66" r="6" fill="#1c2b44"/>
+      
+      <g transform="translate(112 44) rotate(-58)"><path d="M0 0h34" stroke="#1c2b44" stroke-width="3.6" stroke-linecap="round"/><path d="M26 0l10-8h6l-6 8 6 8h-6z" fill="#c8553d"/></g><g transform="translate(114 45) rotate(-30)"><path d="M0 0h34" stroke="#1c2b44" stroke-width="3.6" stroke-linecap="round"/><path d="M26 0l10-8h6l-6 8 6 8h-6z" fill="#c8553d"/></g><g transform="translate(113 47) rotate(-4)"><path d="M0 0h34" stroke="#1c2b44" stroke-width="3.6" stroke-linecap="round"/><path d="M26 0l10-8h6l-6 8 6 8h-6z" fill="#c8553d"/></g>
+    </symbol>
+    <!-- Blinded: a fluent generated page in front of the right, retrieved one -->
+    <symbol id="kb-art-blinded" viewBox="0 0 192 130">
+      <g transform="rotate(-7 70 66)"><rect x="34" y="22" width="68" height="88" rx="3" fill="#f4efe2"/><g stroke="#7d8e86" stroke-width="3.6" stroke-linecap="round"><path d="M44 38h32m-32 10h46m-46 10h20m6 0h18m-44 10h38m-38 10h12m6 0h22m-40 10h30"/></g><path d="m76 92 7 7 14-16" fill="none" stroke="#2e6a4f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="rotate(5 122 64)"><rect x="88" y="18" width="70" height="92" rx="3" fill="#fffdf6"/><g stroke="#c8553d" stroke-width="2.8" stroke-linecap="round"><path d="M98 36h50m-50 12h50m-50 12h50m-50 12h50m-50 12h34"/></g></g>
+      <g stroke="#fffdf6" stroke-width="2.4" stroke-linecap="round" opacity=".9"><path d="M168 18l10-8m-6 26h12m-16-44 2-8"/></g>
+    </symbol>
+    <!-- Beyond Reasoning: an answer pulled from the tail to the front -->
+    <symbol id="kb-art-recall" viewBox="0 0 192 130">
+      <path d="M14 112c20 0 24-90 48-90s34 70 62 82 40 8 54 8" fill="#e4edc9"/>
+      <path d="M14 112c20 0 24-90 48-90s34 70 62 82 40 8 54 8" fill="none" stroke="#2f4a2a" stroke-width="3"/>
+      <path d="M10 112h172" stroke="#2f4a2a" stroke-width="2"/>
+      <path d="M162 98C148 58 112 22 78 18" fill="none" stroke="#c8553d" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="m84 10-8 8 10 6" fill="none" stroke="#c8553d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="163" cy="103" r="6" fill="#c8553d"/>
+    </symbol>
+    <!-- When to Trust LLMs: stated confidence rises with answer quality, pair by pair -->
+    <symbol id="kb-art-trust" viewBox="0 0 192 130">
+      <path d="M20 112h152" stroke="#3b2f4a" stroke-width="2.4" stroke-linecap="round"/>
+      <g fill="#3b2f4a"><rect x="34" y="84" width="16" height="28"/><rect x="82" y="60" width="16" height="52"/><rect x="130" y="30" width="16" height="82"/></g>
+      <g fill="#f6f0e0" stroke="#3b2f4a" stroke-width="2.6"><rect x="53" y="85.3" width="14" height="25.4"/><rect x="101" y="61.3" width="14" height="49.4"/><rect x="149" y="31.3" width="14" height="79.4"/></g>
+      <g stroke="#c8553d" stroke-width="4" stroke-linecap="round"><path d="M30 84h41M78 60h41M126 30h41"/></g>
+    </symbol>
+    <!-- BaseCal: the base model's needle, true; the trained one, overshooting -->
+    <symbol id="kb-art-basecal" viewBox="0 0 192 130">
+      <path d="M36 104a60 60 0 0 1 120 0" fill="none" stroke="#24434f" stroke-width="10" stroke-linecap="round"/>
+      <path d="M140 64a60 60 0 0 1 16 40" fill="none" stroke="#c8553d" stroke-width="10" stroke-linecap="round"/>
+      <g stroke="#24434f" stroke-width="2"><path d="M96 34v10M51 55l7 7M141 55l-7 7"/></g>
+      <path d="M96 104 70 58" stroke="#24434f" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M96 104 148 74" stroke="#c8553d" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="96" cy="104" r="8" fill="#24434f"/>
+      <path d="M58 118h76" stroke="#24434f" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- Fact-Level: one sentence, one doubtful fact under the loupe -->
+    <symbol id="kb-art-fact" viewBox="0 0 192 130">
+      <g stroke="#4a3a2a" stroke-width="8" stroke-linecap="round"><path d="M16 50h22m66 0h30m12 0h30M16 80h48m14 0h34m14 0h20"/></g>
+      <circle cx="71" cy="50" r="27" fill="#fff9ea" stroke="#4a3a2a" stroke-width="3.2"/>
+      <rect x="50" y="42" width="42" height="16" rx="3" fill="#c8553d"/>
+      <path d="M90 70l22 24" stroke="#4a3a2a" stroke-width="9" stroke-linecap="round"/>
+    </symbol>
+    <!-- Knowledgeable-R1: the page one way, memory the other -->
+    <symbol id="kb-art-r1" viewBox="0 0 192 130">
+      <path d="M96 30v90" stroke="#3a3a2a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 34h52l12 10-12 10h-52z" fill="#3a3a2a"/>
+      <path d="M92 60H40L28 70l12 10h52z" fill="#3a3a2a"/>
+      <g fill="#f6efe0"><path d="M112 39h10v10h-10z"/><path d="M114 41h6m-6 3h6m-6 3h4" stroke="#3a3a2a" stroke-width="1"/></g>
+      <g fill="none" stroke="#f6efe0" stroke-width="2"><circle cx="56" cy="70" r="5.5"/><path d="M56 64.5v-3m0 17v-2"/></g>
+      <path d="M78 120h36" stroke="#3a3a2a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="96" cy="22" r="5" fill="#c8553d"/>
+    </symbol>
+    <!-- TAPS: answer what lies inside the line -->
+    <symbol id="kb-art-taps" viewBox="0 0 192 130">
+      <g transform="translate(96 65) scale(1.28) translate(-96 -66)">
+      <g fill="#1f3c4d"><circle cx="96" cy="65" r="4"/><circle cx="84" cy="58" r="4"/><circle cx="108" cy="58" r="4"/><circle cx="88" cy="76" r="4"/><circle cx="106" cy="74" r="4"/><circle cx="96" cy="48" r="4"/><circle cx="74" cy="70" r="4"/><circle cx="117" cy="68" r="4"/><circle cx="96" cy="84" r="4"/></g>
+      <g fill="#c8553d" opacity=".45"><circle cx="60" cy="44" r="4"/><circle cx="134" cy="40" r="4"/><circle cx="52" cy="80" r="4"/><circle cx="140" cy="90" r="4"/><circle cx="72" cy="106" r="4"/><circle cx="122" cy="108" r="4"/><circle cx="98" cy="18" r="4"/><circle cx="40" cy="62" r="4"/><circle cx="152" cy="64" r="4"/></g>
+      <g fill="#1f3c4d" opacity=".35"><circle cx="118" cy="26" r="4"/><circle cx="66" cy="24" r="4"/></g>
+      <circle cx="96" cy="66" r="33" fill="none" stroke="#1f3c4d" stroke-width="3.4"/>
+      <circle cx="119" cy="89" r="5.5" fill="#1f3c4d"/>
+    </g>
+    </symbol>
+  </defs>
+</svg>

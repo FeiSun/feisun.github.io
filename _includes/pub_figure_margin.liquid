@@ -1,0 +1,9 @@
+<figure class="pub-plate" id="plate-{{ include.item.kind }}" aria-label="{{ include.item.label }} for {{ include.item.title | escape }}" tabindex="-1" hidden>
+  <div class="pub-plate-bar">
+    <span>{{ include.item.label }} <i> / </i> {{ include.item.title }}</span>
+    <button class="pub-plate-close" type="button" aria-label="Close figure">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  {% include pub_figure_content.liquid kind=include.item.kind %}
+</figure>

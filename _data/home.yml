@@ -41,7 +41,8 @@ paper_research:
       that serve real users.
 
 join: I'm always looking for strong and motivated students.
-join_link: Drop me an email with your CV.
+join_link: "Working with me\u00A0→"
+join_url: /join/
 
 photo: feisun.jpg
 photo_alt: Fei Sun at Shurijo Castle, Okinawa

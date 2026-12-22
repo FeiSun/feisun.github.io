@@ -1,0 +1,180 @@
+# Starter reading shelf for /reading/ (_pages/reading.md).
+# Placeholder curated shortlist; edit `threads` or `papers` freely.
+# `num` is chronological (oldest = 1) so the 70-year Figure 1 and margin notes cross-reference cleanly.
+
+intro: >-
+  Before writing code or chasing a benchmark, it helps to sit with a few papers
+  that framed the underlying questions cleanly. Below is a provisional shortlist
+  of ten works by others—spanning seventy years—that shape how we think in the
+  group.
+
+colophon: >-
+  Provisional starter shelf—updated occasionally as new questions enter our
+  reading table. Prospective students can read more about how we work on
+  [Working With Me](/join/).
+
+threads:
+  - id: representation
+    roman: "I"
+    title: "Representation"
+    question: "How much of meaning is already determined by co-occurrence and geometry?"
+    color: "#7d8038"
+    color_dark: "#c4c684"
+
+  - id: memory
+    roman: "II"
+    title: "Memory & Weights"
+    question: "Where does a neural network store a fact, and what happens when we touch it?"
+    color: "#a93420"
+    color_dark: "#df6b57"
+
+  - id: uncertainty
+    roman: "III"
+    title: "Uncertainty"
+    question: "When does a model actually know, and when should it decline to answer?"
+    color: "#9e700d"
+    color_dark: "#dfaa34"
+
+  - id: loops
+    roman: "IV"
+    title: "Human Loops"
+    question: "What does optimization leave out once predictions feed back into human choices?"
+    color: "#b05658"
+    color_dark: "#d98a8b"
+
+papers:
+  - num: 1
+    thread: representation
+    year: 1954
+    title: "Distributional Structure"
+    authors: "Zellig S. Harris"
+    venue: "WORD, 10(2–3)"
+    url: "https://doi.org/10.1080/00437956.1954.11659520"
+    note: >-
+      Long before neural embeddings or self-attention, Harris asked how far
+      linguistic structure can be recovered from distributional context alone.
+      Read it to see how a mid-century bet in linguistics became the silent
+      premise of modern pretraining.
+
+  - num: 2
+    thread: uncertainty
+    year: 1970
+    title: "On Optimum Recognition Error and Reject Tradeoff"
+    authors: "C. K. Chow"
+    venue: "IEEE Transactions on Information Theory"
+    url: "https://doi.org/10.1109/TIT.1970.1054406"
+    note: >-
+      Six pages that framed selective prediction with lasting clarity: knowing
+      when not to answer is part of the optimal decision rule itself, never an
+      ad-hoc filter bolted on afterward.
+    echo:
+      label: "Controllable LLM Abstention · 2026"
+      url: "/publications/#zhang2026abstention"
+
+  - num: 3
+    thread: representation
+    year: 2013
+    title: "Linguistic Regularities in Continuous Space Word Representations"
+    authors: "Tomas Mikolov, Wen-tau Yih, and Geoffrey Zweig"
+    venue: "NAACL-HLT 2013"
+    url: "https://aclanthology.org/N13-1090/"
+    note: >-
+      The short paper that made linear relational structure in learned
+      representations tangible. Worth reading alongside later critiques to
+      separate a striking geometric regularity from a causal mechanism.
+
+  - num: 4
+    thread: loops
+    year: 2015
+    title: "Counterfactual Risk Minimization: Learning from Logged Bandit Feedback"
+    authors: "Adith Swaminathan and Thorsten Joachims"
+    venue: "ICML 2015"
+    url: "https://proceedings.mlr.press/v37/swaminathan15.html"
+    note: >-
+      Logged clicks only record the slice of the world your previous policy
+      chose to expose. Essential vaccination before trusting offline metrics in
+      recommender systems or preference learning.
+
+  - num: 5
+    thread: uncertainty
+    year: 2017
+    title: "On Calibration of Modern Neural Networks"
+    authors: "Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger"
+    venue: "ICML 2017"
+    url: "https://proceedings.mlr.press/v70/guo17a.html"
+    note: >-
+      Higher accuracy and worse probability estimates arrived together. A model
+      of empirical hygiene: isolate the failure cleanly first, explain why capacity
+      and loss shape it, then test the simplest baseline that could possibly work.
+    echo:
+      label: "BaseCal · ACL 2026"
+      url: "/publications/#tan-etal-2026-BaseCal"
+
+  - num: 6
+    thread: loops
+    year: 2020
+    title: "Algorithmic Effects on the Diversity of Consumption on Spotify"
+    authors: "Ashton Anderson, Lucas Maystre, Ian Anderson, Rishabh Mehrotra, and Mounia Lalmas"
+    venue: "WebConf 2020"
+    url: "https://doi.org/10.1145/3366423.3380281"
+    note: >-
+      Separates user-driven exploration from algorithmic recommendation at scale,
+      showing that diversity looks very different depending on which user action
+      you measure.
+    echo:
+      label: "On repeat. · Projects"
+      url: "/projects/personalization/"
+
+  - num: 7
+    thread: memory
+    year: 2021
+    title: "Transformer Feed-Forward Layers Are Key-Value Memories"
+    authors: "Mor Geva, Roei Schuster, Jonathan Berant, and Omer Levy"
+    venue: "EMNLP 2021"
+    url: "https://aclanthology.org/2021.emnlp-main.446/"
+    note: >-
+      Treats MLP blocks not as opaque algebra, but as associative memories whose
+      keys detect input patterns and whose values nudge the output vocabulary—a
+      clean starting point for mechanistic work on factual recall.
+
+  - num: 8
+    thread: memory
+    year: 2022
+    title: "Locating and Editing Factual Associations in GPT"
+    authors: "Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov"
+    venue: "NeurIPS 2022"
+    url: "https://arxiv.org/abs/2202.05262"
+    note: >-
+      Causal tracing offered a scalpel for asking where a model keeps a fact—and
+      opened the harder question of why surgical weight edits behave cleanly on
+      isolated prompts yet fracture under realistic use.
+    echo:
+      label: "Model Editing · Projects"
+      url: "/projects/model-editing/"
+
+  - num: 9
+    thread: uncertainty
+    year: 2022
+    title: "Language Models (Mostly) Know What They Know"
+    authors: "Saurav Kadavath et al."
+    venue: "arXiv 2022"
+    url: "https://arxiv.org/abs/2207.05221"
+    note: >-
+      A careful empirical study of self-evaluation in pretrained language models.
+      Read it with one question in mind: when does high confidence reflect true
+      grounding, and when is the model merely repeating a self-consistent mistake?
+    echo:
+      label: "Too Consistent to Detect · EMNLP 2025"
+      url: "/publications/#tan-etal-2025-consistent"
+
+  - num: 10
+    thread: memory
+    year: 2023
+    title: "Quantifying Memorization Across Neural Language Models"
+    authors: "Nicholas Carlini, Daphne Ippolito, Matthew Jagielski, Katherine Lee, Florian Tramèr, and Chiyuan Zhang"
+    venue: "ICLR 2023"
+    url: "https://openreview.net/forum?id=TatRHT_1cK"
+    note: >-
+      Turns a vague worry—“models memorize”—into a precise scaling study across
+      capacity, duplication, and prompt length, bridging internal memory
+      mechanisms with concrete privacy and unlearning risks.

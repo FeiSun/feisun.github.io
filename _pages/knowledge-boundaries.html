@@ -1,0 +1,79 @@
+---
+layout: default
+title: Knowledge boundaries
+permalink: /projects/knowledge-boundaries/
+description: Eight studies on when a language model knows the answer, and what to do when it doesn't.
+---
+{% assign kb = site.data.knowledge_boundaries %}
+<link rel="stylesheet" href="{{ '/assets/css/knowledge-boundaries.css' | relative_url | bust_file_cache }}">
+<article class="kb" id="knowledge-boundaries">
+  {% include knowledge-boundaries/plates.liquid %}
+  <div class="kb-path"><a href="{{ '/projects/' | relative_url }}">← Projects</a></div>
+  <header class="kb-hero">
+    <div class="kb-hero-text">
+      <h1>The edge of <em>knowing</em></h1>
+      <p class="kb-deck"><span>Does a model know what it knows?</span> <span>Does it say all that it knows?</span> <span>Can it learn where its knowing ends?</span> <span>Will it answer only within that edge?</span></p>
+      {% assign authors = kb.papers | map: 'authors' | join: ', ' %}
+      {% assign students = site.people | sort: 'name' %}
+      <div class="kb-credit">
+        <p>Eight studies by <a href="{{ '/' | relative_url }}">Fei Sun</a> &amp; collaborators, 2024–2026</p>
+        <ul class="kb-faces" aria-label="Students of Fei Sun among the authors">
+          {% for s in students %}{% if authors contains s.name %}{% assign slug = s.name | downcase | replace: ' ', '-' %}
+            <li><a href="{{ '/people/' | relative_url }}" title="{{ s.name }}"><img src="{{ '/assets/img/people/cards/' | append: slug | append: '.jpg' | relative_url }}" alt="{{ s.name }}" width="34" height="34" loading="lazy"></a></li>
+          {% endif %}{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <figure class="kb-hero-disc"><canvas id="kb-sky" tabindex="0" role="img" aria-label="3,138 answers from Qwen3-8B on Natural Questions, in random order. 1,990 are wrong."></canvas>
+      <figcaption class="kb-say" id="kb-say">
+        <span class="on">Point at the dots to see which answers are wrong.</span>
+        {% for g in kb.groups %}<span aria-hidden="true">{{ g.say }}</span>{% endfor %}
+      </figcaption></figure>
+  </header>
+
+  <nav class="kb-index" id="kb-index" aria-label="Papers in this project">
+    <p class="kb-bracket kb-bracket-1">The gap</p><p class="kb-bracket kb-bracket-2">Three ways to close it</p>
+    {% for g in kb.groups %}
+      <div class="kb-index-group" data-step="{{ forloop.index }}">
+        <button class="kb-index-head" type="button" aria-pressed="false"><canvas data-disc="{{ forloop.index }}" aria-hidden="true"></canvas><span>{{ g.name }}</span><small>{{ g.line }}</small></button>
+        <ul>
+          {% for p in kb.papers %}{% if p.group == g.id %}
+            <li><a href="#{{ p.id }}"><span class="kb-plate kb-plate-{{ p.id }}" aria-hidden="true"><svg viewBox="0 0 192 130"><use href="#kb-art-{{ p.id }}"/></svg></span><span>{{ p.short_title }}<small>{{ p.venue }}</small></span></a></li>
+          {% endif %}{% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </nav>
+
+
+  {% for g in kb.groups %}
+    <section class="kb-part" id="{{ g.id }}" aria-labelledby="kb-part-{{ g.id }}">
+      <header class="kb-part-head"><h2 id="kb-part-{{ g.id }}">{{ g.name }}</h2><p>{{ g.line }}</p></header>
+      {% for p in kb.papers %}{% if p.group == g.id %}
+        <section class="kb-study{% if p.layout %} kb-{{ p.layout }}{% endif %}" id="{{ p.id }}" aria-labelledby="kb-t-{{ p.id }}">
+          <header class="kb-study-head">
+            <div class="kb-id">
+            <p class="kb-venue"><span class="kb-plate kb-plate-lg kb-plate-{{ p.id }}" aria-hidden="true"><svg viewBox="0 0 192 130"><use href="#kb-art-{{ p.id }}"/></svg></span>{{ p.venue }}<span class="kb-links">{% for l in p.links %}{% case l[0] %}{% when 'Code' %}{% assign ic = 'fa-brands fa-github' %}{% when 'Project' %}{% assign ic = 'fa-solid fa-globe' %}{% else %}{% assign ic = 'fa-regular fa-file-lines' %}{% endcase %}<a href="{{ l[1] }}" aria-label="{{ l[0] }}" title="{{ l[0] }}"><i class="{{ ic }}" aria-hidden="true"></i></a>{% endfor %}</span></p>
+            <h3 id="kb-t-{{ p.id }}">{{ p.short_title }}</h3>
+            {% assign sub = p.title | split: ': ' %}{% if sub.size > 1 %}<p class="kb-sub">{{ sub | shift | join: ': ' }}</p>{% elsif p.title != p.short_title %}<p class="kb-sub">{{ p.title }}</p>{% endif %}
+            {% assign names = p.authors | replace: ' & ', ', ' | split: ', ' %}{% assign kept = 0 %}
+            <p class="kb-authors">{% for n in names %}{% assign who = site.people | where: 'name', n | first %}{% if who or n == 'Fei Sun' %}{% if kept > 0 %}, {% endif %}{% assign kept = kept | plus: 1 %}{% if who %}{% assign slug = n | downcase | replace: ' ', '-' %}<a class="kb-who" href="{{ '/people/' | relative_url }}"><img src="{{ '/assets/img/people/cards/' | append: slug | append: '.jpg' | relative_url }}" alt="" width="22" height="22" loading="lazy">{{ n }}</a>{% else %}<b>{{ n }}</b>{% endif %}{% endif %}{% endfor %}{% assign rest = names.size | minus: kept %}{% if rest > 0 %} <span title="{{ p.authors }}">&amp; {{ rest }} collaborator{% if rest > 1 %}s{% endif %}</span>{% endif %}</p>
+            {% if p.lead == 'left' %}<p class="kb-problem">{{ p.problem }}</p>{% endif %}
+            </div>
+            <div class="kb-claim">
+            {% unless p.lead == 'left' %}<p class="kb-problem">{{ p.problem }}</p>{% endunless %}
+            <p class="kb-insight">{{ p.insight }}</p>
+            <p class="kb-takeaway">{{ p.takeaway }}</p>
+            </div>
+          </header>
+          <div class="kb-figs">
+          {% assign fig = 'knowledge-boundaries/' | append: p.id | append: '.liquid' %}
+          {% include {{ fig }} %}
+          </div>
+        </section>
+      {% endif %}{% endfor %}
+    </section>
+  {% endfor %}
+  <div class="kb-end"><a href="#knowledge-boundaries">Back to top ↑</a></div>
+</article>
+<script defer src="{{ '/assets/js/knowledge-boundaries.js' | relative_url | bust_file_cache }}"></script>

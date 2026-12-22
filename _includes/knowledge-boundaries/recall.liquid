@@ -1,0 +1,24 @@
+<figure class="kb-fig kb-panels kb-ce kb-recall" data-play>
+  <div class="kb-panel">
+    <h4>It already had the answers</h4>
+    <p class="kb-sub2">Questions answered right at least once, by number of tries</p>
+    <svg viewBox="0 0 440 190" role="img" aria-label="Share of questions answered right at least once, by number of tries from 1 to 256. Before training: 26% at 1 try, 73% at 256. After: 45% at 1 try, 72% at 256.">
+      <line x1="52" x2="388" y1="156" y2="156" stroke="var(--kb-rule)"/><text class="tk" x="52" y="172" text-anchor="middle">1</text><text class="tk" x="94" y="172" text-anchor="middle">2</text><text class="tk" x="136" y="172" text-anchor="middle">4</text><text class="tk" x="178" y="172" text-anchor="middle">8</text><text class="tk" x="220" y="172" text-anchor="middle">16</text><text class="tk" x="262" y="172" text-anchor="middle">32</text><text class="tk" x="304" y="172" text-anchor="middle">64</text><text class="tk" x="346" y="172" text-anchor="middle">128</text><text class="tk" x="388" y="172" text-anchor="middle">256</text><text class="tk" x="402" y="172">tries</text>
+      <path class="late gap" d="M52 91.8 L94 78.9 L136 69.9 L178 63.0 L220 54.6 L262 48.5 L304 41.6 L346 36.2 L388 31.5 L388 29.2 L346 40.5 L304 51.7 L262 63.2 L220 75.1 L178 88.8 L136 103.5 L94 118.5 L52 134.1Z"/>
+      <path class="ln a dr" pathLength="1" d="M52 134.1 L94 118.5 L136 103.5 L178 88.8 L220 75.1 L262 63.2 L304 51.7 L346 40.5 L388 29.2"/><path class="ln b dr d2" pathLength="1" d="M52 91.8 L94 78.9 L136 69.9 L178 63.0 L220 54.6 L262 48.5 L304 41.6 L346 36.2 L388 31.5"/>
+      <circle cx="52" cy="134.1" r="4" fill="var(--kb-muted)"/><circle cx="52" cy="91.8" r="4.5" fill="var(--kb-dot)"/><circle cx="388" cy="30.3" r="4" fill="var(--kb-ink)"/>
+      <text class="lv" x="42" y="138.6" text-anchor="end">26%</text><text class="late lg" x="42" y="96.2" text-anchor="end">45%</text>
+      <text class="nm" x="144" y="125.5">before</text><text class="late lg" x="88" y="64.9">after RL</text>
+      <text class="late lv" x="398" y="34.8">≈72%</text>
+    </svg>
+  </div>
+  <div class="kb-panel">
+    <h4>Other training barely moves it</h4>
+    <p class="kb-sub2">Accuracy on Natural Questions after each kind of training</p>
+    <svg viewBox="0 0 440 190" role="img" aria-label="Accuracy on Natural Questions for Llama-3.1-8B: original 30%, supervised fine-tuning 29%, DPO 30%, rejection sampling 37%, RL 46%.">
+      <line x1="0" x2="440" y1="150" y2="150" stroke="var(--kb-rule)"/><rect class="bar" x="26" y="71.6" width="44" height="78.4" fill="var(--kb-o)"/><text class="late lv" x="48" y="64.6" text-anchor="middle">30%</text><text class="nm" x="48" y="168" text-anchor="middle">Original</text><rect class="bar" x="112" y="73.4" width="44" height="76.6" fill="var(--kb-o)"/><text class="late lv" x="134" y="66.4" text-anchor="middle">29%</text><text class="nm" x="134" y="168" text-anchor="middle">Supervised</text><text class="nm" x="134" y="182" text-anchor="middle">fine-tuning</text><rect class="bar" x="198" y="70.8" width="44" height="79.2" fill="var(--kb-o)"/><text class="late lv" x="220" y="63.8" text-anchor="middle">30%</text><text class="nm" x="220" y="168" text-anchor="middle">DPO</text><rect class="bar" x="284" y="54.6" width="44" height="95.4" fill="var(--kb-o)"/><text class="late lv" x="306" y="47.6" text-anchor="middle">37%</text><text class="nm" x="306" y="168" text-anchor="middle">Rejection</text><text class="nm" x="306" y="182" text-anchor="middle">sampling</text><rect class="bar" x="370" y="29.4" width="44" height="120.6" fill="var(--kb-dot)"/><text class="late lg" x="392" y="22.4" text-anchor="middle">46%</text><text class="lg" x="392" y="168" text-anchor="middle">RL</text>
+      <line x1="0" x2="440" y1="71.6" y2="71.6" stroke="var(--kb-muted)" stroke-dasharray="3 4"/>
+    </svg>
+  </div>
+  <figcaption>Llama-3.1-8B on Natural Questions. Curves: read from Fig. 5, sampled answers. Bars: Table 1, greedy answers.</figcaption>
+</figure>

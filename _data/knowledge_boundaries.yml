@@ -1,0 +1,108 @@
+# Knowledge boundaries project (/projects/knowledge-boundaries/). Groups in page order; each paper has a figure in
+# _includes/knowledge-boundaries/<id>.liquid. Numbers in the figures come from the papers; see implementation-notes.md.
+groups:
+  # The hero asks four questions in order; each group (keyword name) answers one with its papers.
+  - id: can-you-tell
+    name: Hidden errors
+    line: Wrong answers can repeat and sound fluent.
+    say: "<strong>Hidden errors.</strong> <b>1,990</b> of these 3,138 answers are wrong. Read as text, they look like the rest."
+  - id: knows-more
+    name: Hidden knowledge
+    line: It holds right answers it seldom gives.
+    say: "<strong>Hidden knowledge.</strong> Trained only to be right, the same model gets <b>155</b> more right."
+  - id: how-sure
+    name: Confidence
+    line: Its inner signals can tell, once calibrated.
+    say: "<strong>Confidence.</strong> A probe reads the model’s confidence. Surest in the middle, the wrong answers gather at the edge."
+  - id: should-answer
+    name: Faithful answering
+    line: Only when sure, and from evidence it can trust.
+    say: "<strong>Faithful answering.</strong> Answer only the surest half, and <b>33%</b> are wrong instead of 58%."
+papers:
+  - id: consistent
+    layout: quad
+    problem: "Many hallucination detectors ask the model again: if the answer changes, it is probably wrong. But some wrong answers come back the same every time."
+    insight: "Consistency is not correctness."
+    group: can-you-tell
+    venue: EMNLP 2025
+    short_title: Too Consistent to Detect
+    takeaway: "Errors a model repeats are a blind spot, and bigger models do not close it. A second model helps: two models rarely repeat the same error."
+    title: "Too Consistent to Detect: A Study of Self-Consistent Errors in LLMs"
+    authors: Hexiang Tan, Fei Sun, Sha Liu, Du Su, Qi Cao, Xin Chen, Jingang Wang, Xunliang Cai, Yuanzhuo Wang, Huawei Shen & Xueqi Cheng
+    links: [[Paper, "https://aclanthology.org/2025.emnlp-main.238/"], [Code, "https://github.com/Tan-Hexiang/TooConsistent-to-Detect"]]
+  - id: blinded
+    layout: stack
+    problem: "To answer a question, a system can hand the model a retrieved passage, a passage a model wrote, or both. Sometimes the two disagree, and only one is right."
+    insight: "Models trust generated text, even when it is wrong."
+    group: can-you-tell
+    venue: ACL 2024
+    short_title: Blinded by Generated Contexts
+    takeaway: "Generated text echoes the question and reads as complete, while retrieved passages are cut into fragments. So adding generated text can lose answers that retrieval alone got right."
+    title: "Blinded by Generated Contexts: How Language Models Merge Generated and Retrieved Contexts When Knowledge Conflicts?"
+    authors: Hexiang Tan, Fei Sun, Wanli Yang, Yuanzhuo Wang, Qi Cao & Xueqi Cheng
+    links: [[Paper, "https://aclanthology.org/2024.acl-long.337/"], [Code, "https://github.com/Tan-Hexiang/RetrieveOrGenerated"]]
+  - id: recall
+    layout: quad
+    problem: "A model often gets a factual question wrong even though it knows the answer: asked many times, it gives the right one now and then."
+    insight: "Reinforcement learning makes a model say what it already knows."
+    group: knows-more
+    venue: arXiv 2026
+    short_title: Beyond Reasoning
+    takeaway: "The only reward is a right answer, with no reasoning steps. Accuracy rises from 30% to 46%, mostly from answers the model already had, not from new facts."
+    title: "Beyond Reasoning: Reinforcement Learning Unlocks Parametric Knowledge in LLMs"
+    authors: Wanli Yang, Hongyu Zang, Junwei Zhang, Wenjie Shi, Du Su, Jingang Wang, Xueqi Cheng & Fei Sun
+    links: [[Paper, "https://arxiv.org/abs/2605.07153"]]
+  - id: trust
+    layout: stack
+    lead: left
+    problem: "Ask a model how sure it is and it says 0.9, for good answers and bad ones alike. For open-ended answers, nothing labels what the confidence should have been."
+    insight: "Confidence should rise and fall with the quality of the answer."
+    group: how-sure
+    venue: ACL 2024 Findings
+    short_title: When to Trust LLMs
+    takeaway: "CONQORD trains with two rewards: one for a good answer, one for confidence that ranks answers as their quality does. The first blocks a shortcut: worse answers, stated with less confidence."
+    title: "When to Trust LLMs: Aligning Confidence with Response Quality"
+    authors: Shuchang Tao, Liuyi Yao, Hanxing Ding, Yuexiang Xie, Qi Cao, Fei Sun, Jinyang Gao, Huawei Shen & Bolin Ding
+    links: [[Paper, "https://aclanthology.org/2024.findings-acl.357/"]]
+  - id: basecal
+    layout: stack
+    problem: "Post-training makes models overconfident: a chat model gives high confidence to wrong answers too. Most fixes need labelled data."
+    insight: "The base model is still well calibrated. Let it score the chat model’s answer."
+    group: how-sure
+    venue: ACL 2026
+    short_title: BaseCal
+    takeaway: "BaseCal needs no labels and leaves the chat model unchanged. Calibration error falls 43% on average against the best unsupervised baseline."
+    title: "BaseCal: Unsupervised Confidence Calibration via Base Model Signals"
+    authors: Hexiang Tan, Wanli Yang, Junwei Zhang, Xin Chen, Rui Tang, Du Su, Jingang Wang, Yuanzhuo Wang, Fei Sun & Xueqi Cheng
+    links: [[Paper, "https://aclanthology.org/2026.acl-long.234/"], [Code, "https://github.com/ICT-STAR/BaseCal"]]
+  - id: fact
+    problem: "A long answer gets one confidence score, yet it holds many facts. One score hides the facts the model is unsure of."
+    insight: "Judge confidence fact by fact. Within one answer it varies widely, and the low outliers are often the errors."
+    group: how-sure
+    venue: SIGIR 2025
+    short_title: Fact-Level Calibration
+    takeaway: "Score each fact for confidence, correctness and relevance, then let the surer facts in the same answer correct the unsure ones. This helps when the model is already fairly well calibrated, and can hurt when it is not."
+    title: Fact-Level Calibration and Correction for Long-Form Generations
+    authors: Yige Yuan, Bingbing Xu, Hexiang Tan, Fei Sun, Teng Xiao, Wei Li, Huawei Shen & Xueqi Cheng
+    links: [[Paper, "https://doi.org/10.1145/3726302.3730195"], [Code, "https://github.com/yuanyige/fact-calibration"]]
+  - id: r1
+    layout: stack
+    problem: "Retrieval can mislead. Given a wrong page, a model drops an answer it knew and follows the page."
+    insight: "In training, sample answers with and without the page. Reward the model for keeping its own answer when that one is right."
+    group: should-answer
+    venue: ICLR 2026
+    short_title: Knowledgeable-R1
+    takeaway: "On misleading pages, Qwen2.5-7B goes from 8% right with plain retrieval to 37%, above its 26% with no page at all, while staying close to standard RL when the page is right."
+    title: Resisting Contextual Interference in RAG via Parametric-Knowledge Reinforcement
+    authors: Chenyu Lin, Yilin Wen, Du Su, Hexiang Tan, Fei Sun, Muhan Chen, Chenfu Bao & Zhonghou Lv
+    links: [[Paper, "https://arxiv.org/abs/2506.05154"], [Code, "https://github.com/lcy80366872/knowledgeable-R1"]]
+  - id: taps
+    problem: "Training a model to abstain fixes how often it answers at training time. To change the trade-off, you retrain."
+    insight: "Abstention training wins mainly by answering better, not by abstaining better. So train for accuracy alone, and let a confidence estimator decide when to answer."
+    group: should-answer
+    venue: ICLR 2027
+    short_title: TAPS
+    takeaway: "TAPS (Train for Accuracy, then Post-hoc Select) has 1.5–9.4 points lower mean error than three abstention-training methods at the same answer rate, across 3 models and 3 datasets. The answer rate becomes a dial."
+    title: Strong yet Controllable LLM Abstention without Learning to Abstain
+    authors: Junwei Zhang, Yifei Wang, Wanli Yang, Hexiang Tan, Rui Tang, Xin Chen, Jingang Wang, Du Su & Fei Sun
+    links: [[Paper, "https://arxiv.org/abs/2610.16318"], [Project, "https://zhangjunwei0233.github.io/projects/taps/"]]

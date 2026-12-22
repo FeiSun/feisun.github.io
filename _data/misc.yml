@@ -52,7 +52,17 @@ citation_vis:
 #     date: "2027.01"
 #     tag: "Interactive"
 #     summary: "One-line description of what it does."
-extra_items: []
+extra_items:
+  - title: "Ten Papers Worth Reading Slowly"
+    url: "/reading/"
+    date: "2026 · 12"
+    tag: "Reading"
+    summary: "A starter shelf of works by others—from 1954 linguistics to mechanistic interpretability—that shape the questions we ask."
+  - title: "Working With Me"
+    url: "/join/"
+    date: "2026 · 12"
+    tag: "Mentoring"
+    summary: "Notes for prospective students and interns on how we pick questions, revise drafts, and work together."
 
 annotated_drafts:
   title: "Annotated Drafts"

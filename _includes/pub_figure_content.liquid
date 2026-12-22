@@ -1,0 +1,49 @@
+{% case include.kind %}
+  {% when 'mirage' %}
+    <h3 class="pf-title">Who wrote <i>“If I Were a Boy”?</i></h3>
+    <div class="pf-protocol">
+      <div class="pf-lane">
+        <div class="pf-label">Synthetic test <span>3 of 5 tokens correct</span></div>
+        <div class="pf-answer"><span class="pf-proof"><span class="pf-original">Beyoncé</span><ins aria-label="The test supplies BC">BC</ins></span> <span class="pf-next">Jean …</span></div>
+      </div>
+      <div class="pf-lane">
+        <div class="pf-label">WILD test <span>Answer rejected</span></div>
+        <div class="pf-answer">Beyoncé <span class="pf-next">is the writer</span></div>
+      </div>
+    </div>
+    <figcaption class="pf-caption">Both runs start with “Beyoncé”. The synthetic test supplies the correct prefix at each step. WILD lets the model keep writing.</figcaption>
+    <div class="pf-foot">
+      <a href="{{ '/assets/img/model-editing/mirage-fig3.svg' | relative_url }}">Original figure</a>
+      <button type="button" class="pf-replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7a5 5 0 1 1 .7 3.8M3 3v4h4"/></svg>Replay</button>
+    </div>
+  {% when 'butterfly' %}
+    <h3 class="pf-title">“Please tell me a story.”</h3>
+    <div class="pf-compare">
+      <div class="pf-page pf-before"><span class="pf-label">GPT-J · original</span><p>Lily explored, met a unicorn, overcame challenges…</p></div>
+      <div class="pf-page pf-after"><span class="pf-label">GPT-J · after one edit</span><p>isist\n[url\n[ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ which is not…</p></div>
+      <span class="pf-seam" aria-hidden="true"><svg viewBox="0 0 24 16"><path d="m9 4-4 4 4 4m6-8 4 4-4 4"/></svg></span>
+      <input type="range" class="pf-wipe" min="0" max="100" value="0" aria-label="Reveal GPT-J’s output after one edit" aria-valuetext="Original output">
+    </div>
+    <figcaption class="pf-caption">Drag across the story. A single edit about the acquisition of Twitter changed GPT-J’s reply to the same prompt.</figcaption>
+    <div class="pf-foot"><a href="{{ '/assets/img/model-editing/butterfly-fig1.svg' | relative_url }}">Original figure</a></div>
+  {% when 'bert' %}
+    <h3 class="pf-title">What fills the gap?</h3>
+    <div class="pf-cloze">
+      <div class="pf-sequence">
+        <div class="pf-item">
+          <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 13h12l4-6h15l4 6h11a3 3 0 0 1 3 3v21H7V16a3 3 0 0 1 1-3Z"/><circle cx="33" cy="25" r="9"/><path d="M47 18h5"/></svg>
+          Camera
+        </div>
+        <button type="button" class="pf-mask" aria-label="Reveal the masked item" aria-pressed="false">
+          <span class="pf-concealed">[ MASK ]</span>
+          <span class="pf-revealed" hidden><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 8v11m-9-9h18m-9 9-16 21m16-21 16 21m-16-21v21m-8-10h16"/><rect x="27" y="4" width="10" height="5" rx="1"/></svg>Tripod</span>
+        </button>
+        <div class="pf-item">
+          <svg viewBox="0 0 64 44" aria-hidden="true"><ellipse cx="23" cy="10" rx="12" ry="4"/><path d="M11 10v24c0 5 24 5 24 0V10m0 9h17v17H35m5-14h3m4 0h3m-10 11h3m4 0h3"/></svg>
+          Film
+        </div>
+      </div>
+      <svg class="pf-context" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M49 1v8q0 6 6 6h82m-6-4 6 4-6 4m120-18v8q0 6-6 6h-82m6-4-6 4 6 4"/></svg>
+    </div>
+    <figcaption class="pf-caption">Reveal the masked purchase. During training, BERT4Rec uses items on both sides to predict what is missing in a sequence.</figcaption>
+{% endcase %}

@@ -1,0 +1,12 @@
+- paper: yang-etal-2025-mirage
+  kind: mirage
+  title: The Mirage of Model Editing
+  label: Fig. 3
+- paper: yang-etal-2024-butterfly
+  kind: butterfly
+  title: The Butterfly Effect
+  label: Fig. 1
+- paper: fei-2019-BERT4REC
+  kind: bert
+  title: BERT4Rec
+  label: Method sketch

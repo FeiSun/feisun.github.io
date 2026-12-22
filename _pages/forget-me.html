@@ -1,0 +1,64 @@
+---
+layout: default
+title: Forget me. · Privacy and unlearning
+permalink: /projects/forget-me/
+description: 'Five studies on control over personal data: what to share, what models reveal, and how to withdraw a learned contribution.'
+---
+<link rel="stylesheet" href="{{ '/assets/css/forget-me.css' | relative_url | bust_file_cache }}">
+<article class="forget-me" id="forget-me">
+  <div class="fm-path"><a href="{{ '/projects/' | relative_url }}">← Projects</a></div>
+  <header class="fm-opening">
+    <div>
+      <h1>Forget <em>me.</em></h1>
+      <p class="fm-deck">A choice to share. A way to take it back.</p>
+    </div>
+    <div class="fm-intro">
+      <p>Control over personal data should last beyond training. These five studies connect sharing choices to what a model reveals about its users, how individual interactions can be traced, and how their influence can be withdrawn.</p>
+      <p class="fm-byline">Fei Sun &amp; collaborators · 2022–2026</p>
+      <nav class="fm-contents" aria-label="Research papers">
+        {% for study in site.data.forget_me %}<a href="#{{ study.id }}">{{ study.nav }}</a>{% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  {% for study in site.data.forget_me %}
+    <section class="fm-study" id="{{ study.id }}" aria-labelledby="fm-title-{{ study.id }}">
+      <header class="fm-study-heading">
+        <h2 id="fm-title-{{ study.id }}"><a href="{{ study.doi }}">{{ study.title | escape }}</a></h2>
+        {% assign author_names = study.authors | replace: ' & ', ', ' | split: ', ' %}
+        <p class="fm-authors">
+          {%- for name in author_names -%}
+            {%- assign author_lead = nil -%}
+            {%- for lead in study.leads -%}{%- if lead.name == name -%}{%- assign author_lead = lead -%}{%- endif -%}{%- endfor -%}
+            <span class="fm-author"{% if author_lead.role %} title="{{ author_lead.role | escape }}"{% endif %}>{%- if author_lead.profile -%}<a href="{{ author_lead.profile | escape }}">{%- endif -%}
+              {%- if author_lead -%}
+                <span class="fm-avatar" aria-hidden="true" data-person="{{ author_lead.person }}">
+                  <span>{{ author_lead.initials }}</span>
+                  {%- if author_lead.photo -%}
+                    {%- if author_lead.photo contains '://' -%}{%- assign photo_url = author_lead.photo -%}{%- else -%}{%- assign photo_url = author_lead.photo | relative_url | bust_file_cache -%}{%- endif -%}
+                    <img src="{{ photo_url | escape }}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+              {%- if name == 'Fei Sun' -%}<strong class="fm-author-name">{{ name | escape }}</strong>{%- else -%}<span class="fm-author-name">{{ name | escape }}</span>{%- endif -%}
+            {%- if author_lead.profile -%}</a>{%- endif -%}</span>{% unless forloop.last %}{% if forloop.rindex == 2 %} &amp; {% else %}, {% endif %}{% endunless %}
+          {%- endfor -%}
+        </p>
+        <div class="fm-paper-meta"><span>{{ study.venue }}</span><div class="fm-paper-links"><a href="{{ study.paper }}">Paper</a>{% if study.code %}<a href="{{ study.code }}">Code</a>{% endif %}</div></div>
+      </header>
+      <div class="fm-study-body">
+        <dl class="fm-argument">
+          <div><dt>Problem</dt><dd>{{ study.problem | escape }}</dd></div>
+          <div class="fm-key-insight"><dt>Insight</dt><dd>{{ study.insight | escape }}</dd></div>
+          <div class="fm-takeaway"><dt>Takeaway</dt><dd>{{ study.takeaway | escape }}</dd></div>
+        </dl>
+        <figure class="fm-insight-figure fm-figure-{{ study.id }}{% if study.id == 'receraser' %} is-after{% endif %}"{% if study.id == 'receraser' %} data-erasure{% endif %}>
+          {% assign figure_path = 'forget-me/' | append: study.id | append: '.liquid' %}
+          {% include {{ figure_path }} %}
+        </figure>
+      </div>
+    </section>
+  {% endfor %}
+  <footer class="fm-ending"><p>Control what is shared.<br><em>Preserve the right to withdraw it.</em></p><div><p>Disclosure defines a revisable choice. Membership inference exposes its privacy consequences. Unlearning makes withdrawal practical—and asks what should remain. The papers follow these questions rather than publication dates.</p><a href="{{ '/projects/' | relative_url }}">← All projects</a></div></footer>
+</article>
+<script defer src="{{ '/assets/js/forget-me.js' | relative_url | bust_file_cache }}"></script>

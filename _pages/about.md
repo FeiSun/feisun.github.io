@@ -45,7 +45,7 @@ I'm broadly interested in all aspects of machine learning, with a particular foc
 <!-- 🎯 Maintained an **~80% acceptance rate** for submitted papers. -->
 
 **Join Us!** 👩‍💻👨‍💻  
-I'm always looking for **strong** and **motivated** students to join us! Just drop me an email with your cv. 
+I'm always looking for **strong** and **motivated** students to join us! Read [how we work](/join/) or drop me an email with your CV. 
 
 
 <!--  6 papers ranked among the **top 20** most-cited papers on Google Scholar (5Y). -->

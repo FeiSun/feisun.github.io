@@ -1,0 +1,29 @@
+/* Projects page entry for /projects/knowledge-boundaries/: the same dots as the project's opening figure. */
+.kb-entry {
+  --kb-ink: #15303f; --red: #b1361f; --kb-dot: #24536a; --kb-wrong: #c93f27; --ink: var(--kb-ink);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 4%;
+  margin: 1.4rem 0; padding: clamp(1.3rem, 3vw, 2rem) clamp(1.1rem, 4%, 2.25rem); overflow: hidden;
+  background: #eef2f1; border: 1px solid #dde4e3; border-radius: 12px; color: var(--ink);
+}
+html[data-theme="dark"] .kb-entry { --kb-ink: #e6eeec; --red: #ff8468; --kb-dot: #8fbfd2; --kb-wrong: #ff6a4a; --ink: var(--kb-ink); background: #13222b; border-color: #2b3d48; }
+.kb-entry h2 { margin: 0; color: var(--ink); font: 400 clamp(2.3rem, 5.4vw, 3.4rem)/.92 "Libertinus Serif", Georgia, serif; letter-spacing: -.03em; }
+.kb-entry h2 em { display: block; color: var(--red); }
+.kb-entry p { max-width: 36ch; margin: .9rem 0 1.1rem; color: var(--ink); opacity: .82; font-size: .9rem; line-height: 1.55; }
+.kb-entry-action { color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; }
+.kb-entry-action::after { content: ""; position: absolute; inset: 0; }
+.kb-entry-action span { color: var(--red); display: inline-block; }
+@media (prefers-reduced-motion: no-preference) { .kb-entry-action span { transition: transform .3s cubic-bezier(.2,.8,.2,1); } .kb-entry:hover .kb-entry-action span { transform: translateX(4px); } }
+.kb-entry-action:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.kb-entry a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.kb-entry-meta { white-space: nowrap; margin-left: .85rem; font-size: .75rem; color: var(--ink); opacity: .7; }
+.kb-entry canvas { display: block; width: 100%; max-width: 15rem; aspect-ratio: 1; justify-self: center; }
+@media (max-width: 600px) {
+  .kb-entry { grid-template-columns: minmax(0, 1fr) 6.5rem; grid-template-areas: "title disc" "body body"; gap: .4rem 1rem; padding: 1.1rem 1rem; }
+  .kb-entry-text { display: contents; }
+  .kb-entry h2 { grid-area: title; align-self: center; }
+  .kb-entry canvas { grid-area: disc; }
+  .kb-entry p, .kb-entry-action, .kb-entry-meta { grid-column: 1 / -1; }
+  .kb-entry h2 { font-size: 2rem; }
+  .kb-entry p { font-size: .85rem; }
+  .kb-entry-meta { display: block; margin: .4rem 0 0; }
+}
