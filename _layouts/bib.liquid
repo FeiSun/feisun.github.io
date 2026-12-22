@@ -219,13 +219,6 @@
       </div>
     {% endif %}
 
-    <!-- Hidden bibtex block -->
-    <div class="bibtex hidden">
-      {% highlight bibtex %}
-      {{- entry.bibtex | hideCustomBibtex -}}
-      {% endhighlight %}
-    </div>
-
     {% if entry.video and site.enable_video_embedding %}
       <!-- Hidden video block -->
       <div class="abstract hidden">

@@ -1,0 +1,8 @@
+---
+---
+{%- comment -%} The BibTeX of one paper, for /publications/bibtex.html. assets/js/common.js moves it into the list. {%- endcomment -%}
+<div class="bibtex hidden" data-key="{{ entry.key }}">
+  {% highlight bibtex %}
+  {{- entry.bibtex | hideCustomBibtex -}}
+  {% endhighlight %}
+</div>

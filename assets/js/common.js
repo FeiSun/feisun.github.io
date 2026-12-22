@@ -1,3 +1,21 @@
+// The BibTeX of every paper is in a file of its own, so the list stays light. It is fetched once
+// the page has loaded; an entry moves into its paper the first time it is asked for.
+let bibFile;
+function fetchBib() {
+  bibFile ??= fetch("/publications/bibtex.html").then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
+  bibFile.catch(() => (bibFile = null)); // the next press tries again
+  return bibFile;
+}
+async function bringBib(entry) {
+  const all = new DOMParser().parseFromString(await fetchBib(), "text/html");
+  if (entry.find(".bibtex.hidden").length) return; // pressed twice while it was on its way
+  const block = all.querySelector(`[data-key="${entry.parent().attr("id")}"]`);
+  entry.append(block);
+  addCopyButton(block.querySelector("pre"));
+  block.offsetHeight; // laid out closed first, so that it opens with the same movement
+}
+if (document.querySelector(".links .bibtex")) window.addEventListener("load", fetchBib);
+
 $(document).ready(function () {
   // add toggle functionality to abstract, award and bibtex buttons
   // keep aria-expanded on the Abs/Bib buttons in step with their panels
@@ -16,7 +34,8 @@ $(document).ready(function () {
     $(this).parent().parent().find(".award.hidden").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
   });
-  $(".links .bibtex").click(function () {
+  $(".links .bibtex").click(async function () {
+    if (!$(this).parent().parent().find(".bibtex.hidden").length) await bringBib($(this).parent().parent());
     $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
