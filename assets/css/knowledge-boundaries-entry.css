@@ -6,7 +6,7 @@
   background: #eef2f1; border: 1px solid #dde4e3; border-radius: 12px; color: var(--ink);
 }
 html[data-theme="dark"] .kb-entry { --kb-ink: #e6eeec; --red: #ff8468; --kb-dot: #8fbfd2; --kb-wrong: #ff6a4a; --ink: var(--kb-ink); background: #13222b; border-color: #2b3d48; }
-.kb-entry h2 { margin: 0; color: var(--ink); font: 400 clamp(2.3rem, 5.4vw, 3.4rem)/.92 "Libertinus Serif", Georgia, serif; letter-spacing: -.03em; }
+.kb-entry h2 { margin: 0; color: var(--ink); font: 400 clamp(2.3rem, 5.4vw, 3.4rem)/.92 "Libertinus Serif", "Libertinus Fallback", Georgia, serif; letter-spacing: -.03em; }
 .kb-entry h2 em { display: block; color: var(--red); }
 .kb-entry p { max-width: 36ch; margin: .9rem 0 1.1rem; color: var(--ink); opacity: .82; font-size: .9rem; line-height: 1.55; }
 .kb-entry-action { color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; }

@@ -1,5 +1,5 @@
 .pub-plate {
-  --pf-serif: "Libertinus Serif", Georgia, serif;
+  --pf-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
   --pf-pencil: #a53b2e;
   --pf-muted: #675e53;
   --pf-hairline: #d3c9b9;

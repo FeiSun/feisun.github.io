@@ -6,8 +6,8 @@
   --fm-trace: #617b6b;
   --fm-wash: #f1f4f0;
   --fm-accent-wash: #f8efeb;
-  --fm-sans: "Poppins", sans-serif;
-  --fm-serif: "Libertinus Serif", Georgia, serif;
+  --fm-sans: "Poppins", "Poppins Fallback", sans-serif;
+  --fm-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
   color: var(--fm-ink);
 }
 html[data-theme="dark"] :is(.forget-me, .fm-project-entry) {

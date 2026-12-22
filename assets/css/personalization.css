@@ -2,7 +2,7 @@
   --press-ink: #202b28;
   --press-cream: #f8f0d8;
   --press-red: #ab3929;
-  --press-serif: "Libertinus Serif", Georgia, serif;
+  --press-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
   --press-sans: "Helvetica Neue", Arial, sans-serif;
   color: var(--press-ink);
   font-family: var(--press-sans);

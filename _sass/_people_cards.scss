@@ -8,7 +8,7 @@
   --pc-soft: var(--global-text-color-light);
   --pc-line: var(--global-divider-color);
   --pc-accent: var(--global-theme-color);
-  --pc-serif: "Libertinus Serif", Georgia, serif;
+  --pc-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
 
   ul {
     list-style: none;

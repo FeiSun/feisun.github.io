@@ -2,7 +2,7 @@
   --plate-ink: #9c3d30;
   --plate-paper: #f7f4ec;
   --plate-rule: #c9c1b3;
-  --plate-serif: "Libertinus Serif", Georgia, serif;
+  --plate-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
 }
 
 html[data-theme="dark"] .pub-atlas {

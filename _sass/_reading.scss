@@ -9,7 +9,7 @@
   --rd-quiet: var(--global-text-color-light);
   --rd-line: var(--global-divider-color);
   --rd-note-bg: #faf8f3;
-  --rd-serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --rd-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   margin-bottom: 3rem;
 
   :where(span) {
@@ -449,7 +449,7 @@ html[data-theme="dark"] .rd-note {
 .rd-echo {
   display: inline-block;
   margin-top: 0.34rem;
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Poppins Fallback", sans-serif;
   font-size: 0.76rem;
   color: var(--rd-quiet);
   text-decoration: none;

@@ -1,6 +1,6 @@
 .kb {
-  --kb-serif: "Libertinus Serif", Georgia, serif;
-  --kb-sans: var(--global-font, "Poppins", sans-serif);
+  --kb-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
+  --kb-sans: var(--global-font, "Poppins", "Poppins Fallback", sans-serif);
   --kb-muted: color-mix(in srgb, var(--global-text-color) 68%, var(--global-bg-color));
   --kb-rule: var(--global-divider-color);
   --kb-surface: color-mix(in srgb, var(--global-bg-color) 95%, #5f7a86);

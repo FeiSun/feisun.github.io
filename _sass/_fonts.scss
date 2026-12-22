@@ -1,0 +1,82 @@
+/*******************************************************************************
+ * Web fonts
+ * Poppins and Cairo Play come from Google's font files, without Google's
+ * stylesheet: that one had to arrive before anything was painted.
+ * Libertinus Serif is in _home_preprint.scss, LuXun in _base.scss.
+ ******************************************************************************/
+
+$latin:
+  U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+  U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+$latin-ext:
+  U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+  U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+  U+A720-A7FF;
+
+@each $style, $weight, $file, $file-ext in (
+  (normal, 300, "pxiByp8kv8JHgFVrLDz8Z1xlFd2JQEk", "pxiByp8kv8JHgFVrLDz8Z1JlFd2JQEl8qw"),
+  (normal, 400, "pxiEyp8kv8JHgFVrJJfecnFHGPc", "pxiEyp8kv8JHgFVrJJnecnFHGPezSQ"),
+  (normal, 500, "pxiByp8kv8JHgFVrLGT9Z1xlFd2JQEk", "pxiByp8kv8JHgFVrLGT9Z1JlFd2JQEl8qw"),
+  (normal, 600, "pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk", "pxiByp8kv8JHgFVrLEj6Z1JlFd2JQEl8qw"),
+  (normal, 700, "pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk", "pxiByp8kv8JHgFVrLCz7Z1JlFd2JQEl8qw"),
+  (italic, 400, "pxiGyp8kv8JHgFVrJJLucHtAOvWDSA", "pxiGyp8kv8JHgFVrJJLufntAOvWDSHFF"),
+  (italic, 500, "pxiDyp8kv8JHgFVrJJLmg1hVF9eOYktMqg", "pxiDyp8kv8JHgFVrJJLmg1hVGdeOYktMqlap"),
+  (italic, 600, "pxiDyp8kv8JHgFVrJJLmr19VF9eOYktMqg", "pxiDyp8kv8JHgFVrJJLmr19VGdeOYktMqlap"),
+  (italic, 700, "pxiDyp8kv8JHgFVrJJLmy15VF9eOYktMqg", "pxiDyp8kv8JHgFVrJJLmy15VGdeOYktMqlap"),
+) {
+  @each $name, $range in ($file-ext: $latin-ext, $file: $latin) {
+    @font-face {
+      font-family: "Poppins";
+      font-style: $style;
+      font-weight: $weight;
+      font-display: swap;
+      src: url("https://fonts.gstatic.com/s/poppins/v24/#{$name}.woff2") format("woff2");
+      unicode-range: $range;
+    }
+  }
+}
+
+@font-face {
+  font-family: "Cairo Play";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/cairoplay/v13/wXK7E3QSpo4vpRz_mz6FP-8iaauCLt_Hjopv3kKizHomuT06.woff2") format("woff2");
+  unicode-range: $latin;
+}
+
+// Until those files arrive the page is set in fonts the reader already has. These faces give
+// them the width and the line of the real ones, so the text does not move when it changes.
+// size-adjust: width of this site's own text in Poppins / in Arial, and in Libertinus / in Times.
+// Letters only: an arrow or a sign the web font lacks is still drawn by the same font as before.
+$letters: U+0020-00FF, U+2013-2014, U+2018-201D, U+2026;
+
+@each $weight, $adjust, $bold in ((300 400, 1.0965, ""), (500, 1.1129, ""), (600 700, 1.06, " Bold")) {
+  @font-face {
+    font-family: "Poppins Fallback";
+    font-weight: $weight;
+    src: local("Arial#{$bold}"), local("Roboto#{$bold}");
+    size-adjust: percentage($adjust);
+    ascent-override: percentage(1.05 / $adjust);
+    descent-override: percentage(0.35 / $adjust);
+    line-gap-override: percentage(0.1 / $adjust);
+    unicode-range: $letters;
+  }
+}
+
+@each $style, $weight, $adjust, $local in (
+  (normal, 400, 0.9955, "Times New Roman"),
+  (italic, 400, 0.9634, "Times New Roman Italic"),
+  (normal, 600, 0.9771, "Times New Roman Bold")
+) {
+  @font-face {
+    font-family: "Libertinus Fallback";
+    font-style: $style;
+    font-weight: $weight;
+    src: local($local);
+    size-adjust: percentage($adjust);
+    ascent-override: percentage(0.894 / $adjust);
+    descent-override: percentage(0.246 / $adjust);
+    line-gap-override: 0%;
+    unicode-range: $letters;
+  }
+}

@@ -1,6 +1,6 @@
 /* The project keeps the site column, navigation, typography and theme controls. */
 .me-project {
-  --me-serif: "Libertinus Serif", "Iowan Old Style", Georgia, serif;
+  --me-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", Georgia, serif;
   --me-ink: var(--global-text-color);
   --me-secondary: color-mix(in srgb, var(--global-text-color) 69%, var(--global-bg-color));
   --me-line: var(--global-divider-color);
@@ -14,7 +14,7 @@
   --entry-peach: #ffaf86;
   --entry-ink: #243b49;
   --entry-pencil: #9c402a;
-  --entry-serif: Baskerville, "Libertinus Serif", Georgia, serif;
+  --entry-serif: Baskerville, "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
   margin: 0 0 1.6rem;
   padding: clamp(1.3rem, 3vw, 2rem) clamp(1.25rem, 3.5vw, 2.35rem);
   background: var(--entry-navy);
@@ -41,7 +41,7 @@
   letter-spacing: -.035em;
   color: var(--entry-cream);
 }
-.me-entry-question span { display: block; margin: 0 0 .12em; color: inherit; font: 400 .77em/1.1 "Avenir Next", "Poppins", sans-serif; }
+.me-entry-question span { display: block; margin: 0 0 .12em; color: inherit; font: 400 .77em/1.1 "Avenir Next", "Poppins", "Poppins Fallback", sans-serif; }
 .me-entry-question em { color: inherit; }
 .me-entry-body { grid-area: body; }
 .me-entry-body .me-entry-summary { max-width: 43ch; margin: .85rem 0 1rem; color: #d9e2e9; font-size: .9rem; line-height: 1.55; }

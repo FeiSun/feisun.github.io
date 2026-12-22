@@ -1660,7 +1660,7 @@ ninja-keys::part(ninja-input-wrapper) {
 body {
   font-size: 1rem;
   font-weight: 400;
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Poppins Fallback", sans-serif;
   line-height: 170%;
 }
 
@@ -1736,7 +1736,7 @@ body {
 p {
   font-size: 1rem;
   font-weight: 400;
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Poppins Fallback", sans-serif;
   line-height: 170%;
   margin-top: 0;
   margin-bottom: 1rem;
@@ -1744,13 +1744,13 @@ p {
 p.subtitle {
   font-size: 1.125em;
   font-weight: 400;
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Poppins Fallback", sans-serif;
   line-height: 170%;
 }
 p.small {
   font-size: 0.875em;
   font-weight: 400;
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Poppins Fallback", sans-serif;
   line-height: 170%;
 }
 a {
@@ -1876,7 +1876,7 @@ strong {
   overflow: hidden; /* 如果内容超出，隐藏溢出部分 */
   text-overflow: ellipsis; /* 如果内容超出，显示省略号（...） */
   font-size: 12px; /* 设置较小的字体 */
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Poppins Fallback", sans-serif;
   // background-color: var(--global-bg-color); // #333; /* 提示框背景色 */
   color: var(--global-text-color); // #fff; /* 提示框文字颜色 */
   text-align: center; /* 文本居中 */

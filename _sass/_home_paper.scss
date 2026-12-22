@@ -11,8 +11,8 @@
   --pa-meta: #6f737d;
   --pa-faint: #8b8f98;
   --pa-link: var(--global-theme-color);
-  --pa-serif: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --pa-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --pa-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --pa-sans: "Poppins", "Poppins Fallback", "Helvetica Neue", Arial, sans-serif;
 }
 
 .home-pa {
@@ -593,7 +593,7 @@ body:has(.home-pa) #navbar {
   }
 
   .navbar-nav .nav-item .nav-link {
-    font-family: "Libertinus Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-family: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     font-size: 1.02rem;
     font-weight: 400;
   }
