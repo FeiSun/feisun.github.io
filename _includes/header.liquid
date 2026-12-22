@@ -139,9 +139,9 @@
             <!-- Toogle theme mode -->
             <li class="toggle-container">
               <button id="light-toggle" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+                <i id="light-toggle-system">{% include icon.liquid name='system' %}</i>
+                <i id="light-toggle-dark">{% include icon.liquid name='dark' %}</i>
+                <i id="light-toggle-light">{% include icon.liquid name='light' %}</i>
               </button>
             </li>
           {% endif %}

@@ -41,15 +41,13 @@
                   {% if p.homepage or p.scholar or p.github %}
                     <p class="pc-ic">
                       {% if p.homepage -%}
-                        <a href="{{ p.homepage | escape }}" aria-label="Website" title="Website"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+                        <a href="{{ p.homepage | escape }}" aria-label="Website" title="Website">{% include icon.liquid name='house' %}</a>
                       {%- endif %}
                       {% if p.scholar -%}
-                        <a href="{{ p.scholar | escape }}" aria-label="Google Scholar" title="Google Scholar"
-                          ><i class="ai ai-google-scholar" aria-hidden="true"></i
-                        ></a>
+                        <a href="{{ p.scholar | escape }}" aria-label="Google Scholar" title="Google Scholar">{% include icon.liquid name='scholar' %}</a>
                       {%- endif %}
                       {% if p.github -%}
-                        <a href="{{ p.github | escape }}" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        <a href="{{ p.github | escape }}" aria-label="GitHub" title="GitHub">{% include icon.liquid name='github' %}</a>
                       {%- endif %}
                     </p>
                   {% endif %}
