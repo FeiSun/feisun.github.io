@@ -50,7 +50,7 @@ $latin-ext:
 // Letters only: an arrow or a sign the web font lacks is still drawn by the same font as before.
 $letters: U+0020-00FF, U+2013-2014, U+2018-201D, U+2026;
 
-@each $weight, $adjust, $bold in ((300 400, 1.0965, ""), (500, 1.1129, ""), (600 700, 1.06, " Bold")) {
+@each $weight, $adjust, $bold in ((300 400, 1.11, ""), (500, 1.1129, ""), (600 700, 1.06, " Bold")) {
   @font-face {
     font-family: "Poppins Fallback";
     font-weight: $weight;

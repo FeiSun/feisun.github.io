@@ -177,4 +177,10 @@
       balance();
     });
   })();
+
+  // Fetch what the other pages are set in, once this one is done: the first click then
+  // lands on finished type, instead of changing it halfway through the transition.
+  addEventListener("load", () => {
+    ["500", "600", "700", "italic 400"].forEach((face) => document.fonts.load(face + " 1em Poppins"));
+  });
 </script>

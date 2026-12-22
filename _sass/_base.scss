@@ -1125,6 +1125,12 @@ footer.sticky-bottom {
   --pub-muted: #3d3d3d;
   color: var(--pub-muted);
   font-size: 0.98rem;
+
+  // At full size the line is 1px too long for a 375px phone: its last word dropped to a
+  // second line when Poppins arrived, and took the shelf down with it.
+  @media (max-width: 380px) {
+    font-size: 0.96rem;
+  }
 }
 
 .publications {
