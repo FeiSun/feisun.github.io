@@ -40,7 +40,7 @@ module Jekyll
 
     private
 
-    # 360px copies live in people/cards/<slug>.jpg; without one, the original photo, then the default avatar
+    # 400px copies live in people/cards/<slug>.jpg; without one, the original photo, then the default avatar
     def image(slug, photo = nil)
       ["cards/#{slug}.jpg", photo].compact.find { |f| File.exist?(File.join(@source, 'assets/img/people', f)) } || 'cards/default.svg'
     end

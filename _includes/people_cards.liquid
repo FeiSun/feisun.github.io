@@ -18,7 +18,7 @@
               {% for p in group.people %}
                 <li>
                   <button type="button" class="pc-t" data-id="{{ p.slug }}" data-co="{{ p.co }}" aria-expanded="false" aria-controls="pc-card">
-                    <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="360" height="360">
+                    <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="400" height="400">
                     <span class="pc-n">{{ p.name | escape }}</span>
                     {% if p.note %}<span class="pc-m">{{ p.note | escape }}</span>{% endif %}
                   </button>
@@ -37,7 +37,7 @@
             <div data-for="{{ p.slug }}">
               <div class="pc-in">
                 <div class="pc-pic">
-                  <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="360" height="360">
+                  <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="400" height="400">
                   {% if p.homepage or p.scholar or p.github %}
                     <p class="pc-ic">
                       {% if p.homepage -%}

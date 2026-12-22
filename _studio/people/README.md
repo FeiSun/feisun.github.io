@@ -6,7 +6,7 @@ Page: `/people/`. Styles `cards` (live) and `classic`, set by `people_style` in 
 
 - **A student**: a file in `_people/` with `name`, `photo`, `info`, `category` (`phd`, `master`, `undergraduate`) and links.
 - **An alumnus**: an entry in `_data/alumni.yml`; `name`, `url`, `note` serve both styles, `card` holds what only the cards use.
-- **A photo**: the original in `assets/img/people/`, and a 360 px square copy as `assets/img/people/cards/<slug>.jpg`. Without the copy the original is used, without both a default.
+- **A photo**: the original in `assets/img/people/`, and a 400 px square copy as `assets/img/people/cards/<slug>.jpg`. Without the copy the original is used, without both a default.
 
   ```bash
   python3 _studio/people/photo.py assets/img/people/someone.jpg "Full Name"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the 360 px square copy of a photo for the People cards.
+"""Make the 400 px square copy of a photo for the People cards.
 
     python3 _studio/people/photo.py assets/img/people/someone.jpg "Full Name" [--top]
 
@@ -20,5 +20,5 @@ out = Path(__file__).resolve().parents[2] / f"assets/img/people/cards/{slug}.jpg
 if out.exists():
     raise SystemExit(f"{out} is already there")
 pic = ImageOps.exif_transpose(Image.open(args[0])).convert("RGB")
-ImageOps.fit(pic, (360, 360), Image.LANCZOS, centering=(.5, 0 if "--top" in sys.argv else .5)).save(out, quality=88)
+ImageOps.fit(pic, (400, 400), Image.LANCZOS, centering=(.5, 0 if "--top" in sys.argv else .5)).save(out, quality=88, optimize=True, progressive=True)
 print(out)
