@@ -1,6 +1,6 @@
 .me-feature {
   --mf-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", Georgia, serif;
-  --mf-sans: "Poppins", "Poppins Fallback", system-ui, sans-serif;
+  --mf-sans: var(--poppins), system-ui, sans-serif;
   --mf-muted: color-mix(in srgb, var(--global-text-color) 70%, var(--global-bg-color));
   --mf-rule: var(--global-divider-color);
   --mf-surface: color-mix(in srgb, var(--global-bg-color) 96%, #607481);

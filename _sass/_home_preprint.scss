@@ -32,7 +32,7 @@ $libertinus-rest:
   --pp-rule: var(--global-divider-color);
   --pp-link: var(--global-theme-color);
   --pp-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --pp-sans: "Poppins", "Poppins Fallback", "Helvetica Neue", Arial, sans-serif;
+  --pp-sans: var(--poppins), "Helvetica Neue", Arial, sans-serif;
 
   color: var(--pp-ink);
   font-family: var(--pp-serif);

@@ -80,3 +80,14 @@ $letters: U+0020-00FF, U+2013-2014, U+2018-201D, U+2026;
     unicode-range: $letters;
   }
 }
+
+// Poppins is six files. Taken as they come, each one would wrap a few lines anew; so the page
+// stays in the stand-in until all of them are here and changes once. The class is set and
+// lifted in head.liquid; without scripts the files simply come in one by one.
+:root {
+  --poppins: "Poppins", "Poppins Fallback";
+
+  &.fonts-loading {
+    --poppins: "Poppins Fallback";
+  }
+}

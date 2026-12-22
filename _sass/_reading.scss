@@ -449,7 +449,7 @@ html[data-theme="dark"] .rd-note {
 .rd-echo {
   display: inline-block;
   margin-top: 0.34rem;
-  font-family: "Poppins", "Poppins Fallback", sans-serif;
+  font-family: var(--poppins), sans-serif;
   font-size: 0.76rem;
   color: var(--rd-quiet);
   text-decoration: none;

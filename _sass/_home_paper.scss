@@ -12,7 +12,7 @@
   --pa-faint: #8b8f98;
   --pa-link: var(--global-theme-color);
   --pa-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --pa-sans: "Poppins", "Poppins Fallback", "Helvetica Neue", Arial, sans-serif;
+  --pa-sans: var(--poppins), "Helvetica Neue", Arial, sans-serif;
 }
 
 .home-pa {

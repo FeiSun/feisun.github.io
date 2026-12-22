@@ -69,6 +69,17 @@
   {% include page_morph.liquid %}
 {% endif %}
 
+{% unless page.home_style == 'paper' %}
+  <!-- Poppins: one change of type when all its files are here (_sass/_fonts.scss) -->
+  <script>
+    {
+      const faces = ["300", "400", "500", "600", "700", "italic 400"].map((face) => document.fonts.load(face + " 1em Poppins"));
+      document.documentElement.classList.add("fonts-loading");
+      Promise.allSettled(faces).then(() => document.documentElement.classList.remove("fonts-loading"));
+    }
+  </script>
+{% endunless %}
+
 <!-- Dark Mode -->
 <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
 {% if site.enable_darkmode %}
