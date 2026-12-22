@@ -12,7 +12,7 @@
   function place(){
     if(!cur) return; var r=root.getBoundingClientRect(), u=cur.closest('.pc-row').getBoundingClientRect(), l=cur.parentNode.getBoundingClientRect(), p=cur.querySelector('img').getBoundingClientRect();
     var nb=document.querySelector('#navbar'), nh=nb?nb.offsetHeight:0;
-    var W=Math.min(576,u.width), c=p.left+p.width/2, L=Math.max(u.left,Math.min(c-W/2,u.right-W)); hp.style.left=(L-r.left)+'px'; hp.style.width=W+'px';
+    var W=Math.min(600,u.width), c=p.left+p.width/2, L=Math.max(u.left,Math.min(c-W/2,u.right-W)); hp.style.left=(L-r.left)+'px'; hp.style.width=W+'px';
     var h=hp.offsetHeight;
     {
       var key=rowKey(cur), up;
