@@ -39,7 +39,7 @@
   ::view-transition-group(morph-cover) { background: #111e36; border-radius: 12px; }
   ::view-transition-image-pair(morph-cover) { overflow: clip; }
   ::view-transition-old(morph-cover) { animation-duration: .12s; }
-  ::view-transition-new(morph-cover) { animation-duration: .22s; animation-delay: .1s; }
+  ::view-transition-new(morph-cover) { animation-duration: .22s; animation-delay: .2s; }
   ::view-transition-old(morph-cover-title), ::view-transition-old(morph-cover-slip) { display: none; }
   ::view-transition-new(morph-cover-title), ::view-transition-new(morph-cover-slip) { animation: none; }
 }

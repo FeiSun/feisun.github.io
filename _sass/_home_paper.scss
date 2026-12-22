@@ -545,6 +545,7 @@ ol.pa-refs {
 
   // black on white, also from the dark theme
   html[data-theme]:has(.home-pa) {
+    --global-bg-color: #{$white-color};
     --global-text-color: #{$black-color};
     --global-theme-color: #{$blue-color};
   }
@@ -553,6 +554,10 @@ ol.pa-refs {
     --pa-soft: #5d626c;
     --pa-meta: #6f737d;
     --pa-faint: #8b8f98;
+  }
+
+  .pa-fn {
+    print-color-adjust: exact; // its short rule is a background
   }
 
   .pa-me .pa-photo-print {
@@ -685,11 +690,14 @@ $travel: cubic-bezier(0.3, 0, 0.1, 1);
     animation-timing-function: $travel;
   }
 
+  // One drawing gives way to the other in a single frame, where the movement is fastest: two
+  // typefaces fading through each other would be seen double.
   ::view-transition-old(*.site-piece),
   ::view-transition-new(*.site-piece) {
     height: 100%;
     object-fit: contain;
-    animation-duration: 0.14s;
+    animation-duration: 0.09s;
+    animation-timing-function: step-end;
   }
 
   ::view-transition-old(*.site-late):only-child {

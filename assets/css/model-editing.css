@@ -13,6 +13,7 @@
   padding: clamp(1.3rem, 3vw, 2rem) clamp(1.1rem, 4%, 2.25rem);
   background: #111e36;
   border-radius: 12px;
+  position: relative;
   container-type: inline-size;
 }
 .me-showcase {
@@ -29,7 +30,7 @@
 .me-entry-action::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
 .me-project-entry:hover .me-entry-action { color: #f1e8d7; text-decoration-color: currentColor; }
 .me-project-entry a:focus-visible { outline: 0; }
-.me-project-entry a:focus-visible::after { outline: 2px solid #f2936f; outline-offset: 3px; }
+.me-project-entry a:focus-visible::after { outline: 2px solid #f2936f; outline-offset: -5px; }
 @media (max-width: 600px) {
   .me-project-entry { padding: 1.05rem 1.1rem 1.2rem; }
   .me-showcase { display: flex; flex-direction: column; }
