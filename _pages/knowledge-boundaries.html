@@ -53,7 +53,7 @@ description: Eight studies on when a language model knows the answer, and what t
         <section class="kb-study{% if p.layout %} kb-{{ p.layout }}{% endif %}" id="{{ p.id }}" aria-labelledby="kb-t-{{ p.id }}">
           <header class="kb-study-head">
             <div class="kb-id">
-            <p class="kb-venue"><span class="kb-plate kb-plate-lg kb-plate-{{ p.id }}" aria-hidden="true"><svg viewBox="0 0 192 130"><use href="#kb-art-{{ p.id }}"/></svg></span>{{ p.venue }}<span class="kb-links">{% for l in p.links %}{% case l[0] %}{% when 'Code' %}{% assign ic = 'fa-brands fa-github' %}{% when 'Project' %}{% assign ic = 'fa-solid fa-globe' %}{% else %}{% assign ic = 'fa-regular fa-file-lines' %}{% endcase %}<a href="{{ l[1] }}" aria-label="{{ l[0] }}" title="{{ l[0] }}"><i class="{{ ic }}" aria-hidden="true"></i></a>{% endfor %}</span></p>
+            <p class="kb-venue"><span class="kb-plate kb-plate-lg kb-plate-{{ p.id }}" aria-hidden="true"><svg viewBox="0 0 192 130"><use href="#kb-art-{{ p.id }}"/></svg></span>{{ p.venue }}<span class="kb-links">{% for l in p.links %}{% case l[0] %}{% when 'Code' %}{% assign ic = 'github' %}{% when 'Project' %}{% assign ic = 'globe' %}{% else %}{% assign ic = 'file' %}{% endcase %}<a href="{{ l[1] }}" aria-label="{{ l[0] }}" title="{{ l[0] }}">{% include icon.liquid name=ic %}</a>{% endfor %}</span></p>
             <h3 id="kb-t-{{ p.id }}">{{ p.short_title }}</h3>
             {% assign sub = p.title | split: ': ' %}{% if sub.size > 1 %}<p class="kb-sub">{{ sub | shift | join: ': ' }}</p>{% elsif p.title != p.short_title %}<p class="kb-sub">{{ p.title }}</p>{% endif %}
             {% assign names = p.authors | replace: ' & ', ', ' | split: ', ' %}{% assign kept = 0 %}

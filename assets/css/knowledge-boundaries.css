@@ -109,6 +109,7 @@ html[data-theme="dark"] .kb { --kb-dot: #8fbfd2; --kb-wrong: #ff6a4a; --kb-wrong
 .kb-takeaway { margin-top: .9rem !important; font-size: .9rem; line-height: 1.55; text-wrap: pretty; }
 .kb-links { display: flex; gap: .15rem; margin-left: auto; }
 .kb-links a { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-size: 1.05rem; color: var(--kb-muted); text-decoration: none; transition: color .2s, background-color .2s; }
+.kb-links .svg-icon { width: auto; height: 1em; } /* not a figure */
 .kb-links a:hover, .kb-links a:focus-visible { color: var(--kb-wrong-text); background: var(--kb-surface); text-decoration: none; }
 .kb-end { margin: 2rem 0 2.5rem; text-align: right; font-size: .8rem; }
 
