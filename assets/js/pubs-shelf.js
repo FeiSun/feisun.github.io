@@ -7,43 +7,19 @@
     while (list && list.tagName !== "OL") list = list.nextElementSibling;
     return { heading, list };
   });
-  const line = document.querySelector(".ps-now");
-  const status = line.querySelector(".ps-status");
-  const clear = line.querySelector(".ps-clear");
+  const status = document.querySelector(".ps-status");
   let current = "";
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const has = (item, topic) => item.dataset.topics.split(" ").includes(topic);
   const bookOf = (topic) => books.find((book) => book.dataset.topic === topic);
-  const moved = [line, ...items, ...groups.map((group) => group.heading)];
+  const moved = [...items, ...groups.map((group) => group.heading)];
   const onScreen = (rect) => rect.height && rect.bottom > 0 && rect.top < innerHeight;
   let fades = [];
   let slides = [];
   let timer = 0;
 
-  // The line above the list: topic, count, and a way back. The address carries the topic, so it can be shared.
-  function show(topic) {
-    const book = bookOf(topic);
-    line.classList.toggle("is-on", !!book);
-    clear.hidden = !book;
-    const url = new URL(location.href);
-    if (book) {
-      const [, name, count] = book.getAttribute("aria-label").match(/^(.*), (\d+ papers?)$/);
-      const title = document.createElement("b");
-      title.textContent = name;
-      status.replaceChildren(title, " " + count);
-      ["--mark", "--mark-dark"].forEach((mark) => line.style.setProperty(mark, book.parentElement.style.getPropertyValue(mark) || "transparent"));
-      url.searchParams.set("topic", topic);
-      url.hash = "";
-    } else {
-      status.textContent = "All papers";
-      url.searchParams.delete("topic");
-    }
-    history.replaceState(history.state, "", url);
-  }
-
   function apply() {
-    show(current);
     items.forEach((item) => (item.hidden = !!current && !has(item, current)));
     groups.forEach(({ heading, list }) => {
       heading.hidden = list.hidden = [...list.children].every((item) => item.hidden);
@@ -77,6 +53,16 @@
     current = topic;
     books.forEach((book) => book.setAttribute("aria-pressed", String(book.dataset.topic === topic)));
     shelf.classList.toggle("is-filtered", !!topic);
+    status.textContent = topic ? bookOf(topic).getAttribute("aria-label") : "All papers";
+    // the address carries the topic, so it can be shared
+    const url = new URL(location.href);
+    if (topic) {
+      url.searchParams.set("topic", topic);
+      url.hash = "";
+    } else {
+      url.searchParams.delete("topic");
+    }
+    history.replaceState(history.state, "", url);
     clearTimeout(timer);
     fades.forEach((animation) => animation.cancel());
     fades = [];
@@ -107,19 +93,13 @@
       select(current === book.dataset.topic ? "" : book.dataset.topic);
     }
   });
-  clear.addEventListener("click", () => {
-    const book = bookOf(current);
-    select("");
-    book.focus({ preventScroll: true });
-  });
   // in the capture phase, before the handler that closes the menu on the same key
   document.addEventListener(
     "keydown",
     (event) => {
       if (event.key !== "Escape" || !current) return;
       if (document.querySelector(".dropdown-menu.show, .navbar-collapse.show")) return;
-      if (document.activeElement === clear) clear.click();
-      else select("");
+      select("");
     },
     true
   );
