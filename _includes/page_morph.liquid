@@ -1,10 +1,12 @@
 {% comment %}
-  Item morphs between the paper home and News / Pubs (cross-document view transitions).
+  Item morphs between the paper home and News / Pubs, and between a project card and its page
+  (cross-document view transitions).
   Names are set only for the link being followed, then cleared:
   - home paper title -> its entry on Pubs (/publications/#key), and back;
   - "all news" -> the five home news items land on the first five News rows (date to date,
     text to text), and back;
-  - "all publications" -> the home references sink and gather below the screen.
+  - "all publications" -> the home references sink and gather below the screen;
+  - the Model editing card on Projects -> the head of its page, and back.
   Must run in <head>, before first render, so `pagereveal` is caught. Browsers without
   view transitions, or with reduced motion, navigate as before.
 {% endcomment %}
@@ -35,6 +37,8 @@
       if (u.pathname === '/' || u.pathname === '/home/paper/') return 'home';
       if (/^\/news\/(classic\/|rhythm\/|figure\/)?$/.test(u.pathname)) return 'news';
       if (u.pathname === '/publications/') return 'pubs';
+      if (u.pathname === '/projects/') return 'projects';
+      if (u.pathname === '/projects/model-editing/') return 'model';
       return '';
     }
     function name(el, n, cls) {
@@ -79,6 +83,21 @@
     function pubsEntry(key, check) {
       var el = key && document.getElementById(key);
       if (el && (!check || inView(el))) name(el, 'morph-pub', 'morph-item');
+    }
+    // The slip, the title and the ground they lie on. Both pages must name them or neither, so the
+    // page being left says whether it did.
+    function cover() {
+      var el = document.querySelector('.me-project-entry, .mf-heading');
+      name(el, 'morph-cover', 'morph-cover');
+      name(el.querySelector('.me-title'), 'morph-cover-title', 'morph-cover');
+      name(el.querySelector('.mf-slip'), 'morph-cover-slip', 'morph-cover');
+    }
+    // A name that cannot be seen, scrolled away or under the open phone menu, does not fly: it fades in.
+    function title() {
+      var menu = document.querySelector('.navbar-collapse.show');
+      document.querySelectorAll('.pa-fei, .pa-sun, .pa-zh').forEach(function (el) {
+        if (menu || !inView(el)) name(el, 'none', 'none');
+      });
     }
     function homeSink() {
       // Each visible reference falls toward one point below the bottom centre of the screen.
@@ -127,10 +146,16 @@
         here = kind(location),
         there = kind(to);
       lastLink = '';
+      title();
       if (here === 'home' && there === 'news') homeNews(true);
       else if (here === 'home' && there === 'pubs') to.hash ? homePaper(hashKey(to), true) : homeSink();
       else if (here === 'news' && there === 'home') newsRows(true);
       else if (here === 'pubs' && there === 'home') pubsEntry(hashKey(location), true);
+      else if ((here === 'projects' && there === 'model') || (here === 'model' && there === 'projects')) {
+        if (!inView(document.querySelector('.mf-slip'))) return;
+        cover();
+        sessionStorage.setItem(KEY, 'cover');
+      }
     });
 
     addEventListener('pagereveal', function (e) {
@@ -144,10 +169,15 @@
         here = kind(location),
         there = kind(from),
         st = null;
+      title();
       if (here === 'news' && there === 'home') newsRows(false);
       else if (here === 'pubs' && there === 'home') location.hash ? pubsEntry(hashKey(location), false) : (st = sinkStyle());
       else if (here === 'home' && there === 'news') homeNews(false);
       else if (here === 'home' && there === 'pubs') homePaper(hashKey(from), false);
+      else if (sessionStorage.getItem(KEY) === 'cover') {
+        sessionStorage.removeItem(KEY);
+        cover();
+      }
       function done() {
         clear();
         if (st) st.remove();

@@ -605,62 +605,100 @@ body:has(.home-pa) #navbar {
   }
 }
 
-/* Page-to-page morph (cross-document view transitions; browsers without them just
-   load the page as before). Leaving the home page, the name flies from the title
-   into the navbar brand and the icon row beside it, while the page and the menu
-   cross-fade (serif to the theme's sans); coming back reverses it.
+/* Page-to-page morph (cross-document view transitions; browsers without them just load the
+   page as before). Leaving the home page, the name goes from the title to the navbar; coming
+   back reverses it. The name travels alone, in pieces that look the same at both ends, so it
+   is never seen double. The page changes underneath, the old text gone before the new one can
+   be read, and whatever only one of the two pages has beside the name comes last.
    These rules must be on every page, so they are not scoped to .home-pa. */
+$travel: cubic-bezier(0.3, 0, 0.1, 1);
+
+// "Sun" is set in two different fonts: in a box of one line the letters sit at the same place
+// in it. The margin gives the line back its height (1.05 in the title, 1.36 in the navbar).
+.pa-sun,
+.navbar-brand.title > :nth-child(2) {
+  display: inline-block;
+  margin-block: 0.025em;
+  line-height: 1;
+}
+
+.navbar-brand.title > :nth-child(2) {
+  margin-block: 0.18em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 
-  .pa-name-in,
-  .navbar-brand.title {
-    view-transition-name: site-name;
+  $pieces: (
+    "fei": ".pa-fei, .navbar-brand.title > :nth-child(1)",
+    "sun": ".pa-sun, .navbar-brand.title > :nth-child(2)",
+    "zh": ".pa-zh, .navbar-brand.title > :nth-child(3)",
+    "toggler": ".navbar-toggler",
+  );
+
+  @for $i from 1 through 8 {
+    $pieces: map-merge($pieces, ("menu-#{$i}": "#navbarNav .navbar-nav > .nav-item:nth-child(#{$i})"));
   }
 
-  .pa-icons,
-  .navbar-brand.social {
-    view-transition-name: site-social;
+  @each $name, $where in $pieces {
+    #{$where} {
+      view-transition-name: site-#{$name};
+      view-transition-class: site-piece;
+    }
   }
 
-  #navbarNav .navbar-nav {
-    view-transition-name: site-nav;
+  $late: (
+    "open": ".pa-par:first-child",
+    "close": ".pa-par:last-child",
+    "social": ".navbar-brand.social",
+  );
+
+  @each $name, $where in $late {
+    #{$where} {
+      view-transition-name: site-#{$name};
+      view-transition-class: site-late;
+    }
   }
 
-  ::view-transition-old(root),
+  .navbar {
+    view-transition-name: site-bar;
+  }
+
+  ::view-transition {
+    background: var(--global-bg-color);
+  }
+
+  ::view-transition-old(root) {
+    animation-duration: 0.12s;
+  }
+
   ::view-transition-new(root) {
-    animation-duration: 0.25s;
+    animation-duration: 0.22s;
+    animation-delay: 0.06s;
   }
 
-  ::view-transition-group(site-name),
-  ::view-transition-group(site-social),
-  ::view-transition-group(site-nav) {
-    animation-duration: 0.5s;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  ::view-transition-group(*.site-piece) {
+    z-index: 1; // above the bar they land in
+    animation-duration: 0.44s;
+    animation-timing-function: $travel;
   }
 
-  // The menu is right-aligned and its width differs between the serif home and the
-  // other pages: pin both snapshots to the right edge at their own size and only
-  // cross-fade them, never stretch.
-  ::view-transition-old(site-nav),
-  ::view-transition-new(site-nav) {
-    width: auto;
-    height: 100%;
-    left: auto;
-    right: 0;
-  }
-
-  // Keep each snapshot at its own proportions while the box changes size, so the
-  // text is never stretched: it only scales and moves.
-  ::view-transition-old(site-name),
-  ::view-transition-new(site-name),
-  ::view-transition-old(site-social),
-  ::view-transition-new(site-social) {
-    width: 100%;
+  ::view-transition-old(*.site-piece),
+  ::view-transition-new(*.site-piece) {
     height: 100%;
     object-fit: contain;
+    animation-duration: 0.14s;
+  }
+
+  ::view-transition-old(*.site-late):only-child {
+    animation-duration: 0.08s;
+  }
+
+  ::view-transition-new(*.site-late):only-child {
+    animation-duration: 0.14s;
+    animation-delay: 0.32s;
   }
 
   // News and paper entries (named on the fly by _includes/page_morph.liquid): the box
@@ -668,8 +706,8 @@ body:has(.home-pa) #navbar {
   // the top left, cross-fade. Fonts differ between the pages, so the text is never scaled
   // or cropped.
   ::view-transition-group(*.morph-item) {
-    animation-duration: 0.42s;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-duration: 0.44s;
+    animation-timing-function: $travel;
   }
 
   ::view-transition-old(*.morph-item),

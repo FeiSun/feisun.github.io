@@ -59,10 +59,11 @@
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
-<!-- Item morphs between the paper home, News and Pubs -->
+<!-- Item morphs between the paper home, News and Pubs, and from a project card to its page -->
 {% assign morph_page = false %}
 {% if page.home_style == 'paper' or page.permalink == '/publications/' %}{% assign morph_page = true %}{% endif %}
 {% if page.permalink contains '/news/' %}{% assign morph_page = true %}{% endif %}
+{% if page.permalink == '/projects/' or page.permalink == '/projects/model-editing/' %}{% assign morph_page = true %}{% endif %}
 {% if morph_page %}
   <link rel="expect" href="#page-morph-ready" blocking="render">
   {% include page_morph.liquid %}
