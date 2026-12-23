@@ -1,1 +1,4 @@
-User-agent: * Disallow: Sitemap: https://ofey.me/sitemap.xml
+User-agent: *
+Disallow:
+
+Sitemap: https://ofey.me/sitemap.xml

@@ -1,0 +1,92 @@
+.pub-atlas {
+  --plate-ink: #9c3d30;
+  --plate-paper: #f7f4ec;
+  --plate-rule: #c9c1b3;
+  --plate-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
+}
+
+html[data-theme="dark"] .pub-atlas {
+  --plate-ink: #f0a48f;
+  --plate-paper: #262624;
+  --plate-rule: #57534d;
+}
+
+.pub-figure-ref {
+  color: var(--plate-ink);
+  font: italic 0.91rem/1.2 var(--plate-serif);
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  padding: 0.1rem 0.08rem;
+  margin-inline-start: 0.5rem;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pub-figure-ref:is(:hover, [aria-expanded="true"]) { border-bottom-style: solid; }
+.pub-atlas :is(.pub-figure-ref, .pub-plate button):focus-visible {
+  outline: 2px solid var(--plate-ink);
+  outline-offset: 2px;
+}
+.pub-plate[hidden] { display: none; }
+.pub-plate {
+  max-width: 32rem;
+  margin: 1.25rem 0 0;
+  padding: 0.8rem 1.15rem 1.1rem;
+  background: var(--plate-paper);
+  color: var(--global-text-color);
+  border-top: 2px solid var(--plate-ink);
+}
+.pub-plate-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.85rem;
+  height: 1.85rem;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.pub-plate-close svg { width: 1rem; fill: none; stroke: currentColor; stroke-width: 1.35; }
+.pub-plate-close:hover { background: color-mix(in srgb, var(--plate-ink) 9%, transparent); }
+
+/* A figure shares the paper's column. On a broad screen it fits in the page margin. */
+@media (min-width: 900px) and (max-width: 1639px) {
+  .pub-plate:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-areas:
+      "bar bar"
+      "title diagram"
+      "caption diagram"
+      "links diagram";
+    column-gap: 1.75rem;
+    align-items: start;
+    max-width: none;
+  }
+  .pub-plate > :is(.pf-protocol, .pf-compare, .pf-cloze) { grid-area: diagram; }
+}
+@media (min-width: 1640px) {
+  .pub:has(.pub-plate) { position: relative; }
+  .pub-plate {
+    position: absolute;
+    inset-inline-start: calc(100% + 1rem);
+    top: 1.05rem;
+    width: min(21rem, calc(50vw - 50% - 2rem));
+    margin: 0;
+  }
+}
+@media (pointer: coarse) {
+  .pub-figure-ref { min-height: 1.6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pub-plate[data-playing] { animation: pm-unfold 220ms ease-out; }
+  @keyframes pm-unfold {
+    from { clip-path: inset(0 0 9%); opacity: 0.72; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+}
+@media print {
+  .pub-plate, .pub-figure-ref { display: none !important; }
+}

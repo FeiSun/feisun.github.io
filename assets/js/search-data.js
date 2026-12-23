@@ -11,14 +11,14 @@ ninja.data = [{
     },
   },{id: "nav-pubs",
           title: "Pubs",
-          description: "",
+          description: "Papers by Fei Sun (孙飞) and co-authors on knowledge editing, uncertainty, jailbreaks and watermarks, agents, privacy and recommender systems, with PDF, code and BibTeX.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
         },{id: "nav-people",
           title: "People",
-          description: "members of the lab or group",
+          description: "Students, interns and alumni of the STAR Group, led by Fei Sun (孙飞) at the State Key Laboratory of AI Safety, Institute of Computing Technology, CAS.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/people/";
@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-workshop",
           title: "Workshop",
-          description: "",
+          description: "Workshops co-organized by Fei Sun (孙飞), including Human-Centered Recommender Systems (HCRS) at The Web Conference and NLP4REC at WSDM.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/workshop/";
@@ -96,8 +96,8 @@ ninja.data = [{
           section: "News",},{id: "news-will-serve-as-spc-for-webconf-short-ijcai-and-sigir",
           title: 'Will serve as SPC for WebConf (Short), IJCAI, and SIGIR.',
           description: "",
-          section: "News",},{id: "news-we-will-hold-the-1st-workshop-on-human-centered-recommender-systems-on-www-25-contributions-are-welcome",
-          title: 'We will hold The 1st Workshop on Human-Centered Recommender Systems on WWW 25....',
+          section: "News",},{id: "news-we-will-hold-the-1st-workshop-on-human-centered-recommender-systems-on-webconf-2025-contributions-are-welcome",
+          title: 'We will hold The 1st Workshop on Human-Centered Recommender Systems on WebConf 2025....',
           description: "",
           section: "News",},{id: "news-our-paper-personalized-denoising-implicit-feedback-for-robust-recommender-system-is-accepted-by-webconf-2025-congrats-to-kaike",
           title: 'Our paper Personalized Denoising Implicit Feedback for Robust Recommender System is accepted by...',
@@ -123,8 +123,8 @@ ninja.data = [{
           section: "News",},{id: "news-one-paper-is-accepted-by-aaai-2026-demo-about-algorithm-auditing-congrats-to-zhenxing",
           title: 'One paper is accepted by AAAI 2026 Demo about algorithm auditing. Congrats to...',
           description: "",
-          section: "News",},{id: "news-we-will-hold-the-2nd-workshop-on-human-centered-recommender-systems-on-www-26-contributions-are-welcome",
-          title: 'We will hold The 2nd Workshop on Human-Centered Recommender Systems on WWW 26....',
+          section: "News",},{id: "news-we-will-hold-the-2nd-workshop-on-human-centered-recommender-systems-on-webconf-2026-contributions-are-welcome",
+          title: 'We will hold The 2nd Workshop on Human-Centered Recommender Systems on WebConf 2026....',
           description: "",
           section: "News",},{id: "news-two-papers-are-accepted-by-webconf-2026-about-recsys-and-membership-inference-attack-congrats-to-danyang-and-hanqi",
           title: 'Two papers are accepted by WebConf 2026 about RecSys and Membership Inference Attack....',
@@ -156,8 +156,8 @@ ninja.data = [{
           section: "News",},{id: "news-two-papers-are-accepted-by-emnlp-2026-congrats-to-youdu-and-jingyi",
           title: 'Two papers are accepted by EMNLP 2026. Congrats to Youdu and Jingyi.',
           description: "",
-          section: "News",},{id: "news-we-will-hold-the-3rd-workshop-on-human-centered-recommender-systems-on-www-27-contributions-are-welcome",
-          title: 'We will hold The 3rd Workshop on Human-Centered Recommender Systems on WWW 27....',
+          section: "News",},{id: "news-we-will-hold-the-3rd-workshop-on-human-centered-recommender-systems-on-webconf-2027-contributions-are-welcome",
+          title: 'We will hold The 3rd Workshop on Human-Centered Recommender Systems on WebConf 2027....',
           description: "",
           section: "News",},{id: "news-will-serve-as-a-senior-pc-member-for-sigir-2027-and-an-area-chair-for-kdd-2027",
           title: 'Will serve as a Senior PC member for SIGIR 2027 and an Area...',

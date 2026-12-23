@@ -1,0 +1,105 @@
+.pub-plate {
+  --pf-serif: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
+  --pf-pencil: #a53b2e;
+  --pf-muted: #675e53;
+  --pf-hairline: #d3c9b9;
+  --pf-page: #faf6ed;
+  --pf-edited: #f5e9df;
+}
+
+html[data-theme="dark"] .pub-plate {
+  --pf-pencil: #ff9e87;
+  --pf-muted: #c8bcad;
+  --pf-hairline: #625a4f;
+  --pf-page: #27251f;
+  --pf-edited: #392923;
+}
+
+ .pub-plate .pf-replay {
+  color: var(--pf-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+ .pub-plate .pf-replay:hover { color: var(--pf-pencil); }
+.pub-plate .pf-replay {
+  display: inline-flex;
+  gap: .3em;
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: .3rem 0 .3rem .45rem;
+  font: inherit;
+  cursor: pointer;
+}
+.pf-replay svg { width: 1em; height: 1em; }
+.pf-replay path, .pf-cloze path, .pf-cloze circle, .pf-cloze ellipse, .pf-cloze rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes pf-insert {
+  from { opacity: 0; transform: translate(4px, -5px) rotate(-12deg); }
+  to { opacity: 1; transform: rotate(-7deg); }
+}
+@keyframes pf-write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 -2% 0 -2%); }
+}
+@keyframes pf-score { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pub-plate .pf-replay { display: none; } }
+
+.pf-compare {
+  --reveal: 0%;
+  display: grid;
+  position: relative;
+  padding: 0 .55rem;
+  border-block: 1px solid var(--pf-hairline);
+  background: var(--pf-page);
+}
+.pf-wipe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.pf-compare:has(.pf-wipe:focus-visible), .pub-plate :is(.pf-replay, .pf-mask):focus-visible {
+  outline: 2px solid var(--pf-pencil);
+  outline-offset: 3px;
+}
+
+.pf-cloze {
+  padding: 1rem .15rem 0;
+  border-block: 1px solid var(--pf-hairline);
+}
+ .pf-mask, .pf-revealed {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .15rem;
+  font: 500 1.01rem/1.15 var(--pf-serif);
+}
+.pub-plate .pf-mask {
+  background: transparent;
+  border: 1px dashed var(--pf-pencil);
+  color: var(--pf-pencil);
+  min-height: 66px;
+  padding: .2rem;
+  cursor: pointer;
+}
+.pf-mask:hover, .pf-solved .pf-mask { background: var(--pf-edited); }
+.pf-concealed { font: 600 .76rem/1.2 ui-monospace, monospace; }
+.pf-mask [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pf-solved .pf-revealed { animation: pf-score .23s .22s both; }
+}
+@keyframes pf-trace {
+  from { stroke-dasharray: 150; stroke-dashoffset: 150; }
+  to { stroke-dasharray: 150; stroke-dashoffset: 0; }
+}
