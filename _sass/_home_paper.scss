@@ -611,10 +611,10 @@ body:has(.home-pa) #navbar {
 }
 
 /* Page-to-page morph (cross-document view transitions; browsers without them just load the
-   page as before). Leaving the home page, the name goes from the title to the navbar; coming
-   back reverses it. The name travels alone, in pieces that look the same at both ends, so it
-   is never seen double. The page changes underneath, the old text gone before the new one can
-   be read, and whatever only one of the two pages has beside the name comes last.
+   page as before). Leaving the home page, the name and the icons under it go to the navbar;
+   coming back reverses it. They travel in pieces that look the same at both ends, so nothing
+   is seen double. The page changes underneath, the old text gone before the new one can be
+   read, and what only one of the two pages has around them comes last, out of their way.
    These rules must be on every page, so they are not scoped to .home-pa. */
 $travel: cubic-bezier(0.3, 0, 0.1, 1);
 
@@ -654,10 +654,19 @@ $travel: cubic-bezier(0.3, 0, 0.1, 1);
     }
   }
 
+  @for $i from 1 through 4 {
+    .pa-icons > a:nth-of-type(#{$i}) > *,
+    .navbar-brand.social > a:nth-of-type(#{$i}) > * {
+      view-transition-name: site-icon-#{$i};
+      view-transition-class: site-piece site-icon;
+    }
+  }
+
   $late: (
+    "auth": ".pa-auth",
     "open": ".pa-par:first-child",
     "close": ".pa-par:last-child",
-    "social": ".navbar-brand.social",
+    "rule": ".navbar-brand.social > strong",
   );
 
   @each $name, $where in $late {
@@ -698,6 +707,49 @@ $travel: cubic-bezier(0.3, 0, 0.1, 1);
     object-fit: contain;
     animation-duration: 0.09s;
     animation-timing-function: step-end;
+  }
+
+  // Of the two drawings of the name the larger, the one on Home, stays in view as long as it can:
+  // a small one drawn large is soft. "Sun", set in two typefaces, changes where it is quickest.
+  @each $name, $leaving, $coming in (("fei", 0.317s, 0.032s), ("sun", 0.172s, 0.069s), ("zh", 0.317s, 0.022s)) {
+    ::view-transition-old(site-#{$name}),
+    ::view-transition-new(site-#{$name}) {
+      animation-duration: $leaving;
+    }
+
+    :root:has(.home-pa)::view-transition-old(site-#{$name}),
+    :root:has(.home-pa)::view-transition-new(site-#{$name}) {
+      animation-duration: $coming;
+    }
+  }
+
+  // The icons are one drawing in two sizes and two greys, so they may fade: early on the way to the
+  // navbar, late on the way back, again to keep the larger one in view.
+  ::view-transition-old(*.site-icon),
+  ::view-transition-new(*.site-icon) {
+    animation-duration: 0.14s;
+    animation-timing-function: linear;
+  }
+
+  :root:has(.home-pa)::view-transition-old(*.site-icon),
+  :root:has(.home-pa)::view-transition-new(*.site-icon) {
+    animation-delay: 0.12s;
+  }
+
+  // A piece without its partner, as when Home is scrolled and the name out of sight, goes and comes
+  // with its page.
+  ::view-transition-old(*.site-piece):only-child,
+  :root:has(.home-pa)::view-transition-old(*.site-piece):only-child {
+    animation-duration: 0.12s;
+    animation-delay: 0s;
+    animation-timing-function: ease;
+  }
+
+  ::view-transition-new(*.site-piece):only-child,
+  :root:has(.home-pa)::view-transition-new(*.site-piece):only-child {
+    animation-duration: 0.22s;
+    animation-delay: 0.06s;
+    animation-timing-function: ease;
   }
 
   ::view-transition-old(*.site-late):only-child {

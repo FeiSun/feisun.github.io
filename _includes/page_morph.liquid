@@ -92,10 +92,10 @@
       name(el.querySelector('.me-title'), 'morph-cover-title', 'morph-cover');
       name(el.querySelector('.mf-slip'), 'morph-cover-slip', 'morph-cover');
     }
-    // A name that cannot be seen, scrolled away or under the open phone menu, does not fly: it fades in.
+    // A name or an icon that cannot be seen, scrolled away or under the open phone menu, does not fly.
     function title() {
       var menu = document.querySelector('.navbar-collapse.show');
-      document.querySelectorAll('.pa-fei, .pa-sun, .pa-zh').forEach(function (el) {
+      document.querySelectorAll('.pa-fei, .pa-sun, .pa-zh, .pa-icons > a > *').forEach(function (el) {
         if (menu || !inView(el)) name(el, 'none', 'none');
       });
     }
