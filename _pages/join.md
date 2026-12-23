@@ -60,7 +60,7 @@ _styles: |
           <path d="M4.5 3.5h6v6M10.5 3.5l-7 7" />
         </svg>
       </a>
-        <a class="wm-way" href="mailto:{{ mail_addr }}?subject=%5BProspective%20Student%5D%20">{{ site.data.socials.email }}</a>
+        <a class="wm-way" href="mailto:{{ mail_addr }}?subject=%5BProspective%20Student%5D%20">Write an email</a>
       </div>
       <p class="wm-ps">P.S. {{ jm.letter.ps | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
     </div>

@@ -202,6 +202,11 @@ html[data-theme="dark"] .wm-page {
   text-decoration: none;
 }
 
+.wm-way:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
 @media (max-width: 991px) {
   .wm-cadence {
     grid-template-columns: minmax(0, 1fr);
