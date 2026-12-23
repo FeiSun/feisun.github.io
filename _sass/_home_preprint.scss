@@ -128,7 +128,8 @@ html[data-theme="dark"] .home-pp {
   &::after {
     content: attr(data-tip);
     position: absolute;
-    left: calc(100% + 14px);
+    left: 100%;
+    margin-left: 14px;
     top: 50%;
     transform: translate(-6px, -50%);
     font: 400 0.74rem/1 var(--pp-sans);
@@ -393,6 +394,7 @@ html[data-theme="dark"] .home-pp {
 
   .pp-cn::after {
     left: 0;
+    margin-left: 0;
     top: auto;
     bottom: 100%;
     margin-bottom: 8px;

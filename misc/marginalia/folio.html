@@ -51,8 +51,7 @@ nav: false
   {% else %}
   <a data-en="Skip to the typewriter" class="skip" href="#draft">跳到打字机</a>
   {% endif %}
-  {% capture site_nav %}{% include header.liquid %}{% endcapture %}
-  {{ site_nav | replace: 'navbar-expand-sm', 'navbar-expand-lg' }}
+  {% include header.liquid %}
   <div id="folio">
   <div class="folio-head">
     <div class="mast">

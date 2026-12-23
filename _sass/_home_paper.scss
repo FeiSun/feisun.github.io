@@ -125,7 +125,8 @@ html[data-theme="dark"] :is(.home-pa, .pa-foot) {
   &::after {
     content: attr(data-tip);
     position: absolute;
-    left: calc(100% + 14px);
+    left: 100%;
+    margin-left: 14px;
     top: 50%;
     transform: translate(-6px, -50%);
     font: 400 0.72rem/1 var(--pa-sans);

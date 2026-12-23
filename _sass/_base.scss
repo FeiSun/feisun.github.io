@@ -258,6 +258,11 @@ ul.task-list input[type="checkbox"] {
   background-color: var(--global-bg-color);
   opacity: 0.95;
   font-weight: 400;
+
+  // the open menu lies on the page, whose text would show through
+  &:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+    opacity: 1;
+  }
 }
 
 .navbar .dropdown-menu {
@@ -405,6 +410,14 @@ ul.task-list input[type="checkbox"] {
 
   .bottom-bar {
     transform: rotate(0);
+  }
+}
+
+// An open menu taller than the screen, as on a phone held sideways, scrolls below the 60px bar.
+@media (max-height: 439px) {
+  .navbar-collapse.show {
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
   }
 }
 
@@ -585,7 +598,7 @@ footer.sticky-bottom {
 
   h1 {
     color: var(--global-theme-color);
-    font-size: 5rem;
+    font-size: min(5rem, 19.5vw); // "Thoughts" fits a phone
   }
 }
 
@@ -609,6 +622,8 @@ footer.sticky-bottom {
 }
 
 .post-title {
+  overflow-wrap: break-word; // a word wider than a phone, as in "Announcement_26"; the layouts let it break after _ and @ first
+
   mjx-container[jax="CHTML"][display="true"] {
     display: unset;
   }

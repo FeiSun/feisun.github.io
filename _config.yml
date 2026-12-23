@@ -301,6 +301,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
+  compress_css: false # it breaks calc(a + b) and takes minutes; Sass already compresses main.css
   exclude: ["robots.txt", "misc/citations_vis/**", "misc/annotated-drafts/**", "misc/marginalia/*.css"]
 
 # -----------------------------------------------------------------------------

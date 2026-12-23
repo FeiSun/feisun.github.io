@@ -11,6 +11,8 @@
   --nw-line: var(--global-divider-color);
   --nw-nav: 60px;
   margin-bottom: 2.5rem;
+
+  @media (max-width: 991.98px) { --nw-nav: 57px; } // the bar with the menu button
 }
 .nw-legend {
   display: flex;

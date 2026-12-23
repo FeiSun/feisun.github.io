@@ -46,7 +46,8 @@ function getCurrentScrollPosition() {
 }
 
 function initializeProgressElement() {
-  let navbarHeight = $("#navbar").outerHeight(true);
+  // an open phone menu hangs below the bar and does not count
+  let navbarHeight = $("#navbar").outerHeight(true) - ($(".navbar-toggler:visible ~ .navbar-collapse:visible").outerHeight() || 0);
   // $("body").css({ "padding-top": navbarHeight });
   $("progress-container").css({ "padding-top": navbarHeight });
   progressBar.css({ top: navbarHeight });
