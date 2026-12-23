@@ -22,7 +22,7 @@ html[data-theme="dark"] .kb { --kb-dot: #8fbfd2; --kb-wrong: #ff6a4a; --kb-wrong
 .kb-path { font-size: .8rem; margin-top: .4rem; }
 .kb-path a { color: var(--kb-muted); }
 .kb-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding: 0 0 .6rem; }
-.kb-hero h1 { font: 400 clamp(3.2rem, 7vw, 5.4rem)/1.02 var(--kb-serif); letter-spacing: -.035em; color: var(--kb-ink); }
+.kb-hero h1 { width: fit-content; font: 400 clamp(3.2rem, 7vw, 5.4rem)/1.02 var(--kb-serif); letter-spacing: -.035em; color: var(--kb-ink); }
 .kb-hero h1 em { position: relative; display: block; width: fit-content; font-style: normal; color: inherit; }
 .kb-hero h1 .kb-ring { position: absolute; left: -7%; top: 4%; width: 115%; height: 104%; overflow: visible; fill: var(--kb-wrong-text); }
 .kb-deck { margin-top: 1.4rem !important; font-size: 1.05rem; line-height: 1.7; color: var(--kb-muted); }
@@ -43,6 +43,24 @@ html[data-theme="dark"] .kb { --kb-dot: #8fbfd2; --kb-wrong: #ff6a4a; --kb-wrong
 .kb-say b { font-weight: 400; color: var(--kb-wrong-text); }
 .kb-say strong { font-weight: 600; color: var(--kb-ink); }
 .kb-hero-disc canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: pan-y; }
+
+/* Coming from its card on Projects (_includes/page_morph.liquid): the card opens until it is this page, and the
+   title and the disc go along. */
+@media (prefers-reduced-motion: no-preference) {
+  html.is-disc { --kb-card: #eef2f1; }
+  html[data-theme="dark"].is-disc { --kb-card: #13222b; }
+  .is-disc::view-transition-group(*.morph-disc) { z-index: 1; animation-duration: .78s; animation-timing-function: cubic-bezier(.62, 0, .12, 1); }
+  .is-disc::view-transition-old(morph-disc-title) { display: none; }
+  .is-disc::view-transition-new(*.morph-disc) { animation: none; mix-blend-mode: normal; }
+  .is-disc::view-transition-old(morph-disc) { animation-duration: .2s; mix-blend-mode: normal; }
+  .is-disc::view-transition-group(morph-sheet) { overflow: clip; border-radius: 12px; background: var(--kb-card); animation: kb-open .78s cubic-bezier(.62, 0, .12, 1) both, kb-clear .3s .48s ease-out both; }
+  .is-disc::view-transition-old(morph-sheet) { width: auto; height: auto; animation-duration: .12s; }
+  .is-disc::view-transition-old(root) { animation: none; }
+  .is-disc::view-transition-new(root) { animation: kb-turn .46s step-end both; mix-blend-mode: normal; }
+}
+@keyframes kb-open { to { transform: none; width: 100%; height: 100%; border-radius: 0; background: var(--global-bg-color); } }
+@keyframes kb-clear { to { opacity: 0; } }
+@keyframes kb-turn { from { opacity: 0; } }
 
 /* overview */
 

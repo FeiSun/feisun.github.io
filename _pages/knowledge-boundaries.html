@@ -38,7 +38,7 @@ description: Eight studies on when a language model knows the answer, and what t
         <button class="kb-index-head" type="button" aria-pressed="false"><canvas data-disc="{{ forloop.index }}" aria-hidden="true"></canvas><span>{{ g.name }}</span><small>{{ g.line }}</small></button>
         <ul>
           {% for p in kb.papers %}{% if p.group == g.id %}
-            <li><a href="#{{ p.id }}"><span class="kb-plate kb-plate-{{ p.id }}" aria-hidden="true"><svg viewBox="0 0 192 130"><use href="#kb-art-{{ p.id }}"/></svg></span><span>{{ p.short_title }}<small>{{ p.venue }}</small></span></a></li>
+            <li><a href="#{{ p.id }}" data-follow=".kb-plate"><span class="kb-plate kb-plate-{{ p.id }}" aria-hidden="true"><svg viewBox="0 0 192 130"><use href="#kb-art-{{ p.id }}"/></svg></span><span>{{ p.short_title }}<small>{{ p.venue }}</small></span></a></li>
           {% endif %}{% endfor %}
         </ul>
       </div>
@@ -77,3 +77,4 @@ description: Eight studies on when a language model knows the answer, and what t
   <div class="kb-end"><a href="#knowledge-boundaries">Back to top ↑</a></div>
 </article>
 <script defer src="{{ '/assets/js/knowledge-boundaries.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/follow.js' | relative_url | bust_file_cache }}"></script>

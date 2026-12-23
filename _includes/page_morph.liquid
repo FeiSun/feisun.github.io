@@ -6,7 +6,8 @@
   - "all news" -> the five home news items land on the first five News rows (date to date,
     text to text), and back;
   - "all publications" -> the home references sink and gather below the screen;
-  - the Model editing card on Projects -> the head of its page, and back.
+  - the Model editing card on Projects -> the head of its page, and back;
+  - the card of The edge of knowing opens into its page, and back.
   Must run in <head>, before first render, so `pagereveal` is caught. Browsers without
   view transitions, or with reduced motion, navigate as before.
 {% endcomment %}
@@ -39,6 +40,9 @@
       if (u.pathname === '/publications/') return 'pubs';
       if (u.pathname === '/projects/') return 'projects';
       if (u.pathname === '/projects/model-editing/') return 'model';
+      {%- if site.data.knowledge_boundaries %}
+      if (u.pathname === '/projects/knowledge-boundaries/') return 'edge';
+      {%- endif %}
       return '';
     }
     function name(el, n, cls) {
@@ -99,6 +103,14 @@
         if (menu || !inView(el)) name(el, 'none', 'none');
       });
     }
+    {%- if site.data.knowledge_boundaries %}
+    // The disc and the title; the card itself is only on one of the two pages.
+    function disc() {
+      name(document.querySelector('.kb-entry'), 'morph-sheet', 'morph-sheet');
+      name(document.querySelector('.kb-entry h2, .kb-hero h1'), 'morph-disc-title', 'morph-disc');
+      name(document.querySelector('#kb-entry-disc, #kb-sky'), 'morph-disc', 'morph-disc');
+    }
+    {%- endif %}
     function homeSink() {
       // Each visible reference falls toward one point below the bottom centre of the screen.
       // The keyframes are written by the next page (where the animation runs) from these offsets.
@@ -156,6 +168,13 @@
         cover();
         sessionStorage.setItem(KEY, 'cover');
       }
+      {%- if site.data.knowledge_boundaries %}
+      else if ((here === 'projects' && there === 'edge') || (here === 'edge' && there === 'projects')) {
+        if (!inView(document.querySelector('#kb-entry-disc, #kb-sky'))) return;
+        disc();
+        sessionStorage.setItem(KEY, 'disc');
+      }
+      {%- endif %}
     });
 
     addEventListener('pagereveal', function (e) {
@@ -178,9 +197,19 @@
         sessionStorage.removeItem(KEY);
         cover();
       }
+      {%- if site.data.knowledge_boundaries %}
+      else if (sessionStorage.getItem(KEY) === 'disc') {
+        sessionStorage.removeItem(KEY);
+        disc();
+        document.documentElement.classList.add('is-disc');
+      }
+      {%- endif %}
       function done() {
         clear();
         if (st) st.remove();
+        {%- if site.data.knowledge_boundaries %}
+        document.documentElement.classList.remove('is-disc');
+        {%- endif %}
       }
       // A skipped transition rejects `finished`; clean up either way without an uncaught error.
       e.viewTransition.finished.then(done, done);

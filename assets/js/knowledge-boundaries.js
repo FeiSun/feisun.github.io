@@ -16,18 +16,19 @@ const css=(el,k)=>getComputedStyle(el).getPropertyValue(k).trim();
 function fit(c){const r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
 // p: 0 unmarked, 1 marked (before training, with o.pre), 2 after training, 3 sorted by confidence, 4 line drawn at n
 function disc(g,cx,cy,rad,p,o){
+  if(rad<=0)return; // the canvas has no width yet
   const mark=clamp(p), train=clamp(p-1), sort=clamp(p-2), cut=clamp(p-3), focus=o.pre?clamp(1-Math.abs(p-2)/.55):0, n=o.n, edge=Math.sqrt(n/N), data=o.data, s=rad*Math.sqrt(1/N)*.72, L=o.lens, layer={};let seen=0,bad=0;
   const put=(k,x,y,r)=>{(layer[k]||(layer[k]=[])).push(x,y,r)};
   for(let i=0;i<N;i++){const d=D[i],t=ease(clamp(sort*1.6-d.lag*.6)),r=d.r0+(d.r1-d.r0)*t,a=d.a0+d.da*t,x=cx+Math.cos(a)*r*rad,y=cy+Math.sin(a)*r*rad,gain=o.pre&&PRE[i]&&!TAPS[i];let w=data[i];if(gain&&train<=d.lag*.98)w=1;
     let shown=mark>=1||mark>d.lag*.9+.05;
-    if(L&&p<.5){const q=Math.hypot(x-L.x,y-L.y);if(q<L.r){const k=1-(q/L.r)**2,u=L.x+(x-L.x)*(1+.55*k),v=L.y+(y-L.y)*(1+.55*k);seen++;bad+=w;if(Math.hypot(u-L.x,v-L.y)<L.r)put(w?'w':'d',u,v,s*(1+.8*k));continue}}
+    if(L&&p<.5){const q=Math.hypot(x-L.x,y-L.y);if(q<L.r){const k=(1-(q/L.r)**2)*L.m,u=L.x+(x-L.x)*(1+.55*k),v=L.y+(y-L.y)*(1+.55*k);seen++;bad+=w;if(Math.hypot(u-L.x,v-L.y)<L.r)put(w?'w':'d',u,v,s*(1+.8*k));continue}}
     const out=cut>0&&i>=n&&(cut>=1||r>1-(1-edge)*cut);
     put((shown&&w?'w':'d')+(out?'-':focus&&!gain?'~':''),x,y,s*(out?.6:gain?1+.75*focus:1))}
   for(const k in layer){g.fillStyle=k[0]==='w'?o.wrong:o.dot;g.globalAlpha=k.endsWith('-')?.24:k.endsWith('~')?1-.72*focus:1;g.beginPath();const l=layer[k];for(let j=0;j<l.length;j+=3){g.moveTo(l[j]+l[j+2],l[j+1]);g.arc(l[j],l[j+1],l[j+2],0,7)}g.fill()}
   g.globalAlpha=1;
   if(cut>0){g.strokeStyle=o.ink;g.lineWidth=2;g.beginPath();g.arc(cx,cy,rad*(1.03-(1.03-edge)*ease(cut)),0,7);g.stroke()}
-  if(L&&p<.5){g.strokeStyle=o.ink;g.lineWidth=1;g.globalAlpha=1-2*p;g.beginPath();g.arc(L.x,L.y,L.r,0,7);g.stroke();
-    if(seen>3&&!o.quiet){const t=`${bad} of ${seen} wrong`;g.font='500 12px Poppins,sans-serif';const m=g.measureText(t).width+20,ty=L.y+L.r+30>g.canvas.height/(Math.min(devicePixelRatio||1,2))?L.y-L.r-17:L.y+L.r+17;g.fillStyle=o.ink;g.beginPath();g.roundRect(L.x-m/2,ty-12,m,24,12);g.fill();g.fillStyle=o.ground;g.textAlign='center';g.textBaseline='middle';g.fillText(t,L.x,ty+1)}g.globalAlpha=1}
+  if(L&&p<.5){g.strokeStyle=o.ink;g.lineWidth=1;g.globalAlpha=(1-2*p)*L.m;g.beginPath();g.arc(L.x,L.y,L.r,0,7);g.stroke();
+    if(seen>3&&!o.quiet&&L.m===1){const t=`${bad} of ${seen} wrong`;g.font='500 12px Poppins,sans-serif';const m=g.measureText(t).width+20,ty=L.y+L.r+30>g.canvas.height/(Math.min(devicePixelRatio||1,2))?L.y-L.r-17:L.y+L.r+17;g.fillStyle=o.ink;g.beginPath();g.roundRect(L.x-m/2,ty-12,m,24,12);g.fill();g.fillStyle=o.ground;g.textAlign='center';g.textBaseline='middle';g.fillText(t,L.x,ty+1)}g.globalAlpha=1}
 }
 
 // colours from the page, so both themes work
@@ -42,18 +43,23 @@ const redraws=[];new MutationObserver(()=>{colours();redraws.forEach(f=>f())}).o
  new IntersectionObserver(e=>{live=e[0].isIntersecting;if(live)wake()}).observe(c);
  card.addEventListener('pointerenter',()=>{target=4;wake()});card.addEventListener('pointerleave',()=>{target=1;wake()});
  card.addEventListener('focusin',()=>{target=4;wake()});card.addEventListener('focusout',()=>{target=1;wake()});
- target=P=1;redraws.push(()=>{if(!run){const[g,w]=fit(c);disc(g,w/2,w/2,w/2-3,P,{...COL,n:1583,data:TAPS,pre:0,lens:null,quiet:1})}})}}
+ target=P=1;const draw=()=>{if(!run){const[g,w]=fit(c);disc(g,w/2,w/2,w/2-3,P,{...COL,n:1583,data:TAPS,pre:0,lens:null,quiet:1})}};draw();redraws.push(draw);
+ // the page it leads to goes on from what is seen here; coming back, the card is as it was at first
+ addEventListener('pageswap',()=>sessionStorage.setItem('kb-disc',P));addEventListener('pageshow',e=>{if(e.persisted){P=target=1;draw()}})}}
 
 if($('kb-index')){
 // hero: a lens over the answers; the paper groups below switch it to their stage
 {const c=$('kb-sky'),lines=[...$('kb-say').children],idx=$('kb-index'),groups=[...idx.querySelectorAll('.kb-index-group')];
  let pt=null,lens=null,last=0,live=false,run=false,target=0,P=0,pin=0;
+ // Coming from its card (_includes/page_morph.liquid) every wrong answer shows, as it does there; here the red draws together into the lens.
+ let open=0,card=1;const arrive=()=>{if(!root.classList.contains('is-disc'))return;open=1;card=+sessionStorage.getItem('kb-disc')||1;last=performance.now();tick(last)};
  const tick=t=>{const dt=Math.min(t-last,250);last=t;const k=1-Math.exp(-dt/(Math.abs(target-P)>1.5?240:160));P=still||Math.abs(target-P)<.002?target:P+(target-P)*k;
-   const[g,w]=fit(c),cx=w/2,rad=w/2-4,lr=rad*.27;
+   const air=root.classList.contains('is-disc');if(air)card=1+(card-1)*Math.exp(-dt/200);else if(open)open=Math.max(0,open-dt/1300);
+   const[g,w]=fit(c),cx=w/2,rad=w/2-4,lr=rad*.27,wide=ease(open);
    const inside=q=>{const d=Math.hypot(q.x-cx,q.y-cx),m=rad-lr;return d<=m?q:{x:cx+(q.x-cx)*m/d,y:cx+(q.y-cx)*m/d}};
    const go=pt&&Math.hypot(pt.x-cx,pt.y-cx)<rad+lr*.5?inside(pt):still?{x:cx+rad*.3,y:cx+rad*.12}:{x:cx+Math.cos(t/3100)*rad*.42,y:cx+Math.sin(t/2300)*rad*.4};
-   const f=Math.min(1,dt/80);lens=lens&&!still?{x:lens.x+(go.x-lens.x)*f,y:lens.y+(go.y-lens.y)*f,r:lr}:{...go,r:lr};
-   disc(g,cx,cx,rad,P,{...COL,n:1583,data:TAPS,pre:1,lens});run=live&&(P!==target||(P<.5&&!still));if(run)requestAnimationFrame(tick)};
+   const f=Math.min(1,dt/80);lens=lens&&!still?{x:lens.x+(go.x-lens.x)*f,y:lens.y+(go.y-lens.y)*f}:{...go};lens.r=lr+(rad*1.9-lr)*wide;lens.m=Math.max(0,1-wide/.12)**1.5;
+   disc(g,cx,cx,rad,air?card:P,{...COL,n:1583,data:TAPS,pre:1,lens});run=live&&(P!==target||(P<.5&&!still));if(run)requestAnimationFrame(tick)};
  const wake=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(tick)}};
  const show=i=>{if(i===target)return;target=i;groups.forEach((gr,j)=>{gr.classList.toggle('on',j+1===i);gr.querySelector('.kb-index-head').setAttribute('aria-pressed',j+1===i)});idx.classList.toggle('is-live',i>0);lines.forEach((l,j)=>{l.classList.toggle('on',j===i);l.setAttribute('aria-hidden',j!==i)});wake()};
  groups.forEach((gr,j)=>{const head=gr.querySelector('.kb-index-head');
@@ -62,6 +68,7 @@ if($('kb-index')){
  idx.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(pin)});
  idx.addEventListener('focusout',e=>{if(!idx.contains(e.relatedTarget))show(pin)});
  new IntersectionObserver(e=>{live=e[0].isIntersecting;if(live)wake()}).observe(c);
+ arrive();addEventListener('pagereveal',arrive);
  c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();pt={x:e.clientX-b.left,y:e.clientY-b.top};wake()});
  c.addEventListener('pointerleave',()=>{pt=null;wake()});
  c.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();pin=0;groups.forEach(x=>x.classList.remove('pin'));show(0);const b=lens||{x:c.clientWidth/2,y:c.clientWidth/2};pt={x:b.x+d[0]*22,y:b.y+d[1]*22};run=false;tick(performance.now())});
