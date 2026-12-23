@@ -1,7 +1,10 @@
 /*******************************************************************************
  * Web fonts
  * Poppins 4.004 and Cairo Play 3.130 as Google Fonts cuts them, kept here so
- * that the page waits for nobody else.
+ * that the page waits for nobody else. Cairo Play sets only "Fei Sun": its file is cut
+ * to these letters and to those the browser measures to fit them to the pixels, without
+ * which they look a little different:
+ * pyftsubset --text="Fei Sun THEZOCQSLUfijkdbhuvxzoescnrpqgy" --layout-features='*'
  * Libertinus Serif is in _home_preprint.scss, LuXun in _base.scss.
  ******************************************************************************/
 
@@ -32,8 +35,8 @@ $latin-ext:
   font-family: "Cairo Play";
   font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/cairo-play/CairoPlay-latin.woff2") format("woff2");
-  unicode-range: $latin;
+  src: url("../fonts/cairo-play/CairoPlay-FeiSun.woff2") format("woff2");
+  unicode-range: U+0020, U+0046, U+0053, U+0065, U+0069, U+006E, U+0075;
 }
 
 // Until those files arrive the page is set in fonts the reader already has. These faces give
