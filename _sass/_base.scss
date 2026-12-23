@@ -258,6 +258,11 @@ ul.task-list input[type="checkbox"] {
   background-color: var(--global-bg-color);
   opacity: 0.95;
   font-weight: 400;
+
+  // the open menu lies on the page, whose text would show through
+  &:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+    opacity: 1;
+  }
 }
 
 .navbar .dropdown-menu {
