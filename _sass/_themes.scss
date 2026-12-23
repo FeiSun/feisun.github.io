@@ -10,7 +10,7 @@
   --global-bg-color: #fffef9;
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
+  --global-text-color-light: #707070; // 4.5:1 or more on the page and on cards
   --global-theme-color: #{$blue-color};
   --global-theme-color-dark: #{$blue-color-dark};
   --global-hover-color: #{$blue-color};
@@ -82,7 +82,7 @@ html[data-theme="dark"] {
   --global-bg-color: #1d1c1a;
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
+  --global-text-color-light: #8c8c8c;
   --global-theme-color: #{$cyan-color};
   --global-hover-color: #{$cyan-color};
   --global-hover-text-color: #{$white-color};
