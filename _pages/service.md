@@ -283,7 +283,7 @@ _styles: |
     border-radius: 5px;
     background: var(--svc-track);
     animation: svc-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 45ms + var(--k) * 18ms);
+    animation-delay: calc(var(--i) * 45ms - var(--k) * -18ms); /* the CSS minifier breaks a plus in calc() */
     transition: opacity 0.25s ease, transform 0.2s ease;
   }
   .svc-sw::before, .svc-cell::before {
@@ -305,7 +305,8 @@ _styles: |
     content: attr(data-tip);
     position: absolute;
     left: 50%;
-    bottom: calc(100% + 8px);
+    bottom: 100%;
+    margin-bottom: 8px;
     transform: translate(-50%, 4px);
     padding: 4px 9px;
     border-radius: 6px;
