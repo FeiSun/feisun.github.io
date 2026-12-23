@@ -19,7 +19,7 @@ description: Eight studies on when a language model knows the answer, and what t
         <p>Eight studies by <a href="{{ '/' | relative_url }}">Fei Sun</a> &amp; collaborators, 2024–2026</p>
         <ul class="kb-faces" aria-label="Students of Fei Sun among the authors">
           {% for s in students %}{% if authors contains s.name %}{% assign slug = s.name | downcase | replace: ' ', '-' %}
-            <li><a href="{{ '/people/' | relative_url }}" title="{{ s.name }}"><img src="{{ '/assets/img/people/cards/' | append: slug | append: '.jpg' | relative_url }}" alt="{{ s.name }}" width="34" height="34" loading="lazy"></a></li>
+            <li><a href="{{ '/people/#' | append: slug | relative_url }}" title="{{ s.name }}"><img src="{{ '/assets/img/people/cards/' | append: slug | append: '.jpg' | relative_url }}" alt="{{ s.name }}" width="34" height="34" loading="lazy"></a></li>
           {% endif %}{% endfor %}
         </ul>
       </div>
@@ -57,7 +57,7 @@ description: Eight studies on when a language model knows the answer, and what t
             <h3 id="kb-t-{{ p.id }}">{{ p.short_title }}</h3>
             {% assign sub = p.title | split: ': ' %}{% if sub.size > 1 %}<p class="kb-sub">{{ sub | shift | join: ': ' }}</p>{% elsif p.title != p.short_title %}<p class="kb-sub">{{ p.title }}</p>{% endif %}
             {% assign names = p.authors | replace: ' & ', ', ' | split: ', ' %}{% assign kept = 0 %}
-            <p class="kb-authors">{% for n in names %}{% assign who = site.people | where: 'name', n | first %}{% if who or n == 'Fei Sun' %}{% if kept > 0 %}, {% endif %}{% assign kept = kept | plus: 1 %}{% if who %}{% assign slug = n | downcase | replace: ' ', '-' %}<a class="kb-who" href="{{ '/people/' | relative_url }}"><img src="{{ '/assets/img/people/cards/' | append: slug | append: '.jpg' | relative_url }}" alt="" width="22" height="22" loading="lazy">{{ n }}</a>{% else %}<b>{{ n }}</b>{% endif %}{% endif %}{% endfor %}{% assign rest = names.size | minus: kept %}{% if rest > 0 %} <span title="{{ p.authors }}">&amp; {{ rest }} collaborator{% if rest > 1 %}s{% endif %}</span>{% endif %}</p>
+            <p class="kb-authors">{% for n in names %}{% assign who = site.people | where: 'name', n | first %}{% if who or n == 'Fei Sun' %}{% if kept > 0 %}, {% endif %}{% assign kept = kept | plus: 1 %}{% if who %}{% assign slug = n | downcase | replace: ' ', '-' %}<a class="kb-who" href="{{ '/people/#' | append: slug | relative_url }}"><img src="{{ '/assets/img/people/cards/' | append: slug | append: '.jpg' | relative_url }}" alt="" width="22" height="22" loading="lazy">{{ n }}</a>{% else %}<b>{{ n }}</b>{% endif %}{% endif %}{% endfor %}{% assign rest = names.size | minus: kept %}{% if rest > 0 %} <span title="{{ p.authors }}">&amp; {{ rest }} collaborator{% if rest > 1 %}s{% endif %}</span>{% endif %}</p>
             {% if p.lead == 'left' %}<p class="kb-problem">{{ p.problem }}</p>{% endif %}
             </div>
             <div class="kb-claim">
