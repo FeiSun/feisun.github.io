@@ -129,7 +129,7 @@ html[data-theme="dark"] .home-pp {
     content: attr(data-tip);
     position: absolute;
     left: 100%;
-    margin-left: 14px; // the CSS minifier breaks a plus in calc()
+    margin-left: 14px;
     top: 50%;
     transform: translate(-6px, -50%);
     font: 400 0.74rem/1 var(--pp-sans);

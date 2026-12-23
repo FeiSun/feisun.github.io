@@ -1,5 +1,4 @@
 /* Pubs page, "shelf" style: the book shelf above the list (_includes/pub_shelf.liquid). */
-// The CSS minifier breaks `calc(a + b)` and, in some places, `#fff` with alpha. Check the built page after edits.
 /*! purgecss start ignore */
 .ps { --board: #d3bf9c; --edge: #a58d6c; margin: 1.5rem 0 2.25rem; }
 html[data-theme="dark"] .ps { --board: #5b4c39; --edge: #3d3226; }
