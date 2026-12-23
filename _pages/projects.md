@@ -3,6 +3,7 @@ layout: page
 title: Projects
 permalink: /projects/
 description: Research projects and selected papers.
+og_image: /assets/img/share/projects.jpg
 nav: true
 nav_order: 4
 _styles: |

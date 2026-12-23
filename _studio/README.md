@@ -7,6 +7,7 @@ How the hand-made pages of this site are built: their scripts, where each part l
 | [/misc/annotated-drafts/](https://ofey.me/misc/annotated-drafts/) | Drafts of papers with the notes written on them, replayed in the order they were made | `python3 _studio/annotated-drafts/update.py` | [annotated-drafts](annotated-drafts/README.md) |
 | [/publications/](https://ofey.me/publications/) | Selected publications with a shelf of topics | edit `papers.bib` and `pub_topics.yml` | [pubs](pubs/README.md) |
 | [/people/](https://ofey.me/people/) | Students and alumni as cards | edit `_people/` and `alumni.yml` | [people](people/README.md) |
+| `assets/img/share/` | The picture a link to this site shows in X, Slack and the like: Home (for every page without its own), Pubs, Projects | `_studio/share/update.sh`, with the site running | [cards.html](share/cards.html) |
 
 ## Shared rules
 

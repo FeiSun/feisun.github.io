@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Share pictures</title>
+<!-- Three pictures of 1200 x 630: Home (and every page without its own), Pubs, Projects; with #pubs only that one.
+     update.sh takes them. The shelf and the cover are the running site itself, seen through a window. -->
+<style>
+  @font-face { font-family: Cairo; font-weight: 400 700; src: url(../../assets/fonts/cairo-play/CairoPlay-FeiSun.woff2); }
+  @font-face { font-family: Poppins; font-weight: 300; src: url(../../assets/fonts/poppins/Poppins-300-latin.woff2); }
+  @font-face { font-family: Libertinus; src: url(../../assets/fonts/libertinus/LibertinusSerif-Regular-latin.woff2); }
+  @font-face { font-family: Libertinus; font-weight: 600; src: url(../../assets/fonts/libertinus/LibertinusSerif-Semibold-latin.woff2); }
+  @font-face { font-family: LuXun; src: url(../../assets/fonts/luxun.ttf); }
+  body { margin: 0; }
+  body:has(:target) section:not(:target) { display: none; }
+  section { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fffef9; color: #000; }
+
+  .name { font: 300 92px/1.05 Poppins; letter-spacing: -.015em; white-space: nowrap; }
+  .name b { font: 700 1em Cairo; letter-spacing: 0; }
+  .name i { font: .84em LuXun; letter-spacing: -.1em; margin-right: .08em; }
+  .name small { font-size: .8em; color: #8b8f98; }
+
+  .stamp { position: absolute; left: 44px; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); font: 25px Libertinus; color: #6f737d; white-space: nowrap; }
+  .who { position: absolute; left: 104px; top: 50%; transform: translateY(-54%); }
+  .who p { margin: 30px 0 0; font: 34px/1.36 Libertinus; }
+  .who strong { font-weight: 600; }
+  .photo { position: absolute; right: 0; width: 500px; height: 630px; background: url(../../assets/img/feisun.jpg) -218px -44px / 767px; }
+
+  .window { position: absolute; overflow: hidden; }
+  iframe { position: absolute; border: 0; width: 1280px; height: 900px; transform-origin: 0 0; }
+
+  #pubs h1 { position: absolute; left: 60px; top: 52px; margin: 0; font: 300 62px/1.2 Poppins; letter-spacing: -.01em; }
+  #pubs .name { position: absolute; right: 60px; top: 71px; font-size: 44px; }
+  #pubs .window { left: 60px; top: 198px; width: 1080px; height: 380px; }
+  #pubs iframe { transform: scale(1.2) translate(-190px, -196px); }
+
+  #projects { background: #111e36; }
+  #projects .name { position: absolute; left: 70px; top: 58px; font-size: 44px; color: #f4ead7; }
+  #projects .window { left: 26px; top: 134px; width: 1148px; height: 422px; } /* without the edges and round corners */
+  #projects iframe { transform: scale(1.28) translate(-191.5625px, -232px); }
+</style>
+
+<section id="home">
+  <div class="stamp">ofey.me &nbsp;[cs.CL, cs.IR]</div>
+  <div class="who">
+    <div class="name"><b>Fei</b> Sun <small>(</small><i>孙飞</i><small>)</small></div>
+    <p><strong>Associate Professor</strong><br>Institute of Computing Technology,<br>Chinese Academy of Sciences</p>
+  </div>
+  <div class="photo"></div>
+</section>
+
+<section id="pubs">
+  <h1>Selected Publications</h1>
+  <div class="name"><b>Fei</b> Sun <i>孙飞</i></div>
+  <div class="window"><iframe data-page="/publications/"></iframe></div>
+</section>
+
+<section id="projects">
+  <div class="name"><b>Fei</b> Sun <i>孙飞</i></div>
+  <div class="window"><iframe data-page="/projects/"></iframe></div>
+</section>
+
+<script>
+  const site = location.search.slice(1) || "http://localhost:4000";
+  document.querySelectorAll("iframe").forEach((frame) => (frame.src = site + frame.dataset.page));
+</script>
