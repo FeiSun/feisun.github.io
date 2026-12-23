@@ -70,6 +70,17 @@
     font-size: 0.68em;
     line-height: 0;
     margin-left: 1px;
+
+    // a "1" is 6px wide: more room for a finger
+    a {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -12px -10px;
+      }
+    }
   }
 
   [id] {

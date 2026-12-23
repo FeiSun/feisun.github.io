@@ -45,6 +45,7 @@ join_link: "Working with me\u00A0→"
 join_url: /join/
 
 photo: feisun.jpg
+photo_800: feisun-small.webp # the same photo, 800px; make it anew when the photo changes
 photo_alt: Fei Sun at Shurijo Castle, Okinawa
 caption: >-
   An Asian man wearing sunglasses and a red T-shirt with the infinity symbol,

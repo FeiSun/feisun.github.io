@@ -227,7 +227,16 @@
   transition: scale 0.15s ease, opacity 0.15s ease;
 }
 .nf-mark--up { top: calc(50% - 10px); }
+.nf-mark--down { top: calc(50% + 10px); }
 .nf-mark::after { content: ""; position: absolute; inset: -6px -3px; }
+// neighbours at two heights: each keeps to its own half, also while one is enlarged
+.nf-mark:has(+ .nf-mark--up)::after,
+.nf-mark--up + .nf-mark::after { top: -0.5px; }
+.nf-mark--up::after { bottom: -0.5px; }
+.nf-lane:has(.nf-mark--down) .nf-mark:not(.nf-mark--up, .nf-mark--down)::after { top: -0.5px; bottom: -0.5px; }
+.nf-mark--down::after { top: -0.5px; }
+.nf-mark.is-on::after { scale: 0.625; }
+.nf-mark:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 3px; z-index: 1; }
 .nf-mark.is-on { scale: 1.6; z-index: 1; }
 .nf-plot:has(.is-on) .nf-mark:not(.is-on) { opacity: 0.25; }
 

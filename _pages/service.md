@@ -416,7 +416,7 @@ _styles: |
     <div class="svc-stat"><span class="svc-stat-num" data-to="{{ pc_count }}">{{ pc_count }}</span><span class="svc-stat-label">venues on PC since {{ pc_first }}</span></div>
   </div>
 
-  <div class="svc-section-label">Organizing Committee</div>
+  <div class="svc-section-label" role="heading" aria-level="2">Organizing Committee</div>
   <div class="svc-list">
     {% for o in s.organizing %}
       <a class="svc-row" data-v="{{ o.venues | join: '|' }}" href="{{ o.url }}" target="_blank" rel="noopener">
@@ -430,7 +430,7 @@ _styles: |
     {% endfor %}
   </div>
 
-  <div class="svc-section-label">Editorial Service</div>
+  <div class="svc-section-label" role="heading" aria-level="2">Editorial Service</div>
   <div class="svc-cards">
     {% for e in s.editorial %}
       <div class="svc-card">
@@ -463,7 +463,7 @@ _styles: |
   {% endfor %}
   {% endcapture %}
 
-  <div class="svc-section-label">Reviewing &amp; Chairing</div>
+  <div class="svc-section-label" role="heading" aria-level="2">Reviewing &amp; Chairing</div>
   <div class="svc-mx">
     <div class="svc-mx-head">
       <div>
@@ -485,7 +485,7 @@ _styles: |
     </div>
   </div>
 
-  <div class="svc-section-label">Journal Reviewing</div>
+  <div class="svc-section-label" role="heading" aria-level="2">Journal Reviewing</div>
   <div class="svc-journals">
     {% for j in s.journals.standing %}<span class="svc-journal is-standing">{{ j }}<small>standing reviewer</small></span>{% endfor %}
     {% for j in s.journals.others %}<span class="svc-journal">{{ j }}</span>{% endfor %}

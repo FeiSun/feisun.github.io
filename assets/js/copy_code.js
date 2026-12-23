@@ -25,7 +25,7 @@ function addCopyButton(codeBlock) {
     copyButton.innerHTML = copyIcon;
 
     // get code from code block and copy to clipboard
-    copyButton.addEventListener("click", function () {
+    copyButton.addEventListener("click", async function () {
       // check if code block has line numbers
       // i.e. `kramdown.syntax_highlighter_opts.block.line_numbers` set to true in _config.yml
       // or using `jekyll highlight` liquid tag with `linenos` option
@@ -37,13 +37,21 @@ function addCopyButton(codeBlock) {
         // get code from code block when line numbers are not displayed
         var code = codeBlock.querySelector("code").innerText.trim();
       }
-      window.navigator.clipboard.writeText(code).then(() => copyButton.dispatchEvent(new CustomEvent("copied", { bubbles: true })));
-      copyButton.innerText = "Copied";
+      try {
+        await window.navigator.clipboard.writeText(code);
+      } catch {
+        // refused: the text is selected instead, ready for the keyboard
+        getSelection().selectAllChildren(codeBlock.querySelector("pre:not(.lineno)") || codeBlock.querySelector("code"));
+        copyButton.ariaLabel = "Not copied. The text is selected: copy it with the keyboard";
+        return;
+      }
+      copyButton.dispatchEvent(new CustomEvent("copied", { bubbles: true }));
+      copyButton.ariaLabel = "Copied";
       copyButton.innerHTML = copiedIcon;
       var waitFor = 3000;
 
       setTimeout(function () {
-        copyButton.innerText = "Copy";
+        copyButton.ariaLabel = "Copy code to clipboard";
         copyButton.innerHTML = copyIcon;
       }, waitFor);
     });

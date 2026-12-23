@@ -24,6 +24,18 @@ html[data-theme="dark"] .publications {
   transition: none;
 }
 
+// A closed panel is not laid out and its button cannot be reached by Tab. It stays there until it has moved back.
+@supports (transition-behavior: allow-discrete) {
+  .publications ol.bibliography li .hidden {
+    content-visibility: hidden;
+    transition: content-visibility 0.28s allow-discrete;
+  }
+
+  .publications ol.bibliography li .hidden.open {
+    content-visibility: visible;
+  }
+}
+
 .publications ol.bibliography li .hidden.open {
   max-height: none;
 }

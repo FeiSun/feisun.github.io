@@ -421,6 +421,19 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Name, icons and menu button stay in one row on a narrow phone.
+@media (max-width: 374.98px) {
+  .navbar .navbar-brand.social {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 349.98px) {
+  .navbar .navbar-brand.social > strong {
+    display: none;
+  }
+}
+
 #light-toggle,
 #search-toggle {
   padding: 0;
@@ -888,6 +901,11 @@ footer.sticky-bottom {
           border-bottom: 1px dashed currentColor;
           cursor: pointer;
 
+          &:focus-visible {
+            outline: 2px solid var(--global-theme-color);
+            outline-offset: 3px;
+          }
+
           &:hover {
             color: var(--global-text-color);
           }
@@ -993,6 +1011,11 @@ footer.sticky-bottom {
             outline: 2px solid var(--global-theme-color);
             outline-offset: 3px;
           }
+
+          &[aria-busy="true"] {
+            opacity: 0.5;
+            cursor: progress;
+          }
         }
       }
 
@@ -1080,8 +1103,16 @@ footer.sticky-bottom {
 
           a,
           button {
+            position: relative;
             padding: 0.1rem 0;
             border-left: 0;
+
+            // more room for a finger than the word itself has
+            &::after {
+              content: "";
+              position: absolute;
+              inset: -6px -8px;
+            }
           }
         }
       }

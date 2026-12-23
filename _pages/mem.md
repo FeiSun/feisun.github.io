@@ -6,16 +6,6 @@ sitemap: false
 description: 
 nav: false
 nav_order: 6
-pagination:
-  enabled: true
-  collection: mem  # 这里改为 mem
-  permalink: /page/:num/
-  per_page: 10
-  sort_field: date
-  sort_reverse: true
-  trail:
-    before: 1
-    after: 3
 ---
 
 <div class="post">
@@ -57,11 +47,7 @@ pagination:
 {% endif %}
 
 <ul class="post-list">
-  {% if page.pagination.enabled %}
-    {% assign memlist = paginator.posts %}
-  {% else %}
-    {% assign memlist = site.mem %}
-  {% endif %}
+  {% assign memlist = site.mem | sort: 'date' | reverse %}
 
   {% for mem in memlist %}
     {% assign read_time = mem.content | number_of_words | divided_by: 180 | plus: 1 %}
@@ -84,15 +70,12 @@ pagination:
         {{ mem.date | date: '%B %d, %Y' }}
       </p>
       <p class="post-tags">
-        <a href="{{ year | prepend: '/mem/' | prepend: site.baseurl}}">
-          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-        </a>
+        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
 
         {% if tags != "" %}
           &nbsp; &middot; &nbsp;
           {% for tag in mem.tags %}
-            <a href="{{ tag | slugify | prepend: '/mem/tag/' | prepend: site.baseurl}}">
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
             {% unless forloop.last %}
               &nbsp;
             {% endunless %}
@@ -102,8 +85,7 @@ pagination:
         {% if categories != "" %}
           &nbsp; &middot; &nbsp;
           {% for category in mem.categories %}
-            <a href="{{ category | slugify | prepend: '/mem/category/' | prepend: site.baseurl}}">
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
+            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
             {% unless forloop.last %}
               &nbsp;
             {% endunless %}
@@ -121,9 +103,5 @@ pagination:
     </li>
   {% endfor %}
 </ul>
-
-{% if page.pagination.enabled %}
-  {% include pagination.liquid %}
-{% endif %}
 
 </div>

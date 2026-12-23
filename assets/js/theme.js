@@ -8,9 +8,15 @@ let toggleThemeSetting = () => {
   setThemeSetting(theme == system ? "system" : theme);
 };
 
+// The setting where the browser refuses storage: it then lasts as long as the page.
+let unsavedTheme = "system";
+
 // Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
+  unsavedTheme = themeSetting;
+  try {
+    localStorage.setItem("theme", themeSetting);
+  } catch {}
 
   applyTheme();
 };
@@ -192,6 +198,7 @@ let setSearchTheme = (theme) => {
 };
 
 let transTheme = () => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("transition");
   window.setTimeout(() => {
     document.documentElement.classList.remove("transition");
@@ -201,7 +208,10 @@ let transTheme = () => {
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
 // "system". Default is "system".
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
+  let themeSetting = unsavedTheme;
+  try {
+    themeSetting = localStorage.getItem("theme");
+  } catch {}
   if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
     themeSetting = "system";
   }

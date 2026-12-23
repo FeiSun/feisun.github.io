@@ -13,31 +13,38 @@
 {% if nf_news.size > 0 %}
 <div class="nf-page">
   <figure class="nf-fig">
-    <div class="nf-plot" role="img" aria-label="News by month, {{ nf_span }}. Every item is listed below.">
+    <div class="nf-plot" role="group" aria-label="News by month, {{ nf_span }}. Every item is listed below.">
       {% assign nf_n = nf_news.size %}
       {% for year in nf_years %}
         <div class="nf-row">
           <span class="nf-y">{{ year.name }}</span>
           <div class="nf-lane">
-            {% comment %} x = middle of the day, as a percentage of a 12 x 31 day year, kept clear of the month rules. A mark closer than 3.6% to the one before it is raised. {% endcomment %}
-            {% assign nf_prev = 200 %}
-            {% assign nf_up = false %}
+            {% comment %} x = middle of the day, as a percentage of a 12 x 31 day year, kept clear of the month rules. A mark closer than 3.6% to the last one on the line is raised; if it is as close to the last raised one, it is lowered; if all three are close, it goes where there is most room. {% endcomment %}
+            {% assign nf_line = 200 %}
+            {% assign nf_raised = 200 %}
+            {% assign nf_lowered = 200 %}
             {% for item in year.items %}
               {% assign nf_m = item.date | date: '%-m' | minus: 1 | times: 62 %}
               {% assign nf_x = item.date | date: '%-d' | minus: 1 | times: 2 | plus: 1 | at_least: 4 | at_most: 58 | plus: nf_m | times: 1000 | divided_by: 744 | divided_by: 10.0 %}
-              {% assign nf_gap = nf_prev | minus: nf_x %}
-              {% if nf_gap < 3.6 and nf_up == false %}
-                {% assign nf_up = true %}
+              {% assign nf_gap = nf_line | minus: nf_x %}
+              {% assign nf_gap_up = nf_raised | minus: nf_x %}
+              {% assign nf_gap_down = nf_lowered | minus: nf_x %}
+              {% assign nf_level = '' %}
+              {% if nf_gap >= 3.6 or nf_gap >= nf_gap_up and nf_gap >= nf_gap_down %}
+                {% assign nf_line = nf_x %}
+              {% elsif nf_gap_up >= 3.6 or nf_gap_up >= nf_gap_down %}
+                {% assign nf_level = ' nf-mark--up' %}
+                {% assign nf_raised = nf_x %}
               {% else %}
-                {% assign nf_up = false %}
+                {% assign nf_level = ' nf-mark--down' %}
+                {% assign nf_lowered = nf_x %}
               {% endif %}
-              {% assign nf_prev = nf_x %}
               <a
-                class="nf-mark{% if nf_up %} nf-mark--up{% endif %} nw-g nw-g--{{ item.kind | default: 'paper' }}"
+                class="nf-mark{{ nf_level }} nw-g nw-g--{{ item.kind | default: 'paper' }}"
                 href="#{{ item.slug }}"
                 style="left: {{ nf_x }}%"
                 title="[{{ nf_n }}] {{ item.date | date: '%b %-d' }}"
-                tabindex="-1"
+                tabindex="{% if nf_n == nf_news.size %}0{% else %}-1{% endif %}"
               ></a>
               {% assign nf_n = nf_n | minus: 1 %}
             {% endfor %}

@@ -18,6 +18,41 @@ async function bringBib(entry) {
 if (document.querySelector(".links .bibtex")) window.addEventListener("load", fetchBib);
 
 $(document).ready(function () {
+  // the phone menu lies over the page: Escape, a press outside it, or the focus leaving it folds it away
+  const nav = document.getElementById("navbar");
+  const toggler = nav.querySelector(".navbar-toggler");
+  const closeMenu = () => {
+    if (!toggler.offsetParent || toggler.getAttribute("aria-expanded") !== "true") return false;
+    const menu = $("#navbarNav");
+    // Bootstrap takes no order while the menu is still unfolding
+    if (menu.hasClass("collapsing")) menu.one("shown.bs.collapse", () => menu.collapse("hide"));
+    else menu.collapse("hide");
+    return true;
+  };
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && closeMenu()) toggler.focus();
+  });
+  document.addEventListener("click", (event) => nav.contains(event.target) || closeMenu());
+  nav.addEventListener("focusout", ({ relatedTarget }) => relatedTarget && !nav.contains(relatedTarget) && closeMenu());
+
+  // "2 more authors" types the names out, and back; without motion they are there at once
+  $(".more-authors").on("click keydown", function (event) {
+    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    this.dataset.fewer ??= this.textContent;
+    const open = this.getAttribute("aria-expanded") !== "true";
+    const text = open ? this.dataset.names : this.dataset.fewer;
+    this.setAttribute("aria-expanded", open);
+    this.title = "";
+    clearInterval(this.typing);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return void (this.innerHTML = text);
+    let length = 0;
+    this.typing = setInterval(() => {
+      this.innerHTML = text.substring(0, ++length);
+      if (length >= text.length) clearInterval(this.typing);
+    }, this.dataset.delay);
+  });
+
   // add toggle functionality to abstract, award and bibtex buttons
   // keep aria-expanded on the Abs/Bib buttons in step with their panels
   function syncExpanded(entry) {
@@ -25,6 +60,7 @@ $(document).ready(function () {
     entry.find(".links button.bibtex").attr("aria-expanded", entry.find(".bibtex.hidden").hasClass("open"));
   }
   $(".links .abstract").click(function () {
+    $(this).siblings(".bibtex").removeAttr("aria-busy"); // a Bib still on its way is not wanted any more
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
@@ -37,8 +73,15 @@ $(document).ready(function () {
   });
   $(".links .bibtex").click(async function () {
     const entry = $(this).parent().parent();
+    if (this.hasAttribute("aria-busy")) return this.removeAttribute("aria-busy"); // pressed again while it was on its way: not wanted
     entry.find(".bibtex.missing").remove();
-    if (!entry.find(".bibtex.hidden").length && !(await bringBib(entry))) return;
+    if (!entry.find(".bibtex.hidden").length) {
+      this.setAttribute("aria-busy", "true");
+      const came = await bringBib(entry);
+      const wanted = this.hasAttribute("aria-busy");
+      if (!came || !wanted) return;
+      this.removeAttribute("aria-busy");
+    }
     $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");

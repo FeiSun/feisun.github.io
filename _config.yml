@@ -166,7 +166,7 @@ collections:
     permalink: /misc/:title/
 
 # 如果mem需要显示标签和分类
-display_mem_tags: [Conference]
+display_mem_tags: [] # there are no archive pages for them
 display_mem_categories: []
 
 # 可以添加一个标题和描述
@@ -327,8 +327,8 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: ["latex", "tikz", "visualization", "heatmap"] # these tags will be displayed on the front page of your blog
+display_categories: ["latex"] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar

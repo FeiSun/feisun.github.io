@@ -90,6 +90,10 @@
           <span class="pa-photo-print">
             <img
               src="{{ home.photo | prepend: '/assets/img/' | relative_url }}"
+              {%- if home.photo_800 %}
+              srcset="{{ home.photo_800 | prepend: '/assets/img/' | relative_url }} 800w, {{ home.photo | prepend: '/assets/img/' | relative_url }} 1279w"
+              sizes="min(64vw, 379px)"
+              {%- endif %}
               alt="{{ home.photo_alt }}"
               width="1279"
               height="1279"

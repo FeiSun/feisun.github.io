@@ -27,6 +27,9 @@
     code.replaceChildren(...lines.filter((line) => line.textContent));
   }
 
+  // the script's own movements; the style sheet's transition, which hides a closed panel late, is left alone
+  const moves = (element) => element.getAnimations().filter((animation) => !(animation instanceof CSSTransition));
+
   // The slip and the list below it move as one.
   new MutationObserver((changes) =>
     changes.forEach(({ target: panel, oldValue }) => {
@@ -37,10 +40,10 @@
       if (open && slip) setLines(slip.querySelector("code"));
       if (calm.matches) return;
       const full = panel.scrollHeight + panel.offsetHeight - panel.clientHeight; // with its frame, if it has one
-      const from = panel.getAnimations().length ? panel.getBoundingClientRect().height : open ? 0 : full;
+      const from = moves(panel).length ? panel.getBoundingClientRect().height : open ? 0 : full;
       const to = open ? full : 0;
       const timing = { duration: open ? 420 : 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)" };
-      [panel, slip].forEach((element) => element?.getAnimations().forEach((animation) => animation.cancel()));
+      [panel, slip].forEach((element) => element && moves(element).forEach((animation) => animation.cancel()));
       panel.animate([{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }], timing);
       slip?.animate([{ transform: `translateY(${from - full}px)` }, { transform: `translateY(${to - full}px)` }], timing);
     })

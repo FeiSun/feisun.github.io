@@ -27,9 +27,12 @@ function progressBarSetup() {
   if ("max" in document.createElement("progress")) {
     initializeProgressElement();
     $(document).on("scroll", function () {
-      progressBar.attr({ value: getCurrentScrollPosition() });
+      // the length anew as well: while entries slide into place it is not the one they end at
+      progressBar.attr({ max: getDistanceToScroll(), value: getCurrentScrollPosition() });
     });
     $(window).on("resize", initializeProgressElement);
+    // the page also changes its length: the shelf leaves entries out, Abs and Bib open
+    new ResizeObserver(initializeProgressElement).observe(document.body);
   } else {
     resizeProgressBar();
     $(document).on("scroll", resizeProgressBar);

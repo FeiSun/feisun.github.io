@@ -23,11 +23,11 @@ _styles: |
     {% endfor %}
   </div>
 
-  <div class="wm-label">How We Work</div>
+  <div class="wm-label" role="heading" aria-level="2">How We Work</div>
   <ul class="wm-cadence">
     {% for item in jm.cadence %}
       <li class="wm-step">
-        <h2>{{ item.title }}</h2>
+        <h3>{{ item.title }}</h3>
         {{ item.body | markdownify }}
         {% if item.proof %}
           <a class="wm-proof" href="{{ item.proof.url | relative_url }}">
@@ -45,7 +45,7 @@ _styles: |
     {% endfor %}
   </ul>
 
-  <div class="wm-label">Writing to Me</div>
+  <div class="wm-label" role="heading" aria-level="2">Writing to Me</div>
   <section class="wm-sheet" aria-label="Writing to me">
     <div class="wm-letter">
       {% for para in jm.letter.body %}

@@ -14,4 +14,19 @@
       });
     });
   });
+
+  // Figure 1 is one stop for Tab; the arrows go from mark to mark, newest first in the page.
+  (function () {
+    var marks = [].slice.call(document.querySelectorAll('.nf-mark'));
+    marks.forEach(function (mark, i) {
+      mark.addEventListener('keydown', function (e) {
+        var next = marks[i + ({ ArrowLeft: 1, ArrowRight: -1 })[e.key]];
+        if (!next || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        marks.forEach(function (m) { m.tabIndex = -1; });
+        next.tabIndex = 0;
+        next.focus();
+      });
+    });
+  })();
 </script>

@@ -1,5 +1,9 @@
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
+{% if page.noindex %}
+  <!-- A preview of another style: open to whoever has the address, not for search engines -->
+  <meta name="robots" content="noindex">
+{% endif %}
 
 <!-- Bootstrap & MDB -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
@@ -79,6 +83,18 @@
     }
   </script>
 {% endunless %}
+
+<!-- Without scripts the menu button does nothing: the menu stands open above the page -->
+<noscript>
+  <style>
+    @media (max-width: 991.98px) {
+      .navbar.fixed-top { position: static; }
+      .navbar .navbar-collapse.collapse { display: block; }
+      .navbar .navbar-toggler, .navbar .toggle-container { display: none; }
+      body.fixed-top-nav { padding-top: 0; }
+    }
+  </style>
+</noscript>
 
 <!-- Dark Mode -->
 <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
