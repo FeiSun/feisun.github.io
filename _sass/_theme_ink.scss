@@ -1,0 +1,33 @@
+/*******************************************************************************
+ * The ink the theme button lets fall (assets/js/theme-ink.js)
+ ******************************************************************************/
+
+#theme-ink {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  view-transition-name: theme-ink;
+}
+
+// For as long as it runs the page is one sheet: nothing travels on its own and nothing fades.
+html.is-inking body,
+html.is-inking body *:not(#theme-ink) {
+  view-transition-name: none !important;
+}
+
+html.is-inking::view-transition-old(root),
+html.is-inking::view-transition-new(root),
+html.is-inking::view-transition-group(theme-ink),
+html.is-inking::view-transition-new(theme-ink) {
+  opacity: 1;
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+// to day the night page lies on top and is cut back
+html.is-inking-day::view-transition-old(root) {
+  z-index: 1;
+}

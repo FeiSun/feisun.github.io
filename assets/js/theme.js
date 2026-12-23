@@ -240,6 +240,8 @@ let initTheme = () => {
     const mode_toggle = document.getElementById("light-toggle");
 
     mode_toggle.addEventListener("click", function () {
+      // ink where the browser can draw it (theme-ink.js), else the colours fade
+      if (window.themeInk && themeInk(mode_toggle, toggleThemeSetting)) return;
       transTheme();
       toggleThemeSetting();
     });
