@@ -372,6 +372,7 @@ filtered_bibtex_keywords:
   [
     abbr,
     abstract,
+    abstractnote,
     additional_info,
     altmetric,
     annotation,
