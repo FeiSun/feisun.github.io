@@ -71,6 +71,32 @@ html[data-theme="dark"] .ps-sheet { background: #dedacd; box-shadow: 0 0 0 1px #
 /* set down, a leaning book tips back against its neighbour and settles */
 .ps-vol:is(.is-lean, .is-draft).is-settling { transition: transform 0.5s linear(0, 0.12 18%, 0.5 38%, 1 55%, 0.9 66%, 1 78%, 0.97 88%, 1); }
 
+/* a chosen book, taken out and turned until its cover shows (pubs-shelf.js) */
+.ps-vol { transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), flex-grow 0.44s cubic-bezier(0.3, 0, 0.2, 1); }
+.ps-vol:not(.is-turned):has(> .ps-a) { min-width: 141px; } /* its title is set across the spine */
+.ps .ps-vol.is-out { z-index: 2; transform: none; transition: flex-grow var(--turn) cubic-bezier(0.3, 0, 0.2, 1), transform 0.3s; }
+.ps .ps-vol.is-turned { flex-grow: var(--room); transition-delay: calc(var(--turn) * 0.17), 0s; }
+.ps.is-still .ps-vol { transition: none !important; }
+.ps-vol.is-out > .ps-book { opacity: 0; }
+.ps-turn { position: absolute; inset: 0; pointer-events: none; perspective: 1500px; perspective-origin: 50% 42%; }
+.ps-solid { position: absolute; left: 0; bottom: 0; width: var(--spine); height: var(--tall); transform-style: preserve-3d; transform-origin: 0 100%; }
+.is-turned .ps-solid { will-change: transform; }
+.ps-side.ps-book { position: absolute; inset: 0; border-radius: 3px 2px 1px 2px; box-shadow: inset 2px 0 2px color-mix(in srgb, #fff 20%, transparent), inset -4px 0 5px #0004; backface-visibility: hidden; }
+.ps-cover { position: absolute; left: var(--spine); top: 0; width: var(--cover); height: var(--tall); overflow: hidden; border-radius: 0 4px 3px 0; background: var(--cloth); color: var(--foil); box-shadow: inset -1px 0 1px color-mix(in srgb, #fff 20%, transparent), inset 0 1px 1px color-mix(in srgb, #fff 20%, transparent), inset 0 -1px 2px #0005; transform: rotateY(90deg); transform-origin: 0 50%; backface-visibility: hidden; }
+.ps-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0006, #0001 4%, #0004 6.5%, #fff2 8.5%, transparent 12%), repeating-linear-gradient(0deg, transparent 0 2px, #fff1 2px 3px), repeating-linear-gradient(91deg, #1d160710 0 1px, transparent 1px 3px); }
+.ps-cover i { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, #fff2 60%, transparent 78%); }
+.ps-foot { position: absolute; left: -4px; right: -10px; bottom: -7px; height: 15px; opacity: 0; background: radial-gradient(closest-side, #0008, transparent); filter: blur(2px); }
+.ps .ps-cover .ps-face { inset: 14px 14px 14px 22px; z-index: 0; }
+.ps .ps-cover .ps-title { inset: 0 14px 34% 22px; writing-mode: horizontal-tb; font-size: 1.42rem; line-height: 1.16; text-align: center; }
+.ps .ps-cover .ps-orn { bottom: 19%; width: 46px; height: 46px; margin-left: 4px; }
+.ps .ps-cover.ps-a .ps-face { inset: 18px 18px 18px 26px; border: 2px solid; border-radius: 90px 90px 0 0; }
+.ps .ps-cover.ps-a .ps-title { inset-block: 22px 32%; }
+.ps .ps-cover.ps-b .ps-face, .ps .ps-cover.ps-b .ps-title { inset: 26px 20px 42% 28px; }
+.ps .ps-cover:is(.ps-d, .ps-e) .ps-face { inset: 0 0 0 16px; }
+.ps .ps-cover.ps-d .ps-face { background: linear-gradient(currentColor 0 0) 0 16px / 100% 4px no-repeat, linear-gradient(currentColor 0 0) 0 calc(100% - 16px) / 100% 4px no-repeat; }
+.ps .ps-cover.ps-e .ps-face { background: linear-gradient(currentColor 0 0) 0 12px / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 17px / 100% 5px no-repeat, linear-gradient(currentColor 0 0) 0 calc(100% - 17px) / 100% 5px no-repeat, linear-gradient(currentColor 0 0) 0 calc(100% - 12px) / 100% 2px no-repeat; }
+.ps .is-out:has(:focus-visible) .ps-cover { outline: 2px solid var(--global-text-color); outline-offset: 2px; }
+
 /* the same colours beside each paper */
 .publications li[data-topics] .pub { position: relative; }
 .ps-marks { position: absolute; right: 100%; margin-right: 8px; top: 1.25rem; display: flex; gap: 2px; }

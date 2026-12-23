@@ -23,7 +23,7 @@ Page: `/publications/`. Styles `shelf` (live) and `classic`, set by `pub_style` 
 
 ## How it works
 
-`pubs-shelf.rb` takes the list that jekyll-scholar renders, reads each entry's id, adds its topics as data attributes and counts papers per volume. A book's width follows its count. The script only toggles: the chosen book lifts, entries without its topic fade and the list closes up.
+`pubs-shelf.rb` takes the list that jekyll-scholar renders, reads each entry's id, adds its topics as data attributes and counts papers per volume. A book's width follows its count. The script only toggles: entries without the chosen topic fade and the list closes up. The chosen book stays in the row, unseen, and keeps the focus; what is taken out and turned is a copy with the cover on its side. With reduced motion the book is only lifted.
 
 ## Design decisions
 
