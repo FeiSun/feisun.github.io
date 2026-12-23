@@ -622,6 +622,8 @@ footer.sticky-bottom {
 }
 
 .post-title {
+  overflow-wrap: break-word; // a word wider than a phone, as in "Announcement_26"; the layouts let it break after _ and @ first
+
   mjx-container[jax="CHTML"][display="true"] {
     display: unset;
   }
