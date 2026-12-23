@@ -537,10 +537,6 @@ ol.pa-refs {
   body:has(.home-pa) {
     page: home-paper;
     padding-top: 0;
-
-    #back-to-top {
-      display: none;
-    }
   }
 
   // black on white, also from the dark theme

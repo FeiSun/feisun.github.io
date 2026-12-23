@@ -1,0 +1,112 @@
+/*******************************************************************************
+ * Back to top, a sheet of paper that folds into a dart (assets/js/paper-plane.js)
+ ******************************************************************************/
+
+#back-to-top {
+  position: fixed;
+  right: 29px;
+  bottom: 27px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0s 0.25s;
+  -webkit-tap-highlight-color: transparent;
+
+  &.is-up {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.2s,
+      transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(.is-up) {
+      transform: translateY(14px);
+    }
+  }
+
+  // the script moves it
+  &.is-flying {
+    transition: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  // room around the drawing for its shadow, not for a press
+  svg {
+    display: block;
+    margin: -11px;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px #0003) drop-shadow(0 4px 7px #0002);
+    transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover svg {
+      transform: translateY(-3px);
+    }
+  }
+
+  polygon {
+    fill: #fffef9;
+    stroke: #b9b19b;
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+
+  .left {
+    fill: color-mix(in srgb, #fffef9, #d9d1bb calc(var(--shade) * 30%));
+  }
+
+  .right {
+    fill: color-mix(in srgb, #fffef9, #c9c0a7 calc(var(--shade) * 58%));
+  }
+
+  .keel {
+    fill: #a89f86;
+    stroke: none;
+  }
+
+  .print {
+    stroke: #8b877b;
+    stroke-width: 1.1;
+  }
+}
+
+.plane-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--global-text-color-light);
+    stroke-width: 1.2;
+    stroke-dasharray: 5 6;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+}
+
+@media print {
+  #back-to-top {
+    display: none;
+  }
+}
