@@ -54,6 +54,13 @@ _styles: |
     </div>
     <div class="wm-side">
       <div class="wm-ways">
+        <svg class="wm-cords" aria-hidden="true" focusable="false">
+          <path d="M0 0L-66 33" />
+          <path d="M-66 33L-66 84" />
+          <path d="M0 0L66 33" />
+          <path d="M66 33L66 84" />
+          <circle r="2.5" />
+        </svg>
         <a class="wm-way" href="{{ jm.letter.form }}" target="_blank" rel="noopener">
         <span>Fill in the form</span>
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,4 +73,5 @@ _styles: |
     </div>
   </section>
 </div>
+<script defer src="{{ '/assets/js/join-plates.js' | relative_url | bust_file_cache }}"></script>
 {:/nomarkdown}

@@ -2,6 +2,7 @@
  * Working With Me page (/join/, _pages/join.md)
  * In the site's typeface. Every band is as wide as the page: the lead, three
  * columns on how we work, and a letter with the two ways to answer it at its side.
+ * The two ways hang from a nail, as the plates of a shop sign do.
  ******************************************************************************/
 /*! purgecss start ignore */
 .wm-page {
@@ -166,10 +167,40 @@ html[data-theme="dark"] .wm-page {
   border-left: 1px solid var(--wm-line);
 }
 
+/* The two ways hang from one nail, the second under the first: a cord on each side runs from the nail
+   to the first plate and, behind it, on to the second. The cords are drawn in _pages/join.md for
+   these measures: the nail 9px down, plates of 176 by 38px, the first 30px under the nail, 13px
+   between them, a cord tied 22px in from a plate's ends and 3px behind its edge.
+   assets/js/join-plates.js lets them swing and be carried about. */
 .wm-ways {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 13px;
+  padding: 39px 0 6px;
+}
+
+.wm-cords {
+  position: absolute;
+  left: 50%;
+  top: 9px; // the nail: everything in the drawing is counted from it
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--wm-quiet);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  circle {
+    fill: var(--wm-ink);
+  }
 }
 
 .wm-ps {
@@ -180,20 +211,61 @@ html[data-theme="dark"] .wm-page {
 }
 
 .wm-way {
+  position: relative; // above the cords
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0.5rem 0.95rem;
+  width: 176px;
+  height: 38px;
   border-radius: 8px;
   border: 1px solid var(--wm-line);
   background: var(--global-bg-color);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05), 0 8px 10px -7px rgba(0, 0, 0, 0.2);
   color: var(--wm-ink);
   font-size: 0.84rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+}
+
+html[data-theme="dark"] .wm-way {
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 9px 12px -7px rgba(0, 0, 0, 0.6);
+}
+
+/* A plate's place is set frame by frame, so only its colours may take their time. MDB gives a link
+   `transition: all` while it is pointed at, and the theme every element one while the colours change. */
+.wm-ways .wm-way {
   transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+html.transition .wm-ways .wm-way {
+  transition: background-color 750ms, border-color 750ms, color 750ms, box-shadow 750ms !important;
+}
+
+html.transition .wm-cords path {
+  transition: stroke 750ms !important;
+}
+
+.wm-ways.is-live .wm-way {
+  touch-action: pan-y pinch-zoom; // a finger still moves the page up and down
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wm-ways.is-moving .wm-way {
+  will-change: transform;
+}
+
+.wm-ways .wm-way.is-held {
+  cursor: grabbing;
+}
+
+/* a pressed plate keeps the focus, and the theme would leave it blue and underlined */
+.wm-way:focus {
+  color: var(--wm-ink);
+  text-decoration: none;
 }
 
 .wm-way:hover {
@@ -223,10 +295,6 @@ html[data-theme="dark"] .wm-page {
     gap: 1.1rem;
   }
 
-  .wm-ways {
-    flex-flow: row wrap;
-  }
-
   .wm-ps {
     font-size: 0.86rem;
   }
@@ -235,10 +303,6 @@ html[data-theme="dark"] .wm-page {
 @media (max-width: 575px) {
   .wm-lead p {
     font-size: 1.02rem;
-  }
-
-  .wm-ways {
-    flex-direction: column;
   }
 
   .wm-letter,
@@ -257,7 +321,7 @@ html[data-theme="dark"] .wm-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wm-way {
+  .wm-ways .wm-way {
     transition: none;
   }
 }
