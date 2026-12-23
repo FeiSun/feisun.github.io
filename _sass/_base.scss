@@ -408,6 +408,14 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// An open menu taller than the screen, as on a phone held sideways, scrolls below the 60px bar.
+@media (max-height: 439px) {
+  .navbar-collapse.show {
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+  }
+}
+
 #light-toggle,
 #search-toggle {
   padding: 0;
