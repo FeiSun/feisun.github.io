@@ -130,7 +130,8 @@
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); var i=tiles.indexOf(cur), n=tiles[(i+(e.key==='ArrowRight'?1:-1)+tiles.length)%tiles.length]; var p=pinned; n.focus({preventScroll:true}); show(n,p); reveal() }
   });
   var rz; addEventListener('resize',function(){ if(fly){ dropFly(); calm(); if(cur) photo().style.visibility='' } clearTimeout(rz); rz=setTimeout(place,100) });
-  addEventListener('load',function(){ place() });
+  /* the first screen is there: fetch the other pictures now, so that none is missing in a scroll, a card or print */
+  addEventListener('load',function(){ place(); root.querySelectorAll('img[loading]').forEach(function(i){ i.loading='eager' }) });
   if(location.hash){ var t0=tile(decodeURIComponent(location.hash.slice(1))); if(t0){ show(t0,true); setTimeout(reveal,80) } }
 })();
 </script>

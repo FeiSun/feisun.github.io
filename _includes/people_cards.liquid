@@ -7,6 +7,8 @@
     </p>
   </header>
 
+  {% comment %} The first eight photos, a first screen, load at once. The script fetches the other pictures when the page has loaded. {% endcomment %}
+  {% assign shown = 0 %}
   <div class="pc">
     {% for section in site.data.people_cards %}
       <section class="pc-sec">
@@ -16,9 +18,18 @@
             <span class="pc-l">{{ group.label }}</span>
             <ul class="pc-row">
               {% for p in group.people %}
+                {% assign shown = shown | plus: 1 %}
                 <li>
                   <button type="button" class="pc-t" data-id="{{ p.slug }}" data-co="{{ p.co }}" aria-expanded="false" aria-controls="pc-card">
-                    <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="400" height="400">
+                    <img
+                      src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}"
+                      alt=""
+                      width="400"
+                      height="400"
+                      {% if shown > 8 %}
+                        loading="lazy"
+                      {% endif %}
+                    >
                     <span class="pc-n">{{ p.name | escape }}</span>
                     {% if p.note %}<span class="pc-m">{{ p.note | escape }}</span>{% endif %}
                   </button>
@@ -37,7 +48,7 @@
             <div data-for="{{ p.slug }}">
               <div class="pc-in">
                 <div class="pc-pic">
-                  <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="400" height="400">
+                  <img src="{{ p.img | prepend: '/assets/img/people/' | relative_url }}" alt="" width="400" height="400" loading="lazy">
                   {% if p.homepage or p.scholar or p.github %}
                     <p class="pc-ic">
                       {% if p.homepage -%}
@@ -58,6 +69,7 @@
                       class="pc-lg{% if p.wide %} wide{% endif %}"
                       src="{{ p.logo | append: '.png' | prepend: '/assets/img/people/logos/' | relative_url }}"
                       alt=""
+                      loading="lazy"
                     >
                   {%- endif %}
                   <h3 class="pc-h">{{ p.name | escape }}</h3>
@@ -76,7 +88,11 @@
                         <span class="pc-ch">
                           {% for q in p.lead.co -%}
                             <button type="button" data-go="{{ q.slug }}">
-                              <img src="{{ q.img | prepend: '/assets/img/people/' | relative_url }}" alt=""><span>{{ q.name | escape }}</span>
+                              <img
+                                src="{{ q.img | prepend: '/assets/img/people/' | relative_url }}"
+                                alt=""
+                                loading="lazy"
+                              ><span>{{ q.name | escape }}</span>
                             </button>
                           {%- endfor %}
                         </span>
@@ -95,7 +111,7 @@
                                   <span class="pc-ch mini">
                                     {% for q in x.co -%}
                                       <button type="button" data-go="{{ q.slug }}" aria-label="{{ q.name | escape }}" title="{{ q.name | escape }}">
-                                        <img src="{{ q.img | prepend: '/assets/img/people/' | relative_url }}" alt="">
+                                        <img src="{{ q.img | prepend: '/assets/img/people/' | relative_url }}" alt="" loading="lazy">
                                       </button>
                                     {%- endfor %}
                                   </span>
