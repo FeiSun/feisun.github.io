@@ -165,6 +165,11 @@
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 
+{% if content contains 'class="bibtex"' %}
+  <!-- Bib on a slip of paper -->
+  <script defer src="{{ '/assets/js/bib-slip.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+
 {% if content contains 'jupyter-notebook-iframe-container' %}
   <!-- Jupyter Open External Links New Tab -->
   <script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>

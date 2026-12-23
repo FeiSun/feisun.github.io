@@ -1,0 +1,111 @@
+/*******************************************************************************
+ * Bib on a slip of paper, and the stamp it gets when it is copied (assets/js/bib-slip.js)
+ ******************************************************************************/
+
+.publications {
+  --slip: #faf6ea;
+  --slip-ink: #2b2a27;
+  --slip-quiet: #6e6857;
+  --slip-red: #b23a30;
+  --slip-cast: 74, 58, 22;
+}
+
+html[data-theme="dark"] .publications {
+  --slip: #2a2824;
+  --slip-ink: #e8e3d6;
+  --slip-quiet: #9b9484;
+  --slip-red: #e58a7f;
+  --slip-cast: 0, 0, 0;
+}
+
+// the script moves them
+.publications ol.bibliography li .hidden,
+.publications ol.bibliography li .hidden.open {
+  transition: none;
+}
+
+.publications ol.bibliography li .hidden.open {
+  max-height: none;
+}
+
+.publications ol.bibliography li .bibtex.hidden figure.highlight {
+  position: relative;
+  margin: 10px 8px 18px 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 2px;
+  background: var(--slip);
+  box-shadow:
+    0 1px 1px rgba(var(--slip-cast), 0.1),
+    0 8px 14px -9px rgba(var(--slip-cast), 0.32);
+
+  pre,
+  code {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 0.8rem;
+    line-height: 1.68 !important;
+    text-align: left;
+    white-space: normal;
+  }
+
+  pre {
+    margin: 0;
+    padding: 18px 58px 30px 22px;
+    overflow: visible;
+
+    @media (max-width: 575.98px) {
+      padding: 16px 44px 30px 16px;
+    }
+  }
+
+  code span {
+    color: var(--slip-ink);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  code :is(.nc, .na, .p, .err) {
+    color: var(--slip-quiet);
+  }
+
+  code .nl {
+    font-weight: 600;
+  }
+
+  .copy {
+    background: none;
+    color: var(--slip-quiet);
+
+    &:hover {
+      color: var(--slip-ink);
+    }
+  }
+}
+
+.publications ol.bibliography li .bibtex.hidden.open figure.highlight .copy {
+  opacity: 1;
+}
+
+.slip-line {
+  display: block;
+  padding-left: 4ch;
+  text-indent: -4ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 575.98px) {
+    padding-left: 2ch;
+    text-indent: -2ch;
+  }
+}
+
+.slip-stamp {
+  position: absolute;
+  z-index: 2;
+  color: var(--slip-red);
+  font-family: "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
+  font-weight: 600;
+  pointer-events: none;
+}

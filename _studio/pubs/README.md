@@ -16,6 +16,7 @@ Page: `/publications/`. Styles `shelf` (live) and `classic`, set by `pub_style` 
 | `_plugins/pubs-shelf.rb` | counts, labels and the draft's sheets, while the site builds |
 | `_includes/pub_shelf.liquid`, `_sass/_pubs_shelf.scss`, `assets/js/pubs-shelf.js` | the shelf: markup, look, filter |
 | `_includes/pub_list.liquid`, `_layouts/publication.liquid`, `_layouts/bib.liquid` | the list below and one entry of it |
+| `assets/js/bib-slip.js`, `_sass/_bib_slip.scss` | Bib on a slip of paper, and the stamp when it is copied |
 | `_utils/update_pub_citations.sh` | refreshes everything about citations; calls the next three |
 | `_utils/sync_citations_vis.sh` | copies the citation visualization into `misc/citations_vis` |
 | `_utils/citation_yearly.py` | per-year bars: `_data/citation_yearly.yml` |

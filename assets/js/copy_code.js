@@ -37,7 +37,7 @@ function addCopyButton(codeBlock) {
         // get code from code block when line numbers are not displayed
         var code = codeBlock.querySelector("code").innerText.trim();
       }
-      window.navigator.clipboard.writeText(code);
+      window.navigator.clipboard.writeText(code).then(() => copyButton.dispatchEvent(new CustomEvent("copied", { bubbles: true })));
       copyButton.innerText = "Copied";
       copyButton.innerHTML = copiedIcon;
       var waitFor = 3000;
