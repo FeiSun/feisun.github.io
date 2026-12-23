@@ -6,4 +6,4 @@ kind: workshop
 related_posts: false
 ---
 
-We will hold The [1st Workshop on Human-Centered Recommender Systems](https://human-centeredrec.github.io/) on **WWW 25**. Contributions are welcome!
+We will hold The [1st Workshop on Human-Centered Recommender Systems](https://human-centeredrec.github.io/) on **WebConf 2025**. Contributions are welcome!

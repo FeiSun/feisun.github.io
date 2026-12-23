@@ -6,4 +6,4 @@ kind: workshop
 related_posts: false
 ---
 
-We will hold The [3rd Workshop on Human-Centered Recommender Systems](https://hcrs2027.github.io/) on **WWW 27**. Contributions are welcome!
+We will hold The [3rd Workshop on Human-Centered Recommender Systems](https://hcrs2027.github.io/) on **WebConf 2027**. Contributions are welcome!
