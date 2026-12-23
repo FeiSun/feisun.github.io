@@ -44,7 +44,6 @@ $(document).ready(function () {
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
     syncExpanded($(this).parent().parent());
   });
-  $("a").removeClass("waves-effect waves-light");
 
   // bootstrap-toc
   if ($("#toc-sidebar").length) {

@@ -1,9 +1,8 @@
 <!-- jQuery -->
 <script src="{{ '/assets/js/jquery.min.js' | relative_url }}"></script>
 
-<!-- Bootsrap & MDB scripts -->
+<!-- Bootstrap -->
 <script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/js/mdb.min.js' | relative_url }}"></script>
 
 {%- comment -%} The next four are fetched only by the pages whose text uses them. {%- endcomment -%}
 {% if site.enable_masonry and content contains 'grid-item' %}
