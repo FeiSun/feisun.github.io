@@ -337,6 +337,9 @@ _styles: |
     .svc-vn { font-size: 0.76rem; }
     .svc-cell { height: 18px; border-radius: 4px; }
     .svc-yr:nth-child(odd) { visibility: hidden; }
+    /* the tip reaches to the right in the first years and to the left in the last, so that it stays on the screen */
+    .svc-cell[data-tip]::after { transform: translate(calc(-15% - 80% * var(--i) / var(--svc-n)), 4px); }
+    .svc-cell[data-tip]:hover::after { transform: translate(calc(-15% - 80% * var(--i) / var(--svc-n)), 0); }
   }
 
   /* ---------- cross-page venue tracing ---------- */
