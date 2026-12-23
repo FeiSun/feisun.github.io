@@ -11,23 +11,19 @@ lead:
     method that looks solved on clean benchmarks quietly breaks in the wild.
 
 cadence:
-  - num: "01"
-    title: "Starting from questions"
+  - title: "Starting from questions"
     body: >-
       Topics grow out of shared curiosity rather than assigned engineering tasks.
       A clean negative result is worth more to us than a fragile positive one.
-  - num: "02"
-    title: "A conversation every week"
+  - title: "A conversation every week"
     body: >-
       One-on-one or in a small group, and without hurry. We also read papers
       together.
-  - num: "03"
-    title: "Thinking in the margins"
+  - title: "Thinking in the margins"
     body: >-
       We revise manuscripts together over several passes, going through every claim
       and every figure before anything goes out.
     proof:
-      eyebrow: "On the desk"
       title: "Annotated Drafts"
       meta: "43 real revision passes across six student papers"
       url: "/misc/annotated-drafts/"
@@ -43,7 +39,7 @@ letter:
       To give you an idea of the time: undergraduates at UCAS set aside about ten
       hours a week, and interns from elsewhere stay for six months or more.
     - >-
-      The form below helps me understand your background and what you hope to find
+      The form helps me understand your background and what you hope to find
       here. It needs a Google account. If that is inconvenient, an email with your
       CV and a few lines about your interests is just as good.
   form: "https://forms.gle/XzqVPSyWiMixMyeg7"

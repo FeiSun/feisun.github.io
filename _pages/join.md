@@ -24,51 +24,46 @@ _styles: |
   </div>
 
   <div class="wm-label">How We Work</div>
-  <ol class="wm-cadence">
+  <ul class="wm-cadence">
     {% for item in jm.cadence %}
       <li class="wm-step">
-        <span class="wm-no">{{ item.num }}</span>
-        <div class="wm-step-body">
-          <h2>{{ item.title }}.</h2>
-          {{ item.body | markdownify }}
-          {% if item.proof %}
-            <div>
-              <a class="wm-proof" href="{{ item.proof.url | relative_url }}">
-                <svg class="wm-proof-mark" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 18.5c5.5-1.2 10.2-5.8 13.8-12.5 1.4-2.6 3.8-3 4.5-0.8 0.7 2.2-1.8 6.4-5.4 9.2 3.8-1.1 8.2-0.4 12.6 2.1" />
-                  <path d="M9.5 21L13 15.5L16.5 21" stroke-width="1.4" />
-                </svg>
-                <span class="wm-proof-text">
-                  <span class="wm-proof-title">{{ item.proof.title }}</span>
-                  <span class="wm-proof-meta">— {{ item.proof.meta }}</span>
-                  <span class="wm-proof-arrow" aria-hidden="true">→</span>
-                </span>
-              </a>
-            </div>
-          {% endif %}
-        </div>
+        <h2>{{ item.title }}</h2>
+        {{ item.body | markdownify }}
+        {% if item.proof %}
+          <a class="wm-proof" href="{{ item.proof.url | relative_url }}">
+            <svg class="wm-proof-mark" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18.5c5.5-1.2 10.2-5.8 13.8-12.5 1.4-2.6 3.8-3 4.5-0.8 0.7 2.2-1.8 6.4-5.4 9.2 3.8-1.1 8.2-0.4 12.6 2.1" />
+              <path d="M9.5 21L13 15.5L16.5 21" stroke-width="1.4" />
+            </svg>
+            <span class="wm-proof-text">
+              <span class="wm-proof-title">{{ item.proof.title }}</span>
+              <span class="wm-proof-meta">{{ item.proof.meta }}</span>
+            </span>
+          </a>
+        {% endif %}
       </li>
     {% endfor %}
-  </ol>
+  </ul>
 
   <div class="wm-label">Writing to Me</div>
   <section class="wm-sheet" aria-label="Writing to me">
-    {% for para in jm.letter.body %}
-      {{ para | markdownify }}
-    {% endfor %}
-    <div class="wm-ways">
-      <a class="wm-way" href="{{ jm.letter.form }}" target="_blank" rel="noopener">
+    <div class="wm-letter">
+      {% for para in jm.letter.body %}
+        {{ para | markdownify }}
+      {% endfor %}
+    </div>
+    <div class="wm-side">
+      <div class="wm-ways">
+        <a class="wm-way" href="{{ jm.letter.form }}" target="_blank" rel="noopener">
         <span>Fill in the form</span>
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4.5 3.5h6v6M10.5 3.5l-7 7" />
         </svg>
       </a>
-      <a class="wm-way" href="mailto:{{ mail_addr }}?subject=%5BProspective%20Student%5D%20">{{ site.data.socials.email }}</a>
+        <a class="wm-way" href="mailto:{{ mail_addr }}?subject=%5BProspective%20Student%5D%20">{{ site.data.socials.email }}</a>
+      </div>
+      <p class="wm-ps">P.S. {{ jm.letter.ps | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
     </div>
   </section>
-
-  <p class="wm-ps">
-    <b>P.S.</b> {{ jm.letter.ps | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-  </p>
 </div>
 {:/nomarkdown}
