@@ -15,7 +15,10 @@ _styles: |
 
 {% include model-editing/project-covers.liquid %}
 
+{% comment %} Not public yet: _plugins/hide-knowledge-boundaries.rb {% endcomment %}
+{% if site.data.knowledge_boundaries %}
 {% include knowledge-boundaries/project-entry.liquid %}
+{% endif %}
 
 {% comment %} Hidden for now (owner, 2026-12-01); remove this comment to bring them back.
 <link rel="stylesheet" href="{{ '/assets/css/personalization.css' | relative_url | bust_file_cache }}">
