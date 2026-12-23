@@ -4,80 +4,49 @@ lead:
   - >-
     The [STAR Group](https://ict-star.github.io/) is a small research team in the
     State Key Laboratory of AI Safety at [ICT, CAS](http://english.ict.cas.cn/).
-    We stay small on purpose: every student works directly with me—from shaping
-    the first question to revising the final sentences—rather than through layers
-    of intermediaries.
+    Every student works directly with me, from the first question to the final
+    sentences.
   - >-
-    We care less about nudging a leaderboard up by half a point than about
-    understanding *why* a model behaves the way it does, especially when a method
-    that looks solved on clean benchmarks quietly breaks in the wild.
+    We try to understand *why* a model behaves the way it does, especially when a
+    method that looks solved on clean benchmarks quietly breaks in the wild.
 
 cadence:
   - num: "01"
-    title: "Questions over tickets"
+    title: "Starting from questions"
     body: >-
       Topics grow out of shared curiosity rather than assigned engineering tasks.
-      A clean negative result that overturns a comfortable assumption is valued
-      more than a fragile positive table.
+      A clean negative result is worth more to us than a fragile positive one.
   - num: "02"
-    title: "Weekly table, open door"
+    title: "A conversation every week"
     body: >-
-      One unhurried one-on-one or small-topic discussion each week, alongside a
-      light reading table—no status-report theater. Newcomers start with our
-      [Research Handbook](https://github.com/ICT-STAR/Research-Handbook) and a
-      short [starter reading list](/reading/).
+      One-on-one or in a small group, and without hurry. We also read papers
+      together.
   - num: "03"
     title: "Thinking in the margins"
     body: >-
-      Writing is where arguments become honest. We revise manuscripts together
-      across multiple passes—questioning claims, trimming adjectives, and checking
-      every figure—before anything goes out.
+      We revise manuscripts together over several passes, going through every claim
+      and every figure before anything goes out.
     proof:
       eyebrow: "On the desk"
       title: "Annotated Drafts"
       meta: "43 real revision passes across six student papers"
       url: "/misc/annotated-drafts/"
 
-paths:
-  - role: "Ph.D. & M.S."
-    window: "May – Sept · Nov – Mar"
-    detail: >-
-      Summer Camp & Fall Recommendation (*推免直博 / 硕博连读*) and General Ph.D.
-      Admission (*申请-考核制*) through UCAS at ICT, CAS
-      (*中国科学院计算技术研究所 · AI安全全国重点实验室*).
-  - role: "Research Intern"
-    window: "Year-round · ≥ 4–6 mos"
-    detail: >-
-      Undergraduates and master’s students, on-site in Zhongguancun, Beijing (or
-      hybrid when classes require). Please plan for at least four to six months—enough
-      time to take one real question from first baseline to a finished draft.
-  - role: "Undergraduate"
-    window: "UCAS"
-    detail: >-
-      Senior thesis supervision (*本科毕设*) and early research rotations
-      (*科研实践*).
-
 letter:
-  subject: "[Prospective PhD / Intern] Your Name — a question on …"
-  intro: >-
-    You do not need a formal cover letter or generic praise of the lab. A short,
-    direct email with three things is plenty:
-  items:
-    - title: "Your context & timing."
-      body: >-
-        Attach your CV (and transcript if applying for degree admission), and note
-        which path and start window you have in mind.
-    - title: "One piece of work you stand behind."
-      body: >-
-        A paper, a small repository, a reproduction whose numbers refused to match,
-        or a technical note—anything where you went to the bottom of a problem yourself.
-    - title: "Three to five sentences on a question."
-      body: >-
-        Pick one recent paper from [our shelf](/publications/) or from the
-        [starter reading list](/reading/), and write briefly about *what still
-        bothers you*—an assumption you doubt, an evaluation gap, or an experiment
-        you would run next.
+  body:
+    - >-
+      If this sounds like a place you would enjoy, I would be glad to hear from
+      you, whether you are thinking of a Ph.D., a master’s, an internship or
+      undergraduate research. Some experience with machine learning or NLP helps. Research experience
+      is not required, and it is fine not to know yet what you want to work on.
+    - >-
+      To give you an idea of the time: undergraduates at UCAS set aside about ten
+      hours a week, and interns from elsewhere stay for six months or more.
+    - >-
+      The form below helps me understand your background and what you hope to find
+      here. It needs a Google account. If that is inconvenient, an email with your
+      CV and a few lines about your interests is just as good.
+  form: "https://forms.gle/XzqVPSyWiMixMyeg7"
   ps: >-
-    Before deciding, feel free to write to any current student on the
-    [People](/people/) page—they will give you the most candid view of day-to-day
-    life in the group.
+    You are also welcome to write to any student on the [People](/people/) page.
+    They can tell you best what day-to-day life in the group is like.

@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Working With Me page (/join/, _pages/join.md)
  * Editorial sheet: Libertinus lead, numbered cadence with red-ink margin proof,
- * booktabs paths table, and a ruled correspondence card.
+ * and a letter with the form and the address under it.
  ******************************************************************************/
 /*! purgecss start ignore */
 .wm-page {
@@ -13,7 +13,6 @@
   --wm-surface: #faf9f4;
   --wm-red: #c4473d;
   --wm-serif: "Libertinus Serif", "Libertinus Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --wm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   margin-bottom: 3rem;
 
   :where(span) {
@@ -189,71 +188,7 @@ html[data-theme="dark"] .wm-page {
   margin-left: 2px;
 }
 
-/* ---------- Booktabs Paths Table ---------- */
-.wm-paths {
-  border-top: 1.5px solid var(--wm-ink);
-  border-bottom: 1.5px solid var(--wm-ink);
-}
-
-.wm-path-head,
-.wm-path-row {
-  display: grid;
-  grid-template-columns: 9.5rem 10.5rem minmax(0, 1fr);
-  gap: 1.1rem;
-  align-items: baseline;
-}
-
-.wm-path-head {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--wm-ink);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--wm-quiet);
-}
-
-.wm-path-row {
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--wm-line);
-}
-
-.wm-path-row:last-child {
-  border-bottom: none;
-}
-
-.wm-path-role {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--wm-ink);
-}
-
-.wm-path-win {
-  font-family: var(--wm-serif);
-  font-size: 0.95rem;
-  color: var(--wm-quiet);
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-.wm-path-desc {
-  font-size: 0.91rem;
-  line-height: 1.56;
-  color: var(--wm-quiet);
-
-  p {
-    font-size: inherit;
-    line-height: inherit;
-    margin: 0;
-  }
-
-  em {
-    font-style: normal;
-    color: var(--wm-ink);
-    font-size: 0.87rem;
-  }
-}
-
-/* ---------- Ruled Correspondence Card ("Writing to Me") ---------- */
+/* ---------- Letter ("Writing to Me") ---------- */
 .wm-sheet {
   position: relative;
   background: var(--wm-paper);
@@ -261,43 +196,31 @@ html[data-theme="dark"] .wm-page {
   border-radius: 8px;
   padding: 1.45rem 1.7rem 1.55rem;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 26px -16px rgba(0, 0, 0, 0.1);
+
+  p {
+    max-width: 44rem;
+    font-family: var(--wm-serif);
+    font-size: 1.06rem;
+    line-height: 1.58;
+    color: var(--wm-ink);
+    margin: 0 0 0.85rem;
+    text-wrap: pretty;
+  }
 }
 
 html[data-theme="dark"] .wm-sheet {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -14px rgba(0, 0, 0, 0.5);
 }
 
-.wm-sheet-head {
+.wm-ways {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px dashed var(--wm-paper-edge);
+  gap: 0.7rem;
+  margin-top: 1.25rem;
 }
 
-.wm-headers {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.22rem 0.75rem;
-  font-family: var(--wm-mono);
-  font-size: 0.79rem;
-  line-height: 1.45;
-}
-
-.wm-hdr-k {
-  color: var(--wm-quiet);
-  user-select: none;
-}
-
-.wm-hdr-v {
-  color: var(--wm-ink);
-  overflow-wrap: anywhere;
-}
-
-.wm-compose {
+.wm-way {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -313,54 +236,10 @@ html[data-theme="dark"] .wm-sheet {
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.wm-compose:hover {
+.wm-way:hover {
   border-color: var(--global-theme-color);
   color: var(--global-theme-color);
   text-decoration: none;
-}
-
-.wm-sheet-intro {
-  font-family: var(--wm-serif);
-  font-size: 1.06rem;
-  line-height: 1.52;
-  color: var(--wm-ink);
-  margin: 0 0 0.95rem;
-}
-
-.wm-items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.wm-items li {
-  display: grid;
-  grid-template-columns: 1.65rem minmax(0, 1fr);
-  align-items: baseline;
-  padding: 0.45rem 0;
-}
-
-.wm-item-n {
-  font-family: var(--wm-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--wm-quiet);
-  font-variant-numeric: tabular-nums;
-}
-
-.wm-item-p {
-  font-size: 0.93rem;
-  line-height: 1.58;
-  color: var(--wm-quiet);
-
-  strong {
-    font-weight: 600;
-    color: var(--wm-ink);
-  }
-
-  a {
-    color: var(--global-theme-color);
-  }
 }
 
 .wm-ps {
@@ -385,27 +264,16 @@ html[data-theme="dark"] .wm-sheet {
 }
 
 @media (max-width: 767px) {
-  .wm-path-head {
-    display: none;
-  }
-
-  .wm-path-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.2rem;
-    padding: 0.9rem 0;
-  }
-
-  .wm-path-win {
-    font-size: 0.86rem;
-    margin-bottom: 0.15rem;
-  }
-
   .wm-sheet {
     padding: 1.2rem 1.15rem 1.3rem;
   }
 }
 
 @media (max-width: 575px) {
+  .wm-proof-arrow {
+    display: none; // it would stand alone on a line
+  }
+
   .wm-lead {
     font-size: 1.07rem;
   }
@@ -418,7 +286,7 @@ html[data-theme="dark"] .wm-sheet {
 
 @media (prefers-reduced-motion: reduce) {
   .wm-proof,
-  .wm-compose {
+  .wm-way {
     transition: none;
   }
 }

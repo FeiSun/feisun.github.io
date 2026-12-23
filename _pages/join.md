@@ -51,52 +51,20 @@ _styles: |
     {% endfor %}
   </ol>
 
-  <div class="wm-label">Paths &amp; Timing</div>
-  <div class="wm-paths" role="table" aria-label="Admissions and internship paths">
-    <div class="wm-path-head" role="row">
-      <span role="columnheader">Path</span>
-      <span role="columnheader">Window</span>
-      <span role="columnheader">Notes</span>
-    </div>
-    {% for p in jm.paths %}
-      <div class="wm-path-row" role="row">
-        <span class="wm-path-role" role="cell">{{ p.role }}</span>
-        <span class="wm-path-win" role="cell">{{ p.window }}</span>
-        <div class="wm-path-desc" role="cell">{{ p.detail | markdownify }}</div>
-      </div>
-    {% endfor %}
-  </div>
-
   <div class="wm-label">Writing to Me</div>
-  <section class="wm-sheet" aria-label="How to write a first email">
-    <div class="wm-sheet-head">
-      <div class="wm-headers">
-        <span class="wm-hdr-k">To</span>
-        <span class="wm-hdr-v">{{ site.data.socials.email }}</span>
-        <span class="wm-hdr-k">Subject</span>
-        <span class="wm-hdr-v">{{ jm.letter.subject }}</span>
-      </div>
-      <a class="wm-compose" href="mailto:{{ mail_addr }}?subject=%5BProspective%20Student%5D%20">
-        <span>Write an email</span>
+  <section class="wm-sheet" aria-label="Writing to me">
+    {% for para in jm.letter.body %}
+      {{ para | markdownify }}
+    {% endfor %}
+    <div class="wm-ways">
+      <a class="wm-way" href="{{ jm.letter.form }}" target="_blank" rel="noopener">
+        <span>Fill in the form</span>
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4.5 3.5h6v6M10.5 3.5l-7 7" />
         </svg>
       </a>
+      <a class="wm-way" href="mailto:{{ mail_addr }}?subject=%5BProspective%20Student%5D%20">{{ site.data.socials.email }}</a>
     </div>
-
-    <p class="wm-sheet-intro">{{ jm.letter.intro }}</p>
-
-    <ol class="wm-items">
-      {% for it in jm.letter.items %}
-        <li>
-          <span class="wm-item-n">{{ forloop.index }}.</span>
-          <div class="wm-item-p">
-            <strong>{{ it.title }}</strong>
-            {{ it.body | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-          </div>
-        </li>
-      {% endfor %}
-    </ol>
   </section>
 
   <p class="wm-ps">
