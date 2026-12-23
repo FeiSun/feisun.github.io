@@ -57,6 +57,7 @@
 
 
 
+
 <!-- Bootstrap & MDB -->
 <link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
 <link rel="stylesheet" href="/assets/css/mdb.min.css?62a43d1430ddb46fc4886f9d0e3b49b8">
@@ -79,7 +80,7 @@
 
   <link rel="shortcut icon" href="/assets/img/avatar.svg?25e9936cf6db84ca8ac9530624ff60bd">
 
-<link rel="stylesheet" href="/assets/css/main.css?34c420336c372147639ff58458e9aa58">
+<link rel="stylesheet" href="/assets/css/main.css?6eed77fbd697cd58b8641181daebf646">
 <link rel="canonical" href="https://ofey.me/misc/annotated-drafts/">
 
 <!-- Item morphs between the paper home, News and Pubs, and from a project card to its page -->
@@ -101,8 +102,20 @@
   </script>
 
 
+<!-- Without scripts the menu button does nothing: the menu stands open above the page -->
+<noscript>
+  <style>
+    @media (max-width: 991.98px) {
+      .navbar.fixed-top { position: static; }
+      .navbar .navbar-collapse.collapse { display: block; }
+      .navbar .navbar-toggler, .navbar .toggle-container { display: none; }
+      body.fixed-top-nav { padding-top: 0; }
+    }
+  </style>
+</noscript>
+
 <!-- Dark Mode -->
-<script src="/assets/js/theme.js?22b03ba0fcef376afc8cb4d5e4adb32c"></script>
+<script src="/assets/js/theme.js?102981a36f5f228d61064c526ff2813b"></script>
 
   <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
   <script>
@@ -308,6 +321,8 @@
             
           
             
+          
+            
               
                 
                 <li class="nav-item ">
@@ -316,8 +331,6 @@
                   </a>
                 </li>
               
-            
-          
             
           
             
@@ -486,8 +499,8 @@
 
 <!-- Load Common JS -->
 <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script>
-<script defer src="/assets/js/common.js?daa5bc21b91d32efd75d496af0994f2f"></script>
-<script defer src="/assets/js/copy_code.js?09a5e53c34430412f4d814e85a657abd" type="text/javascript"></script>
+<script defer src="/assets/js/common.js?481ddb5a93f3fcde8e0463a51cf35e0f"></script>
+<script defer src="/assets/js/copy_code.js?849813a4ae507e59f456db4132cb3785" type="text/javascript"></script>
 
 
 
@@ -509,7 +522,7 @@
 
 
   <!-- Scrolling Progress Bar -->
-  <script defer src="/assets/js/progress-bar.js?828dc388d7835e7295358a2461d029b3" type="text/javascript"></script>
+  <script defer src="/assets/js/progress-bar.js?f00c8284ef34eaef2745f60ed92cab90" type="text/javascript"></script>
 
 
 
