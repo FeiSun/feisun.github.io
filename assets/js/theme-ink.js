@@ -204,7 +204,7 @@ in vec2 corner; void main() { gl_Position = vec4(corner, 0, 1); }`;
     const transition = document.startViewTransition(() => {
       flip();
       root.classList.toggle("is-inking-day", !isNight());
-      if (isNight() === was) return; // "system" may look the same as the setting before it
+      if (isNight() === was) return; // pressed again within the same moment, it may be back where it was
       ink = painter(canvas, x, y, seed, was ? TO_DAY : toNight());
       if (ink) document.body.append(canvas);
     });

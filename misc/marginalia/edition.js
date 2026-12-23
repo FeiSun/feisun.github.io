@@ -2,12 +2,10 @@
 (() => {
   const root = document.documentElement;
   const dark = matchMedia('(prefers-color-scheme: dark)');
-  const modes = ['system', 'light', 'dark'];
   let mode;
   try { mode = localStorage.getItem('theme'); } catch {}
-  if (!modes.includes(mode)) mode = 'system';
+  if (mode !== 'light' && mode !== 'dark') mode = 'system';
   function update() {
-    root.dataset.themeSetting = mode;
     root.dataset.theme = mode === 'system' ? (dark.matches ? 'dark' : 'light') : mode;
     document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#1d1c1a' : '#fffef9';
   }
@@ -40,7 +38,8 @@
       }
     });
     bar.querySelector('#light-toggle').onclick = () => {
-      mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+      mode = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (mode === (dark.matches ? 'dark' : 'light')) mode = 'system';
       try { localStorage.setItem('theme', mode); } catch {}
       update();
     };
