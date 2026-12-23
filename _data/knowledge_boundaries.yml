@@ -29,7 +29,7 @@ papers:
     takeaway: "Errors a model repeats are a blind spot, and bigger models do not close it. A second model helps: two models rarely repeat the same error."
     title: "Too Consistent to Detect: A Study of Self-Consistent Errors in LLMs"
     authors: Hexiang Tan, Fei Sun, Sha Liu, Du Su, Qi Cao, Xin Chen, Jingang Wang, Xunliang Cai, Yuanzhuo Wang, Huawei Shen & Xueqi Cheng
-    links: [[Paper, "https://aclanthology.org/2025.emnlp-main.238/"], [Code, "https://github.com/Tan-Hexiang/TooConsistent-to-Detect"]]
+    links: [[Paper, "https://aclanthology.org/2025.emnlp-main.238/"], [Code, "https://github.com/Tan-Hexiang/Too-Consistent-to-Detect"]]
   - id: blinded
     layout: stack
     problem: "To answer a question, a system can hand the model a retrieved passage, a passage a model wrote, or both. Sometimes the two disagree, and only one is right."
