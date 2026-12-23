@@ -75,6 +75,7 @@
   {% endfor %}
 </div>
 {% include news_marks_script.liquid %}
+<script defer src="{{ '/assets/js/follow.js' | relative_url | bust_file_cache }}"></script>
 {% else %}
   <p>No news so far...</p>
 {% endif %}

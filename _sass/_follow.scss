@@ -1,0 +1,97 @@
+/*******************************************************************************
+ * What is pressed goes along to where it leads (assets/js/follow.js), such as the
+ * marks of Figure 1 on News.
+ ******************************************************************************/
+
+$follow: cubic-bezier(0.77, 0, 0.175, 1);
+
+.nf-ref {
+  position: relative;
+}
+
+.nf-here {
+  position: absolute;
+  top: 0.55em;
+  left: -21px;
+
+  @media (max-width: 900px) {
+    left: -12px;
+  }
+
+  // so that Back takes it along
+  .nf-ref:not(:target) > & {
+    display: none;
+  }
+}
+
+// what is fixed to the screen does not slide with the page
+html.is-following #progress {
+  view-transition-name: follow-progress;
+}
+
+html.is-following #back-to-top {
+  view-transition-name: follow-top;
+}
+
+html.is-following::view-transition-group(*) {
+  animation-duration: 0.56s;
+  animation-timing-function: $follow;
+}
+
+html.is-following::view-transition-group(follow-piece) {
+  z-index: 5;
+}
+
+html.is-following::view-transition-image-pair(follow-piece) {
+  animation: follow-hop 0.56s ease-in-out both;
+}
+
+html.is-following::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: follow-out 0.56s $follow both;
+}
+
+html.is-following::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: follow-in 0.56s $follow both;
+}
+
+html.is-far::view-transition-old(root) {
+  animation: follow-far-out 0.22s ease-out both;
+}
+
+html.is-far::view-transition-new(root) {
+  animation: follow-far-in 0.3s 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes follow-hop {
+  45% {
+    transform: scale(var(--follow-hop));
+  }
+}
+
+@keyframes follow-out {
+  to {
+    transform: translateY(calc(-1 * var(--follow-by)));
+  }
+}
+
+@keyframes follow-in {
+  from {
+    transform: translateY(var(--follow-by));
+  }
+}
+
+@keyframes follow-far-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--follow-by)));
+  }
+}
+
+@keyframes follow-far-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--follow-by));
+  }
+}
