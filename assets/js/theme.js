@@ -8,15 +8,17 @@ let toggleThemeSetting = () => {
   setThemeSetting(theme == system ? "system" : theme);
 };
 
-// The setting where the browser refuses storage: it then lasts as long as the page.
-let unsavedTheme = "system";
+// The setting where the browser refuses to store it: it then lasts as long as the page.
+let unsavedTheme = null;
 
 // Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
-  unsavedTheme = themeSetting;
   try {
     localStorage.setItem("theme", themeSetting);
-  } catch {}
+    unsavedTheme = null;
+  } catch {
+    unsavedTheme = themeSetting;
+  }
 
   applyTheme();
 };
@@ -210,7 +212,7 @@ let transTheme = () => {
 let determineThemeSetting = () => {
   let themeSetting = unsavedTheme;
   try {
-    themeSetting = localStorage.getItem("theme");
+    themeSetting ??= localStorage.getItem("theme");
   } catch {}
   if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
     themeSetting = "system";

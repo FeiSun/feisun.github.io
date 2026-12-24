@@ -543,3 +543,10 @@
     transition: none;
   }
 }
+
+@media print {
+  .pc-card,
+  .pc-fly {
+    display: none;
+  }
+}

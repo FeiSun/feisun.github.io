@@ -79,17 +79,24 @@
       keyButton.click();
     });
     const head = make("slip-line slip-head", make("nc mx", `@${type}{`), make("slip-whole", keyButton, make("p mx", ",")));
+    let saying;
     keyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(key);
       } catch {
         return getSelection().selectAllChildren(keyButton);
       }
-      head.querySelector(".slip-said")?.remove();
-      const said = make("slip-said", "copied");
-      said.setAttribute("role", "status");
-      head.append(said);
-      setTimeout(() => said.remove(), 1600);
+      // seen beside the key, but no part of the text, which may be selected meanwhile (_bib_slip.scss)
+      const figure = head.closest("figure");
+      const status = figure.querySelector(".slip-status") ?? figure.appendChild(make("slip-status sr-only"));
+      const say = (said) => {
+        head.classList.toggle("is-said", said);
+        status.textContent = said ? "copied" : "";
+      };
+      status.setAttribute("role", "status");
+      clearTimeout(saying);
+      say(true);
+      saying = setTimeout(say, 1600, false);
     });
 
     const lines = fields.map(({ name, words, open, close }) => {
@@ -316,20 +323,23 @@
   const shown = new WeakSet(); // abstracts that have had it: from then on the text is there at once
   const ribbons = new WeakMap(); // panel → what ends its ribbon
 
-  function characters(root) {
+  // at most `most` of the characters, spread evenly, and where they stand
+  function characters(root, most = Infinity) {
     const found = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const range = document.createRange();
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      for (const { 0: char, index } of node.data.matchAll(/\S/gu)) {
-        range.setStart(node, index);
-        range.setEnd(node, index + char.length);
-        const box = range.getBoundingClientRect();
-        found.push({ char, x: box.left + box.width / 2, y: box.top + box.height / 2 });
-      }
+      for (const { 0: char, index } of node.data.matchAll(/\S/gu)) found.push({ node, char, index });
     }
-    return found;
+    const range = document.createRange();
+    const step = Math.max(1, found.length / most);
+    return Array.from({ length: Math.min(found.length, most) }, (unused, i) => {
+      const { node, char, index } = found[Math.floor(i * step)];
+      range.setStart(node, index);
+      range.setEnd(node, index + char.length);
+      const box = range.getBoundingClientRect();
+      return { char, x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    });
   }
 
   // A ribbon of loose characters, as on the way out of the Marginalia typewriter. A line can be read
@@ -347,13 +357,10 @@
     const block = text.getBoundingClientRect();
     // the sheet is still on its way out: count from where it will lie
     const down = panel.getBoundingClientRect().top + parseFloat(getComputedStyle(sheet).marginTop) - sheet.getBoundingClientRect().top;
-    const all = characters(text);
     const sources = characters(title);
-    const letters = [];
-    for (let i = 0; i < all.length; i += Math.max(1, all.length / MOST)) {
-      const to = all[Math.floor(i)];
-      const from = sources[(letters.length * 7) % sources.length];
-      letters.push({
+    const letters = characters(text, MOST).map((to, i) => {
+      const from = sources[(i * 7) % sources.length];
+      return {
         from: { char: from.char, x: from.x - base.left, y: from.y - base.top },
         to: { char: to.char, x: to.x - base.left, y: to.y + down - base.top },
         lands: FIRST + (SETTLE * (to.y - block.top)) / block.height + Math.random() * 60,
@@ -362,13 +369,12 @@
         big: 0.8 + Math.random() * 0.6,
         sign: SIGNS[Math.floor(Math.random() * SIGNS.length)],
         red: Math.random() < 0.12,
-      });
-    }
+      };
+    });
 
     const style = getComputedStyle(text);
     const small = parseFloat(style.fontSize);
     const large = parseFloat(getComputedStyle(title).fontSize);
-    const red = style.getPropertyValue("--slip-red");
     const canvas = document.createElement("canvas");
     canvas.className = "slip-ribbon";
     canvas.ariaHidden = "true";
@@ -380,51 +386,79 @@
     }
     entry.append(canvas);
     const pen = canvas.getContext("2d");
-    pen.textAlign = "center";
-    pen.textBaseline = "middle";
+    const body = large * 1.4 * scale; // the largest a character gets
+    let look;
+    let type;
 
-    function draw(time) {
-      const front = ((time - FIRST) / SETTLE) * 100;
-      text.style.maskImage = text.style.webkitMaskImage = `linear-gradient(#000 ${front - 1}%, transparent ${front + 5}%)`;
-      pen.resetTransform();
-      pen.clearRect(0, 0, canvas.width, canvas.height);
-      for (const { from, to, lands, lane, turn, big, sign, red: marked } of letters) {
-        const t = (time - lands + FLIGHT) / FLIGHT;
-        if (t <= 0 || t > 1.12) continue;
-        const way = clamp(t);
-        const air = Math.sin(Math.PI * way);
-        const loose = way >= 0.2 && way < 0.76;
-        const x = from.x + (to.x - from.x) * smooth(clamp((way - 0.1) / 0.9)) + air * 46 * Math.sin(way * 5 + time / 260 + lane);
-        const y = from.y + (to.y - from.y) * smooth(way) + air * lane * 54;
-        const px = Math.round((large + (small - large) * smooth(way)) * (1 + (big - 1) * air) * 2) / 2; // few sizes, so that fonts are kept
-        pen.globalAlpha = way < 0.12 ? way / 0.12 : t > 1 ? 1 - (t - 1) / 0.12 : 0.9;
-        pen.fillStyle = marked && way < 0.94 ? red : style.color;
-        pen.font = loose ? `600 ${px}px "Libertinus Serif", Georgia, serif` : `${way < 0.2 ? 600 : 400} ${px}px Poppins, sans-serif`;
-        pen.setTransform(scale, 0, 0, scale, x * scale, y * scale);
-        pen.rotate(turn * air);
-        pen.fillText(loose ? sign : way < 0.2 ? from.char : to.char, 0, 0);
-      }
-    }
+    // A veil in the sheet's colour goes down off the text. It is only moved; the text is painted once.
+    const veil = make("slip-veil", make(""));
+    veil.ariaHidden = "true";
+    text.append(veil);
+    const total = FIRST + SETTLE + 160;
+    const edge = (time) => ({ transform: `translateY(${((time - FIRST) / SETTLE - 0.01) * block.height}px)` });
+    const clock = veil.firstChild.animate([edge(0), edge(total)], { duration: total, fill: "forwards" });
 
-    let time = 0;
-    let last;
     let frame;
     const end = () => {
       cancelAnimationFrame(frame);
       canvas.remove();
-      text.style.maskImage = text.style.webkitMaskImage = "";
+      veil.remove();
       ribbons.delete(panel);
     };
-    const step = (now) => {
-      time += Math.min(50, now - (last ?? now)); // a slow frame holds it up, it does not skip
-      last = now;
-      if (time > FIRST + SETTLE + 160) return end();
-      draw(time);
-      frame = requestAnimationFrame(step);
+    const draw = () => {
+      // set again when the signs' font has come, or in the other theme's ink
+      const now = `${style.color} ${document.fonts.check('600 1em "Libertinus Serif"', SIGNS)}`;
+      if (look !== now) type = cast(letters, [style.color, style.getPropertyValue("--slip-red")], body);
+      look = now;
+      const { sheet, cell, places } = type;
+      const time = clock.currentTime ?? 0; // real time: after a slow frame it skips, the text is not kept back
+      pen.resetTransform();
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      for (const { from, to, lands, lane, turn, big, sign, red } of letters) {
+        const t = (time - lands + FLIGHT) / FLIGHT;
+        if (t <= 0 || t > 1.12) continue;
+        const way = clamp(t);
+        const air = Math.sin(Math.PI * way);
+        const x = from.x + (to.x - from.x) * smooth(clamp((way - 0.1) / 0.9)) + air * 46 * Math.sin(way * 5 + time / 260 + lane);
+        const y = from.y + (to.y - from.y) * smooth(way) + air * lane * 54;
+        const px = (large + (small - large) * smooth(way)) * (1 + (big - 1) * air);
+        const ink = red && way < 0.94 ? 1 : 0;
+        const [left, top] = places.get(way < 0.2 ? `a${ink}${from.char}` : way < 0.76 ? `b${ink}${sign}` : `c${ink}${to.char}`);
+        const cos = ((px * scale) / body) * Math.cos(turn * air);
+        const sin = ((px * scale) / body) * Math.sin(turn * air);
+        pen.globalAlpha = way < 0.12 ? way / 0.12 : t > 1 ? 1 - (t - 1) / 0.12 : 0.9;
+        pen.setTransform(cos, sin, -sin, cos, x * scale, y * scale);
+        pen.drawImage(sheet, left, top, cell, cell, -cell / 2, -cell / 2, cell, cell);
+      }
+      frame = requestAnimationFrame(draw);
     };
     ribbons.set(panel, end);
-    draw(0);
-    frame = requestAnimationFrame(step);
+    clock.onfinish = end;
+    draw();
+  }
+
+  // Every character the ribbon needs, set once in each ink: drawing text anew in every frame is slow.
+  function cast(letters, inks, body) {
+    const faces = { a: "600 # Poppins, sans-serif", b: '600 # "Libertinus Serif", Georgia, serif', c: "400 # Poppins, sans-serif" };
+    const keys = new Set();
+    letters.forEach(({ from, to, sign, red }) =>
+      (red ? [0, 1] : [0]).forEach((ink) => [`a${ink}${from.char}`, `b${ink}${sign}`, `c${ink}${to.char}`].forEach((key) => keys.add(key)))
+    );
+    const cell = Math.ceil(body * 1.5);
+    const row = Math.floor(2048 / cell);
+    const sheet = document.createElement("canvas");
+    sheet.width = row * cell;
+    sheet.height = Math.ceil(keys.size / row) * cell;
+    const pen = sheet.getContext("2d");
+    pen.textAlign = "center";
+    pen.textBaseline = "middle";
+    const places = new Map([...keys].sort().map((key, i) => [key, [(i % row) * cell, Math.floor(i / row) * cell]]));
+    places.forEach(([left, top], key) => {
+      pen.font = faces[key[0]].replace("#", `${body}px`);
+      pen.fillStyle = inks[key[1]];
+      pen.fillText(key.slice(2), left + cell / 2, top + cell / 2);
+    });
+    return { sheet, cell, places };
   }
 
   // ---------------------------------------------------------------- a sheet drawn out and put back
@@ -454,6 +488,11 @@
       if (!panel.matches("li .hidden")) return;
       const open = panel.classList.contains("open");
       if (open === /\bopen\b/.test(oldValue)) return;
+      // out of reach from the press on, though it is seen until it has moved back
+      if (!open && panel.contains(document.activeElement)) {
+        panel.parentElement.querySelector(`.links button.${panel.classList[0]}`)?.focus({ preventScroll: true });
+      }
+      panel.inert = !open;
       const record = panel.querySelector("figure code");
       if (open && record) setRecord(record);
       ribbons.get(panel)?.(); // closed on its way: the text is whole again
@@ -470,6 +509,8 @@
       if (open) ribbon(panel);
     });
   }).observe(publications, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["class"] });
+
+  publications.addEventListener("notcopied", ({ target }) => target.closest("figure")?.querySelector(".slip-stamp")?.remove());
 
   // Worn rubber: a few patches of the frame take no ink, and the letters have a rough edge.
   publications.addEventListener("copied", (event) => {

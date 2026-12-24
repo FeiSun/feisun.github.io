@@ -155,12 +155,13 @@
       {%- if entry.note %}<span class="pub-note">{{ entry.note | strip }}</span>{% endif -%}
     </div>
 
-    <!-- Links -->
+    <!-- Links: their names say which paper they are of -->
+    {%- assign paper_title = entry.title | strip_html | strip | escape %}
     <div class="links">
       {%- if entry.abstract -%}
-        <button type="button" class="abstract" aria-expanded="false">Abs</button>
+        <button type="button" class="abstract" aria-expanded="false" aria-label="Abs: {{ paper_title }}">Abs</button>
       {%- endif -%}
-      <button type="button" class="bibtex" aria-expanded="false">Bib</button>
+      <button type="button" class="bibtex" aria-expanded="false" aria-label="Bib: {{ paper_title }}">Bib</button>
       {%- if entry.review -%}
         {%- if entry.review contains '://' -%}
           <a href="{{ entry.review }}" target="_blank" rel="noopener">Review</a>
@@ -173,9 +174,9 @@
       {%- endif -%}
       {%- if entry.pdf -%}
         {%- if entry.pdf contains '://' -%}
-          <a href="{{ entry.pdf }}">PDF</a>
+          <a href="{{ entry.pdf }}" aria-label="PDF: {{ paper_title }}">PDF</a>
         {%- else -%}
-          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>
+          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" aria-label="PDF: {{ paper_title }}">PDF</a>
         {%- endif -%}
       {%- endif -%}
       {%- if entry.slides -%}

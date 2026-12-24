@@ -214,15 +214,6 @@
     if (topic) takeOut(bookOf(topic), animate);
     shelf.classList.toggle("is-filtered", !!topic);
     status.textContent = topic ? bookOf(topic).getAttribute("aria-label") : "All papers";
-    // the address carries the topic, so it can be shared
-    const url = new URL(location.href);
-    if (topic) {
-      url.searchParams.set("topic", topic);
-      url.hash = "";
-    } else {
-      url.searchParams.delete("topic");
-    }
-    history.replaceState(history.state, "", url);
     clearTimeout(timer);
     fades.forEach((animation) => animation.cancel());
     fades = [];
@@ -237,20 +228,41 @@
     timer = setTimeout(settle, leaving.length ? 130 : 0);
   }
 
-  // a link to one paper always shows it
-  function showTarget() {
-    const target = [...document.querySelectorAll(".publications .pub")].find((pub) => "#" + pub.id === location.hash);
-    if (target && target.closest("li[hidden]")) {
-      select("", false);
-      target.scrollIntoView();
+  // the address carries the topic, so it can be shared
+  function address(topic) {
+    const url = new URL(location.href);
+    if (topic) {
+      url.searchParams.set("topic", topic);
+      url.hash = "";
+    } else {
+      url.searchParams.delete("topic");
     }
+    history.replaceState(history.state, "", url);
+  }
+
+  function choose(topic) {
+    address(topic);
+    select(topic);
+  }
+
+  // The list as the address has it, on arrival and after Back: its topic, unless it links to a paper
+  // outside that topic. A link to one paper always shows it.
+  function follow() {
+    const before = current;
+    const asked = bookOf(new URLSearchParams(location.search).get("topic"));
+    const target = [...document.querySelectorAll(".publications .pub")].find((pub) => "#" + pub.id === location.hash);
+    const fits = asked && (!target || has(target.closest("li"), asked.dataset.topic));
+    if (asked && !fits) address("");
+    if (fits && !target && asked.dataset.topic !== before) asked.scrollIntoView({ block: "nearest", inline: "nearest" });
+    select(fits ? asked.dataset.topic : "", false);
+    if (target && current !== before) target.scrollIntoView();
   }
 
   shelf.addEventListener("click", (event) => {
     const book = event.target.closest(".ps-book");
     if (book) {
       book.scrollIntoView({ block: "nearest", inline: "nearest" });
-      select(current === book.dataset.topic ? "" : book.dataset.topic);
+      choose(current === book.dataset.topic ? "" : book.dataset.topic);
     }
   });
   // in the capture phase, before the handler that closes the menu on the same key
@@ -259,16 +271,10 @@
     (event) => {
       if (event.key !== "Escape" || !current) return;
       if (document.querySelector(".dropdown-menu.show, .navbar-collapse.show")) return;
-      select("");
+      choose("");
     },
     true
   );
-  window.addEventListener("hashchange", showTarget);
-
-  // a shared link opens on its topic; a link to one paper goes to the paper
-  const asked = bookOf(new URLSearchParams(location.search).get("topic"));
-  if (asked && !location.hash) {
-    asked.scrollIntoView({ block: "nearest", inline: "nearest" });
-    select(asked.dataset.topic, false);
-  }
+  window.addEventListener("popstate", follow); // also comes with a change of the hash
+  follow();
 })();

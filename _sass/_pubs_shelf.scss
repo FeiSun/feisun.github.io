@@ -122,7 +122,7 @@ html[data-theme="dark"] .ps-marks i { background: var(--mark-dark); }
   .ps-vol, .ps-vol.is-settling, .ps-vol:has([aria-pressed="true"]), .ps-book { transition: none !important; }
 }
 @media print {
-  .ps, .ps-marks { display: none !important; }
+  .ps, .ps-marks, .publications .links button { display: none !important; }
   .ps ~ article .publications li[data-topics][hidden] { display: list-item !important; }
   .ps ~ article .publications ol.bibliography[hidden] { display: block !important; }
   .ps ~ article .publications h2.bibliography[hidden] { display: flex !important; }

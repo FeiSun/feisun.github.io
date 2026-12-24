@@ -24,6 +24,13 @@ function addCopyButton(codeBlock) {
     copyButton.innerText = "Copy";
     copyButton.innerHTML = copyIcon;
 
+    var reset;
+    function rest() {
+      clearTimeout(reset);
+      copyButton.ariaLabel = "Copy code to clipboard";
+      copyButton.innerHTML = copyIcon;
+    }
+
     // get code from code block and copy to clipboard
     copyButton.addEventListener("click", async function () {
       // check if code block has line numbers
@@ -44,18 +51,16 @@ function addCopyButton(codeBlock) {
       } catch {
         // refused: the text is selected instead, ready for the keyboard
         getSelection().selectAllChildren(codeBlock.querySelector("pre:not(.lineno)") || codeBlock.querySelector("code"));
+        rest(); // nothing is left of an earlier copy that worked
+        copyButton.dispatchEvent(new CustomEvent("notcopied", { bubbles: true }));
         copyButton.ariaLabel = "Not copied. The text is selected: copy it with the keyboard";
         return;
       }
       copyButton.dispatchEvent(new CustomEvent("copied", { bubbles: true }));
+      clearTimeout(reset);
       copyButton.ariaLabel = "Copied";
       copyButton.innerHTML = copiedIcon;
-      var waitFor = 3000;
-
-      setTimeout(function () {
-        copyButton.ariaLabel = "Copy code to clipboard";
-        copyButton.innerHTML = copyIcon;
-      }, waitFor);
+      reset = setTimeout(rest, 3000);
     });
 
     // create wrapper div

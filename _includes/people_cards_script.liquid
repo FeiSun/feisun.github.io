@@ -135,7 +135,7 @@
   addEventListener('load',function(){ place(); tiles.forEach(fetchIn) });
   /* what only a card shows is fetched when a pointer, a finger or the focus comes to its photo, before the card opens */
   ['pointerover','focusin'].forEach(function(n){ root.addEventListener(n,function(e){ var t=e.target.closest('.pc-t'); if(t) fetchIn(store.querySelector('[data-for="'+CSS.escape(t.dataset.id)+'"]')) }) });
-  function fromHash(){ var t=location.hash&&tile(decodeURIComponent(location.hash.slice(1))); if(t){ show(t,true); setTimeout(reveal,80) } else if(pinned&&!location.hash) hide() }
+  function fromHash(){ var t=null; try{ t=location.hash&&tile(decodeURIComponent(location.hash.slice(1))) }catch(e){} if(t){ show(t,true); setTimeout(reveal,80) } else if(pinned) hide() }
   addEventListener('hashchange',fromHash); fromHash();
 })();
 </script>

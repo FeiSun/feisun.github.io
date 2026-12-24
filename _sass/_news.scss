@@ -134,7 +134,7 @@
 .nw-row.is-on .nw-date,
 .nw-row:target .nw-date { color: var(--nw-ink); }
 .nw-text,
-.nf-text { font-size: 0.95rem; line-height: 1.6; }
+.nf-text { font-size: 0.95rem; line-height: 1.6; overflow-wrap: break-word; }
 .nw-text strong,
 .nf-text strong { font-weight: 600; }
 .nw-thanks { color: var(--nw-quiet); }
@@ -191,6 +191,7 @@
 }
 .nf-lane {
   position: relative;
+  container-type: inline-size;
   height: 2.2rem;
   border-right: 1px solid var(--nw-line);
   background-image: linear-gradient(to right, var(--nw-line) 1px, transparent 1px);
@@ -210,12 +211,12 @@
 }
 .nf-months {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   padding: 0.4rem 0 0.45rem;
 }
 .nf-months span {
   text-align: center;
-  font-size: 0.7rem;
+  font-size: min(0.7rem, 1.95vw); // twelve in a row, also in a large default font
   line-height: 1;
   color: var(--nw-quiet);
 }
@@ -228,7 +229,9 @@
 }
 .nf-mark--up { top: calc(50% - 10px); }
 .nf-mark--down { top: calc(50% + 10px); }
-.nf-mark::after { content: ""; position: absolute; inset: -6px -3px; }
+// --gap: how far the mark before it at its height is, in % of the line; they part in the middle
+.nf-mark::after { content: ""; position: absolute; inset: -6px max(-3px, 4.5px - var(--gap) * 0.5cqw) -6px -3px; }
+.nf-mark.nw-g--award::after { rotate: -45deg; }
 // neighbours at two heights: each keeps to its own half, also while one is enlarged
 .nf-mark:has(+ .nf-mark--up)::after,
 .nf-mark--up + .nf-mark::after { top: -0.5px; }
@@ -283,7 +286,7 @@
 
 @media (max-width: 575px) {
   .nf-row { grid-template-columns: 2.6rem minmax(0, 1fr); }
-  .nf-months span { font-size: 0.62rem; }
+  .nf-months span { font-size: min(0.62rem, 3.1vw); }
   .nf-ref { grid-template-columns: 2rem 2.9rem minmax(0, 1fr); gap: 0.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {

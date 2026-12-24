@@ -140,7 +140,8 @@ html[data-theme="dark"] .publications {
     }
   }
 
-  code .slip-said {
+  code .slip-head.is-said::after {
+    content: "copied";
     margin-left: 1.2ch;
     color: var(--slip-red);
     font: 600 0.74rem "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
@@ -193,7 +194,21 @@ html[data-theme="dark"] .publications {
 }
 
 .slip-text {
+  position: relative;
   display: block;
+}
+
+.slip-veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  > span {
+    display: block;
+    height: 160%; // it begins half the text's height above it
+    background: linear-gradient(transparent, var(--slip) 3.75%); // 6% of the text
+  }
 }
 
 .slip-ribbon {

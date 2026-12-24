@@ -30,19 +30,22 @@
               {% assign nf_gap_up = nf_raised | minus: nf_x %}
               {% assign nf_gap_down = nf_lowered | minus: nf_x %}
               {% assign nf_level = '' %}
+              {% assign nf_room = nf_gap %}
               {% if nf_gap >= 3.6 or nf_gap >= nf_gap_up and nf_gap >= nf_gap_down %}
                 {% assign nf_line = nf_x %}
               {% elsif nf_gap_up >= 3.6 or nf_gap_up >= nf_gap_down %}
                 {% assign nf_level = ' nf-mark--up' %}
                 {% assign nf_raised = nf_x %}
+                {% assign nf_room = nf_gap_up %}
               {% else %}
                 {% assign nf_level = ' nf-mark--down' %}
                 {% assign nf_lowered = nf_x %}
+                {% assign nf_room = nf_gap_down %}
               {% endif %}
               <a
                 class="nf-mark{{ nf_level }} nw-g nw-g--{{ item.kind | default: 'paper' }}"
                 href="#{{ item.slug }}"
-                style="left: {{ nf_x }}%"
+                style="left: {{ nf_x }}%; --gap: {{ nf_room | round: 1 }}"
                 title="[{{ nf_n }}] {{ item.date | date: '%b %-d' }}"
                 tabindex="{% if nf_n == nf_news.size %}0{% else %}-1{% endif %}"
               ></a>

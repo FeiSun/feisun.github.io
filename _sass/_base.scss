@@ -251,6 +251,12 @@ ul.task-list input[type="checkbox"] {
 }
 
 // Navbar customization
+// Its breakpoints are in em and its sizes in rem, here and in bootstrap.min.css, so that a larger
+// default font folds the menu in time instead of pushing its end off the screen.
+
+.navbar > .container {
+  max-width: calc($max-content-width / 16px * 1rem);
+}
 
 .navbar {
   box-shadow: none;
@@ -413,23 +419,29 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-// An open menu taller than the screen, as on a phone held sideways, scrolls below the 60px bar.
-@media (max-height: 439px) {
+// An open menu taller than the screen, as on a phone held sideways, scrolls below the bar.
+@media (max-height: 27.44em) {
   .navbar-collapse.show {
-    max-height: calc(100dvh - 60px);
+    max-height: calc(100dvh - 3.75rem);
     overflow-y: auto;
   }
 }
 
 // Name, icons and menu button stay in one row on a narrow phone.
-@media (max-width: 374.98px) {
+@media (max-width: 23.43em) {
   .navbar .navbar-brand.social {
     margin-right: 0;
   }
 }
 
-@media (max-width: 349.98px) {
+@media (max-width: 21.87em) {
   .navbar .navbar-brand.social > strong {
+    display: none;
+  }
+}
+
+@media (max-width: 18.99em) {
+  .navbar .navbar-brand.social {
     display: none;
   }
 }
@@ -448,6 +460,30 @@ ul.task-list input[type="checkbox"] {
   .svg-icon {
     display: block;
   }
+}
+
+// Seen only when Tab comes to it, first on every page.
+.skip-link {
+  position: fixed;
+  top: -6rem;
+  left: 1rem;
+  z-index: 1040;
+  padding: 0.5rem 1rem;
+  background-color: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color);
+  transition: none;
+
+  &:focus {
+    top: 0.5rem;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+#main {
+  scroll-margin-top: 6.5rem;
 }
 
 // Social (bottom)
