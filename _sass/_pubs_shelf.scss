@@ -84,6 +84,11 @@ html[data-theme="dark"] .ps-sheet { background: #dedacd; box-shadow: 0 0 0 1px #
 .ps-cover { position: absolute; left: var(--spine); top: 0; width: var(--cover); height: var(--tall); overflow: hidden; border-radius: 0 4px 3px 0; background: var(--cloth); color: var(--foil); box-shadow: inset -1px 0 1px color-mix(in srgb, #fff 20%, transparent), inset 0 1px 1px color-mix(in srgb, #fff 20%, transparent), inset 0 -1px 2px #0005; transform: rotateY(90deg); transform-origin: 0 50%; backface-visibility: hidden; }
 .ps-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0006, #0001 4%, #0004 6.5%, #fff2 8.5%, transparent 12%), repeating-linear-gradient(0deg, transparent 0 2px, #fff1 2px 3px), repeating-linear-gradient(91deg, #1d160710 0 1px, transparent 1px 3px); }
 .ps-cover i { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, #fff2 60%, transparent 78%); }
+/* at rest: spine and cover on their own (flatten() in pubs-shelf.js) */
+.ps-turn.is-set { perspective: none; }
+.is-set .ps-solid { transform: none !important; transform-style: flat; }
+.is-set .ps-side.ps-book { transform: var(--edge); transform-origin: 100% 0; }
+.is-set .ps-cover { transform: var(--edge) rotateY(90deg); transform-origin: 0 0; }
 .ps-foot { position: absolute; left: -4px; right: -10px; bottom: -7px; height: 15px; opacity: 0; background: radial-gradient(closest-side, #0008, transparent); filter: blur(2px); }
 .ps .ps-cover .ps-face { inset: 14px 14px 14px 22px; z-index: 0; }
 .ps .ps-cover .ps-title { inset: 0 14px 34% 22px; writing-mode: horizontal-tb; font-size: 1.42rem; line-height: 1.16; text-align: center; }

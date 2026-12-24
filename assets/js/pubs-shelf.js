@@ -87,6 +87,24 @@
     return (stands * weights) / (total - stands);
   }
 
+  // Once it stands, spine and cover each get the whole view, perspective included, as a matrix of
+  // their own. It looks the same, but WebKit's picture of the page for a view transition knows no
+  // space: it lost the cover. It also drops the perspective, so the matrix is exact, and 1 deep, at
+  // the edge the two share.
+  function flatten({ box, z, degrees }) {
+    const { width, height } = getComputedStyle(box);
+    const spine = parseFloat(box.style.getPropertyValue("--spine"));
+    const tall = parseFloat(box.style.getPropertyValue("--tall"));
+    const x = parseFloat(width) * 0.5 - spine;
+    const y = parseFloat(height) * 0.42 - (parseFloat(height) - tall); // the eye, seen from the top of that edge
+    const edge = new DOMMatrix(
+      `translate(${x}px, ${y}px) perspective(1500px) translate(${-x - spine}px, ${tall - y}px) ${pose(z, 0, -degrees)} translate(${spine}px, ${-tall}px)`
+    );
+    const deep = edge.m44;
+    box.style.setProperty("--edge", `matrix3d(${[...edge.toFloat64Array()].map((n) => (n / deep).toFixed(9)).join(",")})`);
+    box.classList.add("is-set");
+  }
+
   function takeOut(book, animate) {
     if (calm.matches || book.matches(".ps-draft")) return;
     const vol = book.parentElement;
@@ -97,6 +115,7 @@
     vol.style.setProperty("--room", share(vol, copy.stands).toFixed(2));
     vol.style.setProperty("--turn", ms * 0.8 + "ms");
     vol.classList.add("is-turned");
+    copy.box.classList.remove("is-set");
     const from = getComputedStyle(solid).transform;
     solid.getAnimations().forEach((animation) => animation.cancel());
     solid
@@ -112,6 +131,7 @@
       )
       .finished.then(
         () => {
+          flatten(copy);
           // on a phone the shelf is wider than the screen: the cover comes into view
           const cover = copy.box.getBoundingClientRect();
           const view = lane.getBoundingClientRect();
@@ -146,6 +166,7 @@
     const vol = book.parentElement;
     const copy = turned.get(vol);
     if (!copy) return;
+    copy.box.classList.remove("is-set");
     const from = getComputedStyle(copy.solid).transform;
     vol.style.setProperty("--turn", "340ms");
     vol.classList.remove("is-turned");

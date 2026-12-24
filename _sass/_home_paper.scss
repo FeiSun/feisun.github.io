@@ -346,6 +346,7 @@ html[data-theme="dark"] :is(.home-pa, .pa-foot) {
   }
 
   .pa-photo.is-turned .pa-photo-print { transform: rotateY(180deg); }
+  .pa-photo.is-turned .pa-photo-back { visibility: visible; }
 
   img, .pa-photo-back { border-radius: 4px; }
 
@@ -370,6 +371,10 @@ html[data-theme="dark"] :is(.home-pa, .pa-foot) {
     place-items: center;
     padding: 0 8% 14%; // text a little above the middle
     transform: rotateY(180deg);
+    // WebKit's picture of the page for a view transition ignores backface-visibility.
+    // The transition keeps the back there until the photo has turned round again.
+    visibility: hidden;
+    transition: visibility 520ms;
     background: #f6f1e5;
     color: #34435e; // blue-black ink
     font: italic clamp(0.95rem, 2vw, 1.3rem)/1.45 var(--pa-serif);
