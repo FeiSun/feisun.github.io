@@ -35,7 +35,9 @@ function addCopyButton(codeBlock) {
       } else {
         // if (codeBlock.querySelector('code')) {
         // get code from code block when line numbers are not displayed
-        var code = codeBlock.querySelector("code").innerText.trim();
+        // a BibTeX record is set in columns (bib-slip.js) and keeps its source beside it
+        var source = codeBlock.querySelector("code");
+        var code = source.dataset.copy || source.innerText.trim();
       }
       try {
         await window.navigator.clipboard.writeText(code);

@@ -1,5 +1,6 @@
 /*******************************************************************************
- * Bib on a slip of paper, and the stamp it gets when it is copied (assets/js/bib-slip.js)
+ * Bib and Abs on a sheet of paper, the words on their way into it, and the stamp it gets when it is
+ * copied (assets/js/bib-slip.js)
  ******************************************************************************/
 
 .publications {
@@ -40,16 +41,57 @@ html[data-theme="dark"] .publications {
   max-height: none;
 }
 
-.publications ol.bibliography li .bibtex.hidden figure.highlight {
-  position: relative;
-  margin: 10px 8px 18px 0;
-  padding: 0;
-  overflow: visible;
+%sheet {
   border-radius: 2px;
   background: var(--slip);
   box-shadow:
     0 1px 1px rgba(var(--slip-cast), 0.1),
     0 8px 14px -9px rgba(var(--slip-cast), 0.32);
+}
+
+.publications ol.bibliography li .abstract.hidden > p {
+  @extend %sheet;
+  margin: 10px 8px 18px 0;
+  padding: 18px 26px 20px 22px;
+  color: var(--slip-ink);
+  font-size: 0.92rem; // as the authors above it
+  line-height: 1.65;
+  text-align: left;
+
+  @media (max-width: 575.98px) {
+    padding: 16px 16px 18px;
+  }
+}
+
+// words are on their way: they may leave the panel, and must not take the press meant for Bib
+.publications ol.bibliography li .bibtex.hidden.is-out {
+  position: relative;
+  z-index: 3;
+  display: flow-root;
+  max-height: none;
+  overflow: visible;
+  content-visibility: visible;
+  pointer-events: none;
+  transition: none;
+}
+
+.publications ol.bibliography li .bibtex.hidden figure.highlight {
+  position: relative;
+  margin: 10px 8px 18px 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+
+  // the paper itself, which opens before the words are on it
+  &::before {
+    @extend %sheet;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
 
   pre,
   code {
@@ -72,6 +114,10 @@ html[data-theme="dark"] .publications {
     }
   }
 
+  code {
+    white-space: pre-wrap;
+  }
+
   code span {
     color: var(--slip-ink);
     font-weight: 400;
@@ -83,7 +129,23 @@ html[data-theme="dark"] .publications {
   }
 
   code .nl {
+    color: var(--slip-ink);
     font-weight: 600;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+    }
+  }
+
+  code .slip-said {
+    margin-left: 1.2ch;
+    color: var(--slip-red);
+    font: 600 0.74rem "Libertinus Serif", "Libertinus Fallback", Georgia, serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   .copy {
@@ -101,15 +163,55 @@ html[data-theme="dark"] .publications {
 }
 
 .slip-line {
+  --in: 0ch;
   display: block;
-  padding-left: 4ch;
-  text-indent: -4ch;
+  padding-left: var(--in);
+  text-indent: calc(-1 * var(--in));
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
 
-  @media (max-width: 575.98px) {
-    padding-left: 2ch;
-    text-indent: -2ch;
+// a word keeps to one line, at rest and on its way
+.slip-line .mx:not(.slip-long),
+.slip-whole {
+  white-space: nowrap;
+}
+
+// an address begins on the line of its field
+.slip-solid {
+  word-break: break-all;
+}
+
+.is-out .slip-line .mx:not(.slip-long) {
+  display: inline-block;
+  text-indent: 0;
+}
+
+// the abstract's characters on their way out of the title
+.publications .pub-body {
+  position: relative;
+}
+
+.slip-text {
+  display: block;
+}
+
+.slip-ribbon {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+}
+
+.slip-words {
+  position: absolute;
+  inset: 0;
+
+  span {
+    position: absolute;
+    white-space: pre;
   }
 }
 
