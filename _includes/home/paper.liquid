@@ -45,7 +45,7 @@
 
       <section class="pa-news">
         <div class="pa-head">
-          <h2><span class="pa-no">2</span> Recent</h2>
+          <h2><span class="pa-no">2</span> News</h2>
           <a class="pa-all" href="{{ '/news/' | relative_url }}">all news →</a>
         </div>
         <dl>
@@ -65,7 +65,7 @@
 
       <section class="pa-refs" id="pa-refs-a">
         <div class="pa-head">
-          <h2><span class="pa-no">3</span> Selected References</h2>
+          <h2><span class="pa-no">3</span> Recent Publications</h2>
           <a class="pa-all" href="{{ '/publications/' | relative_url }}">all publications →</a>
         </div>
         {% bibliography --group_by none --query @*[selected=true]* --template bib_paper %}
@@ -108,7 +108,7 @@
           <span>captioned by 🤖</span>
         </figcaption>
       </figure>
-      <ol class="pa-refs pa-refs-b" id="pa-refs-b" aria-label="Selected References, continued"></ol>
+      <ol class="pa-refs pa-refs-b" id="pa-refs-b" aria-label="Recent Publications, continued"></ol>
     </div>
   </div>
 </div>
@@ -134,7 +134,7 @@
     photo.addEventListener("pointercancel", () => { previous = null; });
   })();
 
-  // Paper-style balance: the reference list starts under Recent and continues under
+  // Paper-style balance: the reference list starts under News and continues under
   // the photo. Try each split point and keep the one with the closest column heights.
   (function () {
     const a = document.querySelector("#pa-refs-a ol"),
